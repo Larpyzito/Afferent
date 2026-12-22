@@ -1,0 +1,2029 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "dismiss": "Descartar",
+    "rename": "Renombrar",
+    "reset": "Restablecer",
+    "save": "Guardar",
+    "update": "Actualizar",
+    "error": "Error",
+    "export": "Exportar",
+    "networkError": "Error de red. Inténtalo de nuevo.",
+    "downloadETA": "Tiempo restante",
+    "calculating": "calculando...",
+    "second": "s",
+    "seconds": "s",
+    "year": "año",
+    "years": "años",
+    "month": "mes",
+    "months": "meses",
+    "week": "semana",
+    "weeks": "semanas",
+    "day": "día",
+    "days": "días",
+    "hour": "hora",
+    "hours": "horas",
+    "minute": "min",
+    "minutes": "min",
+    "justNow": "justo ahora",
+    "ok": "Aceptar",
+    "close": "Cerrar",
+    "clear": "Borrar todo",
+    "gallery": "Galería"
+  },
+  "settings": {
+    "modelInitializationSettings": "Ajustes de inicialización del modelo",
+    "metal": "Metal",
+    "metalDescription": "API de aceleración por hardware de Apple.",
+    "metalRequiresNewerIOS": "La aceleración Metal requiere iOS 18 o superior. Actualiza tu dispositivo para usar esta función.",
+    "openCL": "OpenCL (experimental)",
+    "openCLDescription": "Aceleración por GPU para GPU Adreno. Procesa el prompt más rápido, pero la generación no siempre es más rápida.",
+    "openCLNotAvailable": "OpenCL no está disponible en este dispositivo. Requiere GPU Adreno y CPU con i8mm y dotprod.",
+    "openCLMissingCPUFeatures": "OpenCL requiere las funciones de CPU i8mm y dotprod, que no están disponibles en este dispositivo.",
+    "openCLQuantizationNote": "Nota: los modelos con cuantización Q4_0 pura funcionan mejor con OpenCL.",
+    "openCLDocsLink": "Consulta la documentación de OpenCL de llama.cpp para más detalles.",
+    "layersOnGPU": "Capas en GPU: {{gpuLayers}}",
+    "deviceSelection": "Selección de dispositivo",
+    "deviceSelectionIOS": "Dispositivo (Metal)",
+    "deviceSelectionIOSDescription": "Elige GPU Metal o solo CPU",
+    "deviceSelectionAndroidDescription": "Selecciona el dispositivo de cómputo (CPU, GPU o NPU Hexagon)",
+    "cpuOnlyNoAccelerators": "Solo CPU: no se detectaron aceleradores de hardware",
+    "contextSize": "Tamaño de contexto",
+    "contextSizePlaceholder": "Ingresa el tamaño de contexto (mín. {{minContextSize}})",
+    "invalidContextSizeError": "Ingresa un número válido (mínimo {{minContextSize}})",
+    "modelReloadNotice": "Hay que recargar el modelo para aplicar los cambios.",
+    "advancedSettings": "Ajustes avanzados",
+    "batchSize": "Tamaño de lote",
+    "batchSizeDescription": "Tamaño de lote: {{batchSize}}{{effectiveBatch}}",
+    "effectiveLabel": "efectivo",
+    "physicalBatchSize": "Tamaño de lote físico",
+    "physicalBatchSizeDescription": "Tamaño de lote físico: {{physicalBatchSize}}{{effectivePhysicalBatch}}",
+    "cpuThreads": "Hilos de CPU",
+    "cpuThreadsDescription": "Usando {{threads}} de {{maxThreads}} hilos disponibles",
+    "imageMaxTokens": "Tokens máximos por imagen",
+    "imageMaxTokensDescription": "Tokens máximos para procesar imágenes: {{tokens}}{{effectiveTokens}} (menos = más rápido, menos detalle)",
+    "flashAttention": "Flash Attention",
+    "flashAttentionDescription": "Activa Flash Attention para procesar más rápido",
+    "flashAttentionIOSDescription": "Atención eficiente en memoria (activada automáticamente con Metal)",
+    "flashAttentionAndroidDescription": "Debe estar desactivada para guardar/cargar el estado con OpenCL",
+    "flashAttentionAuto": "Auto",
+    "flashAttentionOn": "Activada",
+    "flashAttentionOff": "Desactivada",
+    "keyCacheType": "Tipo de caché de claves",
+    "keyCacheTypeDescription": "Selecciona el tipo de caché para el cálculo de claves",
+    "keyCacheTypeDisabledDescription": "Activa Flash Attention para cambiar el tipo de caché",
+    "valueCacheType": "Tipo de caché de valores",
+    "valueCacheTypeDescription": "Selecciona el tipo de caché para el cálculo de valores",
+    "valueCacheTypeDisabledDescription": "Activa Flash Attention para cambiar el tipo de caché",
+    "memorySettings": "Ajustes de memoria",
+    "useMlock": "Bloquear memoria",
+    "useMlockDescription": "Obliga al sistema a mantener el modelo en RAM en lugar de intercambiarlo o comprimirlo",
+    "saveMemory": "Ahorrar memoria",
+    "saveMemoryDescription": "Lee el modelo desde el almacenamiento en lugar de copiarlo a la memoria. Actívalo para modelos grandes (7B o más): Android deja de enviarlos a la swap o de cerrar la app, pero las respuestas tardan cerca del doble. Ajusta las dos opciones de abajo. Vuelve a cargar el modelo después de cambiarlo.",
+    "useMmap": "Mapeo de memoria",
+    "useMmapDescription": "Usa archivos mapeados en memoria para cargar el modelo más rápido",
+    "useMmapTrue": "Activado",
+    "useMmapFalse": "Desactivado",
+    "useMmapTrueDescription": "Usar siempre mapeo de memoria para cargar más rápido",
+    "useMmapFalseDescription": "Se recomienda desactivarlo si el reempaquetado de pesos está activado, para no duplicar el uso de memoria",
+    "weightRepacking": "Activar reempaquetado de pesos",
+    "weightRepackingDescription": "Procesa el prompt más rápido con poco uso extra de memoria cuando el mapeo de memoria está desactivado. No afecta la generación de tokens.",
+    "ttsAvailability": "Texto a voz",
+    "ttsAvailabilityDescription": "Lee en voz alta las respuestas del asistente.",
+    "ttsAvailabilityLowMemoryWarning": "Tu dispositivo tiene poca memoria; puede que esto no funcione bien.",
+    "modelLoadingSettings": "Ajustes de carga del modelo",
+    "autoOffloadLoad": "Descarga/carga automática",
+    "autoOffloadLoadDescription": "Descarga el modelo de memoria cuando la app está en segundo plano.",
+    "autoNavigateToChat": "Ir al chat automáticamente",
+    "autoNavigateToChatDescription": "Abre el chat cuando empieza la carga.",
+    "appSettings": "Ajustes de la app",
+    "language": "Idioma",
+    "darkMode": "Modo oscuro",
+    "displayMemoryUsage": "Mostrar uso de memoria",
+    "displayMemoryUsageDescription": "Muestra el uso de memoria en la pantalla del chat.",
+    "exportOptions": "Opciones de exportación",
+    "exportLegacyChats": "Exportar chats antiguos",
+    "exportLegacyChatsDescription": "Úsalo si la migración falló o necesitas recuperar sesiones de chat antiguas.",
+    "exportButton": "Exportar",
+    "importChats": "Importar sesiones de chat",
+    "importChatsDescription": "Importa sesiones de chat desde un archivo JSON (exportado).",
+    "importButton": "Importar",
+    "importSuccess": "Se importaron {{count}} sesión(es) de chat.",
+    "importError": "No se pudieron importar las sesiones de chat. Revisa el formato del archivo.",
+    "apiSettingsTitle": "Ajustes de API",
+    "huggingFaceTokenLabel": "Token de Hugging Face",
+    "tokenIsSetDescription": "Token configurado. Necesario para acceder a modelos restringidos.",
+    "setTokenDescription": "Configura un token para acceder a modelos restringidos de Hugging Face.",
+    "setTokenButton": "Configurar token",
+    "useHfTokenLabel": "Usar token de HF",
+    "useHfTokenDescription": "Actívalo para usar el token en las solicitudes a la API. Desactívalo si el token causa problemas de autenticación.",
+    "cacheStorageTitle": "Caché y almacenamiento",
+    "clearPalCaches": "Borrar caché de atajos",
+    "clearPalCachesDescription": "Borra los datos en caché que agilizan los atajos. No afecta a tus Pals ni al historial de chat.",
+    "clearCachesButton": "Borrar caché",
+    "clearCachesConfirmTitle": "¿Borrar caché de atajos?",
+    "clearCachesConfirmMessage": "Se borrarán todos los datos de sesión en caché ({{fileCount}} archivos, {{size}}). Los atajos pueden ir más lentos la primera vez después de borrarla. No afecta a tus Pals ni al historial de chat.",
+    "clearCachesSuccess": "Se borraron {{count}} archivo(s) de caché.",
+    "clearCachesError": "No se pudo borrar la caché. Inténtalo de nuevo.",
+    "noCachesToClear": "No hay caché que borrar.",
+    "serverName": "Nombre del servidor",
+    "serverUrl": "URL del servidor",
+    "serverUrlPlaceholder": "p. ej., http://192.168.1.100:1234",
+    "apiKey": "Clave de API",
+    "apiKeyPlaceholder": "Opcional: necesaria para OpenAI/Groq",
+    "apiKeyDescription": "Se guarda de forma segura en el dispositivo.",
+    "remoteModel": "Remoto",
+    "remotePrivacyNotice": "Los mensajes enviados a servidores remotos salen de tu dispositivo. Conéctate solo a servidores de confianza.",
+    "remoteIndicator": "Remoto",
+    "serverUrlRequired": "La URL del servidor es obligatoria",
+    "serverUrlInvalid": "Formato de URL no válido",
+    "serverUrlHttpWarning": "iOS requiere HTTPS para servidores no locales. Usa https:// o una dirección de red local.",
+    "addRemoteModel": "Agregar modelo remoto",
+    "yourServers": "Tus servidores",
+    "orConnectNewServer": "o conecta un servidor nuevo",
+    "selectModel": "Seleccionar modelo",
+    "addModel": "Agregar modelo",
+    "connected": "Conectado",
+    "connectionFailed": "Error de conexión: {{error}}",
+    "connecting": "Conectando...",
+    "noModelsAvailable": "No hay modelos disponibles en este servidor.",
+    "alreadyAdded": "Ya agregado",
+    "connectedServers": "Servidores conectados",
+    "modelsCount": "{{count}} modelos",
+    "serverDetails": "Detalles del servidor",
+    "modelsUsingServer": "Modelos que usan este servidor:",
+    "saveChanges": "Guardar cambios",
+    "removeServer": "Quitar servidor",
+    "removeServerMessage": "¿Quitar {{serverName}} y sus {{count}} modelos?",
+    "removeRemoteModel": "¿Quitar {{modelName}} ({{serverName}})?",
+    "retryConnection": "Reintentar",
+    "enterUrlManually": "Ingresar URL manualmente",
+    "manageServers": "Administrar servidores"
+  },
+  "memory": {
+    "shortWarning": "Aviso de memoria",
+    "multimodalWarning": "Es posible que este dispositivo no tenga recursos suficientes para modelos multimodales.",
+    "memoryTight": "Memoria justa",
+    "lowMemory": "Poca memoria",
+    "memoryDetailMessage": "Este modelo necesita ~{{needed}}, pero solo se estiman ~{{available}} utilizables. Las estimaciones mejoran a medida que usas la app.",
+    "estimatedMemory": "Memoria estimada: ~{{size}}",
+    "alerts": {
+      "memoryWarningTitle": "Aviso de memoria",
+      "memoryWarningMessage": "Este modelo podría superar la memoria disponible y causar inestabilidad. ¿Continuar con la carga?",
+      "multimodalWarningTitle": "Aviso de rendimiento del dispositivo",
+      "multimodalWarningMessage": "Es posible que este dispositivo no tenga recursos suficientes para modelos multimodales. La carga podría causar inestabilidad. ¿Continuar de todos modos?",
+      "combinedWarningTitle": "Aviso de rendimiento",
+      "combinedWarningMessage": "Este modelo podría superar la memoria disponible y es posible que este dispositivo no tenga recursos suficientes para modelos multimodales. La carga podría causar inestabilidad. ¿Continuar de todos modos?",
+      "cancel": "Cancelar",
+      "continue": "Continuar"
+    }
+  },
+  "storage": {
+    "checkFailed": "No se pudo comprobar el almacenamiento",
+    "lowStorage": "¡Poco almacenamiento! Modelo {{modelSize}} > {{freeSpace}} libres"
+  },
+  "generation": {
+    "modelNotInitialized": "El contexto del modelo no está inicializado",
+    "failedToGenerate": "No se pudo generar la respuesta"
+  },
+  "models": {
+    "fileManagement": {
+      "fileAlreadyExists": "El archivo ya existe",
+      "fileAlreadyExistsMessage": "Ya existe un archivo con este nombre. ¿Qué quieres hacer?",
+      "replace": "Reemplazar",
+      "keepBoth": "Conservar ambos",
+      "copyingModel": "Copiando archivo del modelo...",
+      "copyFailed": "No se pudo copiar el archivo del modelo"
+    },
+    "labels": {
+      "localModel": "Local",
+      "hfModel": "HF",
+      "unknownGroup": "Desconocido",
+      "availableToUse": "Listos para usar",
+      "availableToDownload": "Disponibles para descargar",
+      "useAddButtonForMore": "Usa el botón + para buscar más modelos"
+    },
+    "vision": "Visión",
+    "mmproj": "Proyector",
+    "multimodal": {
+      "settings": "Ajustes multimodales",
+      "projectionModels": "Modelos de proyección",
+      "noCompatibleModels": "No se encontraron modelos de proyección compatibles",
+      "noProjectionModels": "No hay modelos de proyección disponibles",
+      "selected": "Seleccionado",
+      "select": "Seleccionar",
+      "download": "Descargar",
+      "projectionNeededTitle": "Se necesita un modelo de proyección",
+      "projectionNeededMessage": "Este modelo necesita un modelo de proyección para las funciones multimodales.",
+      "projectionMissingWarning": "Falta el modelo de proyección",
+      "projectionMissingShort": "Falta proyección",
+      "reloadModelTitle": "Recargar modelo",
+      "reloadModelMessage": "Hay que recargar el modelo para aplicar el nuevo modelo de proyección. ¿Quieres recargarlo ahora?",
+      "reload": "Recargar",
+      "deleteProjectionTitle": "Eliminar modelo de proyección",
+      "deleteProjectionMessage": "¿Seguro que quieres eliminar este modelo de proyección?",
+      "cannotDeleteTitle": "No se puede eliminar",
+      "visionControls": {
+        "enableVision": "Activar visión",
+        "disableVision": "Desactivar visión",
+        "visionEnabled": "Visión activada",
+        "visionDisabled": "Visión desactivada",
+        "textOnlyMode": "Solo texto",
+        "visionMode": "Visión activada",
+        "downloadWithVision": "Descargar con visión",
+        "downloadTextOnly": "Descargar solo texto",
+        "visionToggleDescription": "Activa el procesamiento de imágenes",
+        "projectionModelSize": "+{{size}} modelo de proyección",
+        "visionModeDescription": "Procesa imágenes y texto",
+        "textOnlyModeDescription": "Procesa solo texto",
+        "includesVisionCapability": "Incluye visión",
+        "requiresProjectionModel": "Primero descarga un modelo de proyección compatible"
+      },
+      "cannotDeleteActive": "Este modelo de proyección está activo.",
+      "cannotDeleteInUse": "Este modelo de proyección lo usan modelos LLM descargados:",
+      "dependentModels": "Modelos dependientes:",
+      "visionWillBeDisabled": "La visión se desactivará para estos modelos."
+    },
+    "buttons": {
+      "addFromHuggingFace": "Agregar desde Hugging Face",
+      "addLocalModel": "Agregar modelo local",
+      "reset": "Restablecer"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Modelos de Hugging Face",
+      "menuTitleDownloaded": "Modelos descargados",
+      "menuTitleGrouped": "Agrupar por tipo de modelo",
+      "menuTitleReset": "Restablecer lista de modelos"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Restablecer",
+      "confirmReset": "Confirmar restablecimiento"
+    },
+    "chatTemplate": {
+      "label": "Plantilla de chat base:"
+    },
+    "details": {
+      "title": "Archivos GGUF disponibles"
+    },
+    "modelFile": {
+      "alerts": {
+        "cannotRemoveTitle": "No se puede quitar",
+        "modelPreset": "El modelo es predefinido.",
+        "downloadedFirst": "El modelo está descargado. Primero elimina el archivo.",
+        "removeTitle": "Quitar modelo",
+        "removeMessage": "¿Seguro que quieres quitar este modelo de la lista?",
+        "removeError": "No se pudo quitar el modelo.",
+        "alreadyDownloadedTitle": "Modelo ya descargado",
+        "alreadyDownloadedMessage": "El modelo ya está descargado.",
+        "deleteTitle": "Eliminar modelo",
+        "deleteMessage": "¿Seguro que quieres eliminar este modelo descargado?"
+      },
+      "buttons": {
+        "remove": "Quitar"
+      },
+      "warnings": {
+        "storage": {
+          "message": "No hay suficiente espacio de almacenamiento.",
+          "shortMessage": "Poco almacenamiento"
+        },
+        "memory": {
+          "message": "El tamaño del modelo se acerca o supera la memoria total de tu dispositivo. Esto puede causar comportamientos inesperados."
+        },
+        "legacy": {
+          "message": "Formato de cuantización antiguo: es posible que el modelo no funcione.",
+          "shortMessage": "Cuantización antigua"
+        },
+        "multiple": "{{count}} avisos"
+      },
+      "labels": {
+        "downloadSpeed": "{{speed}}"
+      }
+    },
+    "search": {
+      "noResults": "No se encontraron modelos",
+      "loadingMore": "Cargando más...",
+      "searchPlaceholder": "Buscar modelos en Hugging Face",
+      "modelUpdatedLong": "Actualizado hace {{time}}",
+      "modelUpdatedShort": "hace {{time}}",
+      "modelUpdatedJustNowLong": "Actualizado justo ahora",
+      "modelUpdatedJustNowShort": "justo ahora",
+      "errorOccurred": "No se pudieron cargar los modelos. Inténtalo de nuevo.",
+      "filters": {
+        "author": "Autor",
+        "authorPlaceholder": "Filtrar por autor...",
+        "sortBy": "Ordenar por",
+        "clearFilters": "Borrar filtros",
+        "showFilters": "Mostrar filtros",
+        "hideFilters": "Ocultar filtros",
+        "sortRelevance": "Relevancia",
+        "sortDownloads": "Descargas",
+        "sortRecent": "Actualizados recientemente",
+        "sortLikes": "Más gustados"
+      }
+    },
+    "modelCard": {
+      "alerts": {
+        "deleteTitle": "Eliminar modelo",
+        "deleteMessage": "¿Seguro que quieres eliminar este modelo descargado?",
+        "removeTitle": "Quitar modelo",
+        "removeMessage": "¿Seguro que quieres quitar este modelo de la lista?"
+      },
+      "buttons": {
+        "settings": "Ajustes",
+        "download": "Descargar",
+        "remove": "Quitar",
+        "load": "Cargar",
+        "offload": "Descargar de memoria"
+      },
+      "labels": {
+        "skills": "Habilidades: ",
+        "vision": "Visión",
+        "capabilities": "capacidades.",
+        "modelName": "Nombre del modelo",
+        "contextLength": "Longitud de contexto",
+        "architecture": "Arquitectura",
+        "author": "Autor",
+        "requiresProjectionModel": "Requiere modelo de proyección",
+        "downloadProjectionModel": "Descargar modelo de proyección",
+        "viewModelCardOnHuggingFace": "Ver ficha del modelo en Hugging Face"
+      },
+      "accessibility": {
+        "expandDetails": "Expandir detalles",
+        "collapseDetails": "Contraer detalles",
+        "memoryWarning": "Aviso de memoria",
+        "integrityWarning": "Aviso de integridad",
+        "downloadProgress": "Progreso de descarga",
+        "loadingIndicator": "Cargando",
+        "loadButton": "Cargar modelo",
+        "offloadButton": "Descargar modelo de memoria",
+        "downloadButton": "Descargar modelo",
+        "settingsButton": "Ajustes del modelo",
+        "deleteButton": "Eliminar modelo",
+        "removeButton": "Quitar modelo",
+        "expandDetailsButton": "Expandir detalles del modelo",
+        "memoryWarningButton": "Mostrar detalles del aviso de memoria",
+        "integrityWarningButton": "Mostrar detalles del aviso de integridad",
+        "memoryWarningSnackbar": "Notificación de aviso de memoria"
+      }
+    },
+    "modelSettings": {
+      "template": {
+        "label": "Plantilla:",
+        "editButton": "Editar",
+        "dialogTitle": "Editar plantilla de chat",
+        "note1": "Nota: cambiar la plantilla puede alterar BOS, EOS y el prompt del sistema.",
+        "note2": "Usa Nunjucks. Déjala vacía para usar la plantilla del modelo.",
+        "placeholder": "Escribe aquí tu plantilla de chat...",
+        "closeButton": "Cerrar"
+      },
+      "stopWords": {
+        "label": "PALABRAS DE PARADA",
+        "placeholder": "Agregar palabra de parada"
+      },
+      "tokenSettings": {
+        "bos": "BOS",
+        "eos": "EOS",
+        "addGenerationPrompt": "Agregar prompt de generación",
+        "bosTokenPlaceholder": "Token BOS",
+        "eosTokenPlaceholder": "Token EOS",
+        "systemPrompt": "Prompt del sistema"
+      }
+    },
+    "modelDescription": {
+      "size": "Tamaño: ",
+      "parameters": "Parámetros: ",
+      "separator": " | ",
+      "notAvailable": "N/D"
+    },
+    "modelCapabilities": {
+      "questionAnswering": "Respuesta a preguntas",
+      "summarization": "Resúmenes",
+      "reasoning": "Razonamiento",
+      "roleplay": "Juego de rol",
+      "instructions": "Seguimiento de instrucciones",
+      "code": "Generación de código",
+      "math": "Resolución matemática",
+      "multilingual": "Multilingüe",
+      "rewriting": "Reescritura",
+      "creativity": "Escritura creativa",
+      "vision": "Visión"
+    }
+  },
+  "completionParams": {
+    "include_thinking_in_context": "Incluye las partes de pensamiento/razonamiento de la IA en el contexto enviado al modelo. Desactivarlo ahorra espacio de contexto. Puede afectar el rendimiento.",
+    "jinja": "Activa las plantillas Jinja para el formato del chat. Si está activado, usa plantillas de chat basadas en Jinja para mejor compatibilidad con modelos modernos.",
+    "grammar": "Aplica reglas gramaticales específicas para que el texto generado siga una estructura o formato concreto",
+    "stop": "Define frases específicas que detendrán la generación de texto",
+    "n_predict": "Número máximo de tokens a generar. Elige Ilimitado para no poner límite, o Personalizado para indicar un valor.",
+    "n_probs": "Muestra las probabilidades de palabras alternativas.",
+    "top_k": "Controla la creatividad limitando la elección a las K opciones más probables. Valores bajos dan respuestas más centradas",
+    "top_p": "Equilibra creatividad y coherencia. Valores altos (cerca de 1.0) permiten respuestas más creativas, pero quizá menos centradas",
+    "min_p": "Probabilidad mínima para que se considere un token. Filtra palabras improbables para reducir respuestas sin sentido o fuera de contexto",
+    "temperature": "Controla creatividad frente a previsibilidad. Valores altos dan respuestas más creativas pero menos centradas",
+    "penalty_last_n": "Cuánto hacia atrás se busca repetición. Valores altos ayudan a evitar repeticiones a largo plazo",
+    "penalty_repeat": "Desalienta la repetición de palabras. Valores altos hacen que las respuestas usen un lenguaje más variado",
+    "penalty_freq": "Penaliza las palabras usadas en exceso. Valores altos fomentan un vocabulario más amplio",
+    "penalty_present": "Reduce la repetición de temas e ideas. Valores altos fomentan contenido más variado",
+    "mirostat": "Activa un control avanzado de la creatividad. Usa 1 o 2 (más suave) para ajustar en tiempo real la aleatoriedad y la coherencia.",
+    "mirostat_tau": "Define el nivel de creatividad objetivo de Mirostat. Valores altos permiten respuestas más variadas e imaginativas; valores bajos dan resultados más centrados.",
+    "mirostat_eta": "Qué tan rápido ajusta Mirostat la creatividad. Valores altos significan ajustes más rápidos",
+    "dry_multiplier": "Intensidad de la función DRY (Don't Repeat Yourself). Valores altos evitan con fuerza la repetición",
+    "dry_base": "Penalización base por repetición en modo DRY. Valores altos son más agresivos para evitar la repetición",
+    "dry_allowed_length": "Cuántas palabras pueden repetirse antes de que se aplique la penalización DRY",
+    "dry_penalty_last_n": "Cuánto hacia atrás se busca repetición en modo DRY",
+    "dry_sequence_breakers": "Símbolos que reinician el detector de repetición en modo DRY",
+    "ignore_eos": "Sigue generando aunque el modelo quiera detenerse. Útil para forzar respuestas más largas",
+    "logit_bias": "Influye en la probabilidad de que aparezcan palabras específicas en la respuesta",
+    "seed": "Define la semilla del generador de números aleatorios. Útil para obtener resultados reproducibles",
+    "xtc_probability": "Define la probabilidad de eliminar tokens con el muestreador XTC. 0 lo desactiva",
+    "xtc_threshold": "Define un umbral mínimo de probabilidad para eliminar tokens con el muestreador XTC. (> 0.5 desactiva XTC)",
+    "typical_p": "Activa el muestreo localmente típico con el parámetro p. 1.0 lo desactiva"
+  },
+  "about": {
+    "screenTitle": "Información de la app",
+    "description": "Una app que lleva los modelos de lenguaje directamente a tu teléfono. Se apoya en llama.cpp y llama.rn.",
+    "supportProject": "Apoya el proyecto",
+    "supportProjectDescription": "Si te gusta usar PocketPal AI, considera apoyar el proyecto:",
+    "githubButton": "Dar una estrella en GitHub",
+    "orText": "o",
+    "orBy": "o",
+    "sponsorButton": "Hazte patrocinador",
+    "versionCopiedTitle": "Versión copiada",
+    "versionCopiedDescription": "La información de la versión se copió al portapapeles",
+    "privacyPolicy": "Política de privacidad",
+    "termsOfService": "Términos del servicio"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "description": "¡Tu opinión importa! Cuéntanos cómo te ayuda Afferent y qué podemos hacer para que sea aún más útil.",
+    "shareThoughtsButton": "Compartiendo tu opinión",
+    "useCase": {
+      "label": "¿Para qué usas Afferent?",
+      "placeholder": "p. ej., resúmenes, juego de rol, etc."
+    },
+    "featureRequests": {
+      "label": "Solicitud de función",
+      "placeholder": "¿Qué funciones te gustaría ver?"
+    },
+    "generalFeedback": {
+      "label": "Comentarios generales",
+      "placeholder": "Comparte cualquier otra idea que tengas."
+    },
+    "usageFrequency": {
+      "label": "¿Con qué frecuencia usas Afferent? (Opcional)",
+      "options": {
+        "daily": "A diario",
+        "weekly": "Semanalmente",
+        "monthly": "Mensualmente",
+        "rarely": "Rara vez"
+      }
+    },
+    "email": {
+      "label": "Correo de contacto (opcional)",
+      "placeholder": "Tu correo electrónico"
+    },
+    "submit": "Enviar comentarios",
+    "validation": {
+      "required": "Escribe al menos algún comentario"
+    },
+    "success": "¡Gracias por tus comentarios!",
+    "error": {
+      "general": "Error al enviar los comentarios. Inténtalo de nuevo."
+    }
+  },
+  "components": {
+    "attachmentButton": {
+      "attachmentButtonAccessibilityLabel": "Enviar multimedia"
+    },
+    "bubble": {
+      "msPerToken": "{{value}} ms/token",
+      "tokensPerSec": "{{value}} tokens/s",
+      "ttft": "{{value}} ms TTFT",
+      "interrupted": "Interrumpido",
+      "truncated": "Cortado: probablemente el contexto está lleno"
+    },
+    "exportUtils": {
+      "fileSaved": "Archivo guardado",
+      "fileSavedMessage": "El archivo se guardó en tu carpeta Descargas como {{filename}}",
+      "share": "Compartir",
+      "ok": "Aceptar",
+      "shareError": "Error al compartir",
+      "shareErrorMessage": "No se pudo compartir el archivo. Inténtalo de nuevo.",
+      "saveError": "Error al guardar en Descargas",
+      "saveOptions": "Opciones de guardado",
+      "saveOptionsMessage": "No se puede guardar directamente en Descargas. ¿Quieres compartir el archivo en su lugar?",
+      "cancel": "Cancelar",
+      "shareContentErrorMessage": "No se pudo compartir el contenido. Inténtalo de nuevo.",
+      "exportError": "Error de exportación",
+      "exportErrorMessage": "Hubo un error al exportar el archivo. Inténtalo de nuevo.",
+      "permissionRequired": "Se necesita permiso de almacenamiento",
+      "permissionMessage": "Necesitamos permiso para guardar la exportación en la carpeta Descargas.",
+      "permissionDenied": "Permiso denegado",
+      "permissionDeniedMessage": "Sin permiso de almacenamiento, la exportación estará desactivada.",
+      "continue": "Continuar"
+    },
+    "thinkingBubble": {
+      "reasoning": "Razonamiento"
+    },
+    "pendingIndicator": {
+      "preparingTool": "Preparando herramienta",
+      "buildingPage": "Creando página",
+      "calculating": "Calculando",
+      "lookingUpTime": "Consultando la hora",
+      "stopping": "Deteniendo…"
+    },
+    "toolMetrics": {
+      "tokens": "{{count}} tokens",
+      "elapsed": "{{seconds}} s"
+    },
+    "chatEmptyPlaceholder": {
+      "noModelsTitle": "No hay modelos disponibles",
+      "noModelsDescription": "Descarga un modelo para empezar a chatear con Afferent",
+      "noModelsButton": "Descargar modelo",
+      "activateModelTitle": "Activa un modelo para empezar",
+      "activateModelDescription": "Selecciona el modelo y descárgalo. Después, toca Cargar junto al modelo y empieza a chatear.",
+      "activateModelButton": "Seleccionar modelo",
+      "loading": "Cargando..."
+    },
+    "chatInput": {
+      "inputPlaceholder": "Mensaje",
+      "thinkingToggle": {
+        "enableThinking": "Activar modo de pensamiento",
+        "disableThinking": "Desactivar modo de pensamiento",
+        "thinkingEnabled": "Modo de pensamiento activado",
+        "thinkingDisabled": "Modo de pensamiento desactivado",
+        "thinkText": "Pensar"
+      }
+    },
+    "contentReportSheet": {
+      "title": "Denunciar contenido",
+      "privacyNote": "No enviamos el contenido de los mensajes ni detalles de la conversación. Describe el problema concreto que encontraste.",
+      "categoryLabel": "Categoría de la denuncia",
+      "selectCategory": "Selecciona una categoría",
+      "categories": {
+        "hate": "Discurso de odio",
+        "sexual": "Contenido sexual",
+        "selfHarm": "Autolesión",
+        "violence": "Violencia",
+        "other": "Otro"
+      },
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Describe el problema con este contenido...",
+      "includeModelInfo": "Incluir información del modelo",
+      "includeModelInfoDescription": "Incluye el nombre e identificador del modelo para ayudarnos a investigar",
+      "noActiveModelNote": "No hay ningún modelo activo",
+      "submit": "Enviar denuncia",
+      "validation": {
+        "title": "Falta información",
+        "message": "Selecciona una categoría y escribe una descripción."
+      },
+      "success": {
+        "title": "Denuncia enviada",
+        "message": "Gracias por tu denuncia. La revisaremos y tomaremos las medidas adecuadas."
+      },
+      "error": {
+        "title": "Error en la denuncia",
+        "message": "No se pudo enviar la denuncia. Inténtalo de nuevo."
+      }
+    },
+    "modelErrorReportSheet": {
+      "title": "Reportar problema al cargar el modelo",
+      "privacyNote": "Ayúdanos a mejorar Afferent compartiendo detalles de este error. Revisa abajo lo que se compartirá; puedes desmarcar lo que prefieras no incluir.",
+      "errorMessage": "Mensaje de error",
+      "modelInfo": "Información del modelo",
+      "modelName": "Nombre",
+      "modelSource": "Origen",
+      "modelSize": "Tamaño",
+      "contextParams": "Parámetros de contexto",
+      "deviceInfo": "Información del dispositivo",
+      "deviceModel": "Dispositivo",
+      "osVersion": "SO",
+      "memoryInfo": "Memoria",
+      "cpuArchitecture": "CPU",
+      "isEmulator": "Emulador",
+      "additionalInfoLabel": "Contexto adicional (opcional)",
+      "additionalInfoPlaceholder": "Cualquier detalle adicional que nos ayude a entender el problema...",
+      "submit": "Enviar reporte",
+      "success": {
+        "title": "Reporte enviado",
+        "message": "Gracias por ayudarnos a mejorar Afferent. Tu reporte nos ayudará a resolver este problema."
+      },
+      "error": {
+        "title": "Error en el reporte",
+        "message": "No se pudo enviar el reporte. Inténtalo más tarde."
+      }
+    },
+    "chatGenerationSettingsSheet": {
+      "invalidValues": "Valores no válidos",
+      "invalidNumericValuesMessage": "Debe ser un número válido",
+      "pleaseCorrect": "Corrige lo siguiente:",
+      "ok": "Aceptar",
+      "saveChanges": "Guardar cambios",
+      "saveAsPreset": "Guardar como predeterminado",
+      "title_session": "Ajustes de generación del chat (sesión)",
+      "title_preset": "Ajustes de generación del chat (predeterminado)",
+      "resetToSystemDefaults": "Restablecer valores del sistema",
+      "resetToPreset": "Restablecer predeterminado",
+      "applytoPresetAlert": {
+        "title": "Listo",
+        "message": "Estos ajustes se aplicarán a todas las sesiones futuras"
+      },
+      "palSettings": "Ajustes del Pal",
+      "settingsSource": "Origen de los ajustes"
+    },
+    "palGenerationSettingsSheet": {
+      "title": "Ajustes de generación - {{palName}}",
+      "invalidValues": "Valores no válidos",
+      "invalidNumericValuesMessage": "Debe ser un número válido",
+      "pleaseCorrect": "Corrige lo siguiente:",
+      "ok": "Aceptar",
+      "error": "Error",
+      "failedToSave": "No se pudieron guardar los ajustes del Pal",
+      "resetToGlobal": "Restablecer valores globales",
+      "resetToSystem": "Restablecer valores del sistema",
+      "clearPalSettings": "Borrar ajustes del Pal",
+      "customSettingsFor": "Ajustes personalizados de {{palName}}",
+      "inheritedSettingsFor": "Ajustes heredados de {{palName}}"
+    },
+    "chatHeaderTitle": {
+      "defaultTitle": "Chat"
+    },
+    "fileMessage": {
+      "fileButtonAccessibilityLabel": "Archivo"
+    },
+    "chatPalModelPickerSheet": {
+      "modelsTab": "Modelos",
+      "palsTab": "Pals",
+      "noPal": "Sin Pal",
+      "disablePal": "Desactivar Pal activo",
+      "noDescription": "Sin descripción",
+      "assistantType": "Asistente",
+      "roleplayType": "Juego de rol",
+      "videoType": "Video",
+      "confirmationTitle": "Confirmación",
+      "modelSwitchMessage": "Este Pal tiene otro modelo predeterminado ({{modelName}}). ¿Quieres cambiar al modelo predeterminado del Pal?",
+      "keepButton": "Mantener",
+      "switchButton": "Cambiar"
+    },
+    "downloadErrorDialog": {
+      "downloadFailedTitle": "Error en la descarga",
+      "downloadFailedMessage": "No se pudo descargar el modelo: {{message}}",
+      "unauthorizedTitle": "Error de autenticación",
+      "unauthorizedMessage": "Tu token de Hugging Face parece no ser válido o haber caducado. Actualiza tu token en los ajustes.",
+      "forbiddenTitle": "Acceso denegado",
+      "forbiddenMessage": "No tienes permiso para acceder a este modelo. Asegúrate de que:",
+      "forbiddenSteps": [
+        "Tu token tiene permiso de \"read\"",
+        "Solicitaste y obtuviste acceso a este modelo",
+        "El propietario del modelo aprobó tu solicitud de acceso"
+      ],
+      "getTokenTitle": "Obtener token de Hugging Face",
+      "getTokenMessage": "Este modelo requiere un token de Hugging Face para descargarse.",
+      "getTokenSteps": [
+        "Ve a huggingface.co e inicia sesión",
+        "Ve a Settings > Access Tokens",
+        "Crea un token nuevo con acceso \"read\"",
+        "Copia el token y pégalo en el campo del token"
+      ],
+      "tokenDisabledTitle": "El token está desactivado",
+      "tokenDisabledMessage": "Tienes un token de Hugging Face configurado, pero está desactivado. Este modelo requiere un token para descargarse. Activa tu token para continuar.",
+      "enableAndRetry": "Activar y reintentar",
+      "goToSettings": "Ir a Ajustes",
+      "tryAgain": "Reintentar",
+      "viewOnHuggingFace": "Ver modelo en HF ↗"
+    },
+    "headerRight": {
+      "deleteChatTitle": "Eliminar chat",
+      "deleteChatMessage": "¿Seguro que quieres eliminar este chat?",
+      "generationSettings": "Ajustes de generación",
+      "model": "Modelo",
+      "duplicateChatHistory": "Duplicar historial del chat",
+      "makeChatTemporary": "Hacer el chat temporal",
+      "export": "Exportar/Importar",
+      "exportCurrentSession": "Exportar sesión actual",
+      "exportAllSessions": "Exportar todas las sesiones",
+      "exportChatSession": "Exportar sesión de chat",
+      "importSessions": "Importar sesiones"
+    },
+    "hfTokenSheet": {
+      "title": "Token de Hugging Face",
+      "description": "Necesario para acceder a modelos restringidos",
+      "inputLabel": "Token de acceso personal",
+      "inputPlaceholder": "Pega tu token aquí",
+      "save": "Guardar token",
+      "saved": "Token guardado",
+      "reset": "Restablecer token",
+      "resetSuccess": "Token eliminado",
+      "instructions": "Cómo obtener un token:",
+      "instructionsSteps": [
+        "Ve a huggingface.co e inicia sesión",
+        "Ve a Settings > Access Tokens",
+        "Crea un token nuevo con acceso \"read\"",
+        "Copia el token y pégalo abajo"
+      ],
+      "getTokenLink": "Obtén un token en huggingface.co ↗",
+      "error": {
+        "saving": "Error al guardar el token",
+        "missing": "Se requiere un token de Hugging Face",
+        "invalid": "Token no válido o caducado",
+        "gatedModelAccess": "Se denegó el acceso a este modelo restringido"
+      },
+      "gatedModelIndicator": "Requiere token",
+      "tokenRequired": "Este modelo requiere un token de acceso de Hugging Face",
+      "searchErrorHint": "Tu token de API de Hugging Face no es válido o caducó. Para seguir buscando, elimina el token o desactiva la autenticación con token en Ajustes.",
+      "disableAndRetry": "Desactivar token y reintentar"
+    },
+    "modelSettingsSheet": {
+      "modelSettings": "Ajustes del modelo",
+      "saveChanges": "Guardar cambios"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Modelos de Hugging Face",
+      "menuTitleDownloaded": "Modelos descargados",
+      "menuTitleGrouped": "Agrupar por tipo de modelo",
+      "menuTitleReset": "Restablecer lista de modelos"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Restablecer",
+      "confirmReset": "Confirmar restablecimiento"
+    },
+    "palSheet": {
+      "title": {
+        "edit": "Editar Pal",
+        "newPal": "Nuevo Pal",
+        "newVideoPal": "Nuevo Pal de video"
+      },
+      "description": "Descripción",
+      "descriptionPlaceholder": "Escribe una breve descripción de tu Pal",
+      "parameters": "Parámetros",
+      "generationSettings": "Ajustes de generación",
+      "configureGenerationSettings": "Configurar ajustes de generación",
+      "validation": {
+        "nameRequired": "El nombre es obligatorio",
+        "generatingPromptRequired": "El prompt de generación es obligatorio al usar un prompt con IA",
+        "promptModelRequired": "El modelo de generación del prompt es obligatorio al usar un prompt con IA"
+      },
+      "talents": "Talentos",
+      "talentNames": {
+        "render_html": "Vista previa HTML",
+        "calculate": "Expresiones matemáticas",
+        "datetime": "Fecha y hora"
+      },
+      "talentDescriptions": {
+        "render_html": "Muestra documentos HTML dentro del chat",
+        "calculate": "Evalúa expresiones matemáticas",
+        "datetime": "Obtiene la fecha y hora actuales"
+      },
+      "greeting": {
+        "sectionLabel": "Saludo",
+        "textLabel": "Mensaje de saludo",
+        "textPlaceholder": "¿Qué debe decir este Pal en un chat vacío?",
+        "suggestedPromptsLabel": "Prompts sugeridos",
+        "addPromptButton": "Agregar prompt",
+        "promptPlaceholder": "Un prompt corto para el botón",
+        "removePromptLabel": "Quitar prompt"
+      }
+    },
+    "assistantPalSheet": {
+      "title": {
+        "create": "Crear Pal asistente",
+        "edit": "Editar Pal asistente"
+      },
+      "palName": "Nombre del Pal",
+      "palNamePlaceholder": "Nombre",
+      "defaultModel": "Modelo predeterminado",
+      "defaultModelPlaceholder": "Seleccionar modelo",
+      "validation": {
+        "generatingPromptRequired": "El prompt de generación es obligatorio",
+        "promptModelRequired": "El modelo de generación del prompt es obligatorio"
+      },
+      "create": "Crear"
+    },
+    "modelNotAvailable": {
+      "noModelsDownloaded": "Aún no tienes modelos descargados. Primero descarga un modelo.",
+      "downloadAModel": "Descargar un modelo",
+      "defaultModelNotDownloaded": "Este Pal recomienda un modelo específico que hay que descargar, o puedes seleccionar otro modelo.",
+      "modelNotDownloadedShort": "Modelo no descargado",
+      "recommendedModel": "Modelo recomendado",
+      "cancelDownload": "Cancelar descarga",
+      "download": "Descargar"
+    },
+    "roleplayPalSheet": {
+      "title": {
+        "create": "Crear Pal de rol",
+        "edit": "Editar Pal de rol"
+      },
+      "palName": "Nombre del Pal",
+      "palNamePlaceholder": "Nombre",
+      "defaultModel": "Modelo predeterminado",
+      "defaultModelPlaceholder": "Seleccionar modelo",
+      "descriptionSection": "Descripción",
+      "world": "Mundo",
+      "worldPlaceholder": "Fantasía",
+      "location": "Lugar",
+      "locationPlaceholder": "Bosque encantado",
+      "locationSublabel": "¿Dónde transcurre la historia?",
+      "aiRole": "Rol de la IA",
+      "aiRolePlaceholder": "Eldara, un travieso duende del bosque",
+      "aiRoleSublabel": "Define el rol del personaje",
+      "userRole": "Rol del usuario",
+      "userRolePlaceholder": "Sir Elandor, un valiente caballero",
+      "userRoleSublabel": "¿Quién eres?",
+      "situation": "Situación",
+      "situationPlaceholder": "Misión de rescate, resolver un misterio",
+      "toneStyle": "Tono/Estilo",
+      "toneStylePlaceholder": "Serio",
+      "validation": {
+        "promptModelRequired": "El modelo de generación del prompt es obligatorio"
+      },
+      "create": "Crear"
+    },
+    "lookiePalSheet": {
+      "title": {
+        "create": "Crear Pal Lookie",
+        "edit": "Editar Pal Lookie"
+      },
+      "palName": "Nombre del Pal",
+      "palNamePlaceholder": "Escribe un nombre para tu Pal Lookie",
+      "visionModel": "Modelo de visión",
+      "visionModelPlaceholder": "Selecciona un modelo de visión",
+      "requiredModelsSection": "Modelos necesarios",
+      "captureInterval": "Intervalo de captura",
+      "captureIntervalHelper": "Tiempo entre capturas automáticas en milisegundos",
+      "create": "Crear"
+    },
+    "sendButton": {
+      "accessibilityLabel": "Enviar"
+    },
+    "systemPromptSection": {
+      "sectionTitle": "Prompt del sistema",
+      "useAIPrompt": "Usar IA para generar el prompt del sistema",
+      "modelSelector": {
+        "label": "Modelo para la generación*",
+        "sublabel": "Recomendado: Llama 3.2 3B o Qwen3 4B Instruct 2507.",
+        "placeholder": "Seleccionar modelo"
+      },
+      "generatingPrompt": {
+        "label": "Propósito y contexto",
+        "placeholder": "Describe el rol, propósito o escenario de este Pal..."
+      },
+      "buttons": {
+        "loadingModel": "Cargando modelo...",
+        "stopGenerating": "Detener generación",
+        "generatePrompt": "Generar prompt del sistema",
+        "resetParameters": "Restablecer parámetros",
+        "resetTemplate": "Restablecer plantilla"
+      },
+      "systemPrompt": {
+        "label": "Prompt del sistema",
+        "sublabel": "Edita y experimenta libremente para encontrar el prompt ideal para tu escenario",
+        "placeholder": "Eres un asistente útil"
+      },
+      "warnings": {
+        "promptChanged": "El prompt del sistema se modificó manualmente"
+      }
+    },
+    "sidebarContent": {
+      "menuItems": {
+        "chat": "Chat",
+        "models": "Modelos",
+        "pals": "Pals",
+        "benchmark": "Benchmark",
+        "settings": "Ajustes",
+        "appInfo": "Información de la app",
+        "testCompletion": "Probar generación"
+      },
+      "deleteChatTitle": "Eliminar chat",
+      "deleteChatMessage": "¿Seguro que quieres eliminar este chat?",
+      "select": "Seleccionar",
+      "nSelected": "{{count}} seleccionados",
+      "selectAll": "Seleccionar todo",
+      "deselectAll": "Deseleccionar todo",
+      "exportCount": "Exportar ({{count}})",
+      "deleteCount": "Eliminar ({{count}})",
+      "bulkDeleteTitle": "Eliminar sesiones de chat",
+      "bulkDeleteMessage": "¿Eliminar {{count}} sesión(es) de chat? Esta acción no se puede deshacer.",
+      "bulkDeleteError": "No se pudieron eliminar las sesiones de chat. Inténtalo de nuevo.",
+      "exportError": "No se pudo exportar la sesión de chat. Inténtalo de nuevo.",
+      "bulkExportError": "No se pudieron exportar las sesiones de chat. Inténtalo de nuevo.",
+      "dateGroups": {
+        "today": "Hoy",
+        "yesterday": "Ayer",
+        "thisWeek": "Esta semana",
+        "lastWeek": "La semana pasada",
+        "twoWeeksAgo": "Hace 2 semanas",
+        "threeWeeksAgo": "Hace 3 semanas",
+        "fourWeeksAgo": "Hace 4 semanas",
+        "lastMonth": "El mes pasado",
+        "older": "Más antiguos"
+      }
+    },
+    "usageStats": {
+      "tooltip": {
+        "title": "Uso de memoria",
+        "used": "Usada: ",
+        "total": "Total: ",
+        "usage": "Uso: "
+      },
+      "byteSizes": [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+      ]
+    },
+    "chatView": {
+      "menuItems": {
+        "copy": "Copiar",
+        "regenerate": "Regenerar",
+        "regenerateWith": "Regenerar con",
+        "edit": "Editar",
+        "reportContent": "Denunciar contenido"
+      }
+    },
+    "palHeaderRight": {
+      "exportAllPals": "Exportar todos los Pals",
+      "importPals": "Importar Pals",
+      "importSuccess": "Se importaron {{count}} Pal(s).",
+      "importError": "No se pudieron importar los Pals. Revisa el formato del archivo."
+    }
+  },
+  "palsScreen": {
+    "sectionTitles": {
+      "myPalsLocal": "Mis Pals (locales)",
+      "myLibrary": "Mi biblioteca (palshub.ai)",
+      "discoverPals": "Descubrir Pals (palshub.ai)"
+    },
+    "systemPrompt": "Prompt del sistema",
+    "videoAnalysis": "Análisis de video",
+    "videoAnalysisDescription": "Es un asistente de IA basado en video que comenta en tiempo real lo que capta la cámara de tu dispositivo.",
+    "captureInterval": "Intervalo de captura",
+    "captureIntervalUnit": "ms",
+    "world": "Mundo",
+    "toneStyle": "Tono/Estilo",
+    "aiRole": "Rol de la IA",
+    "userRole": "Mi rol",
+    "prompt": "Prompt",
+    "assistant": "Asistente",
+    "roleplay": "Juego de rol",
+    "video": "Video",
+    "deletePal": "Eliminar Pal",
+    "deletePalMessage": "¿Seguro que quieres eliminar este Pal?",
+    "missingModel": "Falta el modelo",
+    "missingModelMessage": "El modelo predeterminado \"{{modelName}}\" de este Pal no está disponible. Descárgalo en la hoja de edición o selecciona otro modelo.",
+    "search": "Buscar",
+    "profile": "Perfil",
+    "signIn": "Iniciar sesión",
+    "addPal": "Agregar Pal",
+    "signInToAccessLibrary": "Inicia sesión para acceder a tu biblioteca de palshub.ai",
+    "signOut": "Cerrar sesión",
+    "signOutConfirmation": "¿Seguro que quieres cerrar sesión?",
+    "signOutError": "No se pudo cerrar sesión. Inténtalo de nuevo.",
+    "account": "Cuenta",
+    "signInToPalsHub": "Iniciar sesión en PalsHub",
+    "signInDescription": "Accede a tu biblioteca, crea Pals privados y sincroniza entre dispositivos",
+    "searchAllPals": "Buscar en todos los Pals...",
+    "deletePalConfirmation": "¿Seguro que quieres eliminar \"{{palName}}\"?",
+    "filters": {
+      "all": "Todos",
+      "myPals": "Mis Pals",
+      "local": "Locales",
+      "video": "Video",
+      "free": "Gratis",
+      "premium": "Premium"
+    },
+    "labels": {
+      "free": "Gratis",
+      "premium": "Premium",
+      "private": "Privado",
+      "download": "Descargar",
+      "getFree": "Obtener gratis"
+    },
+    "premiumPalDescription": "Pal premium de la comunidad de palshub.ai",
+    "premiumInfoText": "Visita palshub.ai para descubrir más Pals",
+    "sortOptions": {
+      "newest": "Más recientes",
+      "oldest": "Más antiguos",
+      "rating": "Mejor valorados",
+      "popular": "Más populares"
+    },
+    "palDetailSheet": {
+      "by": "de",
+      "unknown": "Desconocido",
+      "rating": "Valoración",
+      "reviews": "Reseñas",
+      "created": "Creado",
+      "description": "Descripción",
+      "noDescriptionAvailable": "No hay descripción disponible.",
+      "categories": "Categorías",
+      "tags": "Etiquetas",
+      "systemPrompt": "Prompt del sistema",
+      "downloaded": "Descargado",
+      "success": "Listo",
+      "palAddedToCollection": "¡El Pal se agregó a tu colección!",
+      "error": "Error",
+      "failedToLoadDetails": "No se pudieron cargar los detalles del Pal",
+      "failedToDownload": "No se pudo descargar el Pal",
+      "premiumPalMessage": "Este es un Pal premium.\n• Si ya lo desbloqueaste con tu cuenta de Palshub, inicia sesión para ver todos los detalles.\n• ¿Aún no lo desbloqueaste? Visita la app de palshub.ai para saber más.",
+      "notAvailable": "N/D",
+      "buyOnPalshub": "Comprar en Palshub"
+    }
+  },
+  "validation": {
+    "nameRequired": "El nombre es obligatorio",
+    "systemPromptRequired": "El prompt del sistema es obligatorio",
+    "worldRequired": "El mundo es obligatorio",
+    "locationRequired": "El lugar es obligatorio",
+    "aiRoleRequired": "El rol de la IA es obligatorio",
+    "userRoleRequired": "El rol del usuario es obligatorio",
+    "situationRequired": "La situación es obligatoria",
+    "toneStyleRequired": "El tono/estilo es obligatorio"
+  },
+  "camera": {
+    "permissionTitle": "Se necesita permiso de cámara",
+    "permissionMessage": "Afferent necesita acceso a la cámara para analizar imágenes",
+    "requestingPermission": "Solicitando permiso de cámara...",
+    "noDevice": "No se encontró ninguna cámara",
+    "errorTitle": "Error de cámara",
+    "errorMessage": "Ocurrió un error al tomar la foto",
+    "flip": "Girar",
+    "analyzing": "Analizando imagen...",
+    "startCamera": "Iniciar cámara",
+    "stopCamera": "Detener cámara",
+    "promptPlaceholder": "¿Qué quieres saber de esta imagen?",
+    "takePhoto": "Cámara"
+  },
+  "video": {
+    "permissionTitle": "Se necesita permiso de cámara",
+    "permissionMessage": "Afferent necesita acceso a la cámara para analizar video",
+    "requestingPermission": "Solicitando permiso de cámara...",
+    "noDevice": "No se encontró ninguna cámara",
+    "errorTitle": "Error de cámara",
+    "errorMessage": "Ocurrió un error con la cámara",
+    "flip": "Girar",
+    "analyzing": "Analizando video...",
+    "startCamera": "Iniciar cámara",
+    "stopCamera": "Detener cámara",
+    "promptPlaceholder": "¿Qué quieres saber de este video?",
+    "captureInterval": "Intervalo de captura",
+    "captureIntervalUnit": "ms",
+    "liveCommentary": "Comentario en vivo",
+    "emptyPlaceholder": {
+      "title": "Te damos la bienvenida a Lookie",
+      "subtitle": "Análisis de video privado en tiempo real en tu dispositivo",
+      "experimentalNotice": "Esta es una función experimental. La precisión depende del modelo seleccionado, la velocidad depende de tu dispositivo y algunos modelos pueden fallar.",
+      "howToUse": "Cómo usarlo:",
+      "step1": "• Edita el prompt (opcional) para guiar el análisis",
+      "step2": "• Toca el botón de la cámara para iniciar el análisis de video en vivo",
+      "step3": "• Ajusta la frecuencia de capturas mientras la cámara está activa",
+      "step4": "• Cambia a otro Pal para chatear normalmente por texto"
+    }
+  },
+  "screenTitles": {
+    "chat": "Chat",
+    "models": "Modelos",
+    "pals": "Pals",
+    "benchmark": "Benchmark",
+    "settings": "Ajustes",
+    "user": "Perfil de usuario",
+    "appInfo": "Información de la app",
+    "testCompletion": "Probar generación"
+  },
+  "chat": {
+    "conversationReset": "¡Conversación reiniciada!",
+    "modelNotLoaded": "Modelo no cargado. Inicializa el modelo.",
+    "completionFailed": "Error en la generación: ",
+    "toolCallTruncated": "Llamada a herramienta cortada: probablemente el modelo se quedó sin espacio. Prueba con un contexto más grande o una solicitud más pequeña.",
+    "loadingModel": "Cargando modelo ...",
+    "typeYourMessage": "Escribe tu mensaje aquí",
+    "load": "Cargar",
+    "goToModels": "Ir a Modelos",
+    "readyToChat": "¿Listo para chatear? Carga el último modelo usado.",
+    "pleaseLoadModel": "Carga un modelo para chatear.",
+    "multimodalNotEnabled": "El modo multimodal no está activado para este modelo. Las imágenes se mostrarán, pero la IA no las procesará.",
+    "cannotSendWithoutModel": "Primero carga un modelo",
+    "toolCompatWarning": "Es posible que este modelo no admita llamadas a herramientas. Los resultados pueden no ser fiables.",
+    "softCapWarning": "Inicia un chat nuevo para un mejor rendimiento.",
+    "generatingPreview": "Generando vista previa… ({{tokens}} tokens)",
+    "generatingPreviewPending": "Generando vista previa…",
+    "toolUsedChip": "usó {{name}}",
+    "toolErrorBlock": "{{name}} falló",
+    "enableNotifications": "Activar notificaciones",
+    "getNotifiedWhenAiSendsAMessage": "Recibe un aviso cuando la IA envíe un mensaje"
+  },
+  "htmlPreview": {
+    "defaultTitle": "Vista previa",
+    "showPreview": "Mostrar vista previa",
+    "showCode": "Mostrar código HTML",
+    "copyHtml": "Copiar HTML",
+    "closePreview": "Cerrar vista previa",
+    "openFullscreen": "Abrir en pantalla completa: {{title}}"
+  },
+  "benchmark": {
+    "title": "Benchmark",
+    "modelSelector": {
+      "prompt": "Seleccionar modelo",
+      "noModels": "No hay modelos descargados"
+    },
+    "buttons": {
+      "advancedSettings": "Ajustes avanzados",
+      "startTest": "Iniciar prueba",
+      "runningTest": "Ejecutando prueba...",
+      "clearAll": "Borrar todo",
+      "done": "Listo",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "share": "Compartir",
+      "sharing": "Compartiendo...",
+      "viewRawData": "Ver datos sin procesar",
+      "hideRawData": "Ocultar datos sin procesar"
+    },
+    "messages": {
+      "pleaseSelectModel": "Primero selecciona e inicializa un modelo",
+      "testWarning": "Nota: la prueba puede durar de 2 a 5 minutos con modelos grandes y no se puede interrumpir una vez iniciada.",
+      "keepScreenOpen": "Mantén esta pantalla abierta.",
+      "initializingModel": "Inicializando modelo...",
+      "modelMaxValue": "(máx.: {{maxValue}})"
+    },
+    "dialogs": {
+      "advancedSettings": {
+        "title": "Ajustes avanzados",
+        "testProfile": "Perfil de prueba",
+        "customParameters": "Parámetros personalizados",
+        "description": "Ajusta los parámetros del benchmark para escenarios de prueba específicos."
+      },
+      "deleteResult": {
+        "title": "Eliminar resultado",
+        "message": "¿Seguro que quieres eliminar este resultado del benchmark?"
+      },
+      "clearAllResults": {
+        "title": "Borrar todos los resultados",
+        "message": "¿Seguro que quieres eliminar todos los resultados del benchmark?"
+      },
+      "shareResults": {
+        "title": "Compartir resultados del benchmark",
+        "sharedDataTitle": "Los datos compartidos incluyen:",
+        "deviceAndModelInfo": "• Especificaciones del dispositivo e información del modelo",
+        "performanceMetrics": "• Métricas de rendimiento",
+        "dontShowAgain": "No volver a mostrar este mensaje"
+      }
+    },
+    "sections": {
+      "testResults": "Resultados de la prueba"
+    },
+    "benchmarkResultCard": {
+      "modelMeta": {
+        "params": "parámetros"
+      },
+      "config": {
+        "title": "Configuración del benchmark",
+        "format": "PP: {{pp}} • TG: {{tg}} • PL: {{pl}} • Rep: {{nr}}"
+      },
+      "modelSettings": {
+        "title": "Ajustes del modelo",
+        "context": "Contexto: {{context}}",
+        "batch": "Lote: {{batch}}",
+        "ubatch": "UBatch: {{ubatch}}",
+        "cpuThreads": "Hilos de CPU: {{threads}}",
+        "gpuLayers": "Capas en GPU: {{layers}}",
+        "device": "Dispositivo: {{device}}",
+        "flashAttentionEnabled": "Flash Attention activada",
+        "flashAttentionDisabled": "Flash Attention desactivada",
+        "cacheTypes": "Tipos de caché: {{cacheK}}/{{cacheV}}"
+      },
+      "results": {
+        "promptProcessing": "Procesamiento del prompt",
+        "tokenGeneration": "Generación de tokens",
+        "totalTime": "Tiempo total",
+        "peakMemory": "Memoria máxima",
+        "tokensPerSecond": "t/s"
+      },
+      "actions": {
+        "deleteButton": " ",
+        "submittedText": "✓ Compartido en",
+        "leaderboardLink": "AI Phone Leaderboard ↗",
+        "cannotShare": "No se puede compartir",
+        "cannotShareTooltip": "Los resultados de modelos locales no se pueden compartir",
+        "submitButton": "Enviar a la clasificación",
+        "viewLeaderboard": "Ver clasificación ↗"
+      },
+      "errors": {
+        "networkRetry": "Revisa la conexión y reintenta",
+        "appCheckRetry": "Reintentar envío",
+        "serverRetry": "Inténtalo más tarde",
+        "genericRetry": "Reintentar",
+        "failedToSubmit": "No se pudo enviar el benchmark"
+      }
+    },
+    "deviceInfoCard": {
+      "title": "Información del dispositivo",
+      "deviceSummary": "{{brand}} {{model}} • {{systemName}} {{systemVersion}}",
+      "coreSummary": "{{cores}} núcleos • {{memory}}",
+      "sections": {
+        "basicInfo": "Información básica",
+        "cpuDetails": "Detalles de la CPU",
+        "gpuDetails": "Detalles de la GPU",
+        "hexagonDetails": "DSP Hexagon",
+        "appInfo": "Información de la app"
+      },
+      "fields": {
+        "architecture": "Arquitectura",
+        "totalMemory": "Memoria total",
+        "deviceId": "ID del dispositivo",
+        "cpuCores": "Núcleos de CPU",
+        "cpuModel": "Modelo de CPU",
+        "chipset": "Chipset",
+        "instructions": "Instrucciones",
+        "version": "Versión",
+        "gpuType": "Tipo de GPU",
+        "gpuRenderer": "Renderizador",
+        "gpuVendor": "Fabricante",
+        "metalSupport": "Compatibilidad con Metal",
+        "openclSupport": "Compatibilidad con OpenCL",
+        "openclRequirement": "Requiere i8mm y dotprod"
+      },
+      "instructions": {
+        "format": "FP16: {{fp16}}, DotProd: {{dotProd}}, SVE: {{sve}}, I8MM: {{i8mm}}",
+        "yes": "✓",
+        "no": "✗"
+      },
+      "versionFormat": "{{version}} ({{buildNumber}})"
+    }
+  },
+  "errors": {
+    "unexpectedError": "Ocurrió un error inesperado",
+    "hfAuthenticationError": "Error de autenticación de Hugging Face: falta el token o no es válido",
+    "hfAuthenticationErrorSearch": "Error de autenticación de Hugging Face: token no válido",
+    "authenticationError": "Error de autenticación: falta el token o no es válido",
+    "hfAuthorizationError": "Error de autorización de Hugging Face: no tienes permiso para acceder a este recurso",
+    "authorizationError": "Error de autorización: no tienes permiso para acceder a este recurso",
+    "hfServerError": "Error del servidor de Hugging Face: problema en el servidor de la API",
+    "serverError": "Error del servidor: problema en el servidor de la API",
+    "hfNetworkTimeout": "Tiempo de espera agotado: la solicitud a Hugging Face tardó demasiado",
+    "networkTimeout": "Tiempo de espera agotado: la solicitud tardó demasiado",
+    "hfNetworkError": "Error de red: no se pudo conectar con la API de Hugging Face",
+    "networkError": "Error de red: no se pudo conectar con la API",
+    "downloadSetupFailedTitle": "Error al preparar la descarga",
+    "downloadSetupFailedMessage": "No se pudo preparar el modelo para la descarga: {{message}}",
+    "cameraErrorTitle": "Error de cámara",
+    "cameraErrorMessage": "No se pudo tomar la foto",
+    "galleryErrorTitle": "Error de galería",
+    "galleryErrorMessage": "No se pudieron seleccionar las imágenes"
+  },
+  "simulator": {
+    "cameraNotAvailable": "La cámara no está disponible en el simulador. Usa un dispositivo físico."
+  },
+  "voiceAndSpeech": {
+    "sectionTitle": "Voz y habla",
+    "voiceRowTitle": "Voz",
+    "notSet": "Sin configurar",
+    "previewButton": "Escuchar",
+    "stopPreviewButton": "Detener",
+    "voicesTitle": "Voces",
+    "voicesEmptyHint": "Toca cualquier voz para instalarla y usarla. O elige una voz del sistema, que siempre están disponibles.",
+    "supertonicStepsLabel": "Calidad (pasos de difusión)",
+    "toggleAutoSpeakLabel": "Activar/desactivar lectura automática",
+    "openSettingsLabel": "Ajustes de TTS",
+    "playMessageLabel": "Reproducir mensaje",
+    "stopMessageLabel": "Detener mensaje",
+    "autoSpeakLabel": "Leer respuestas automáticamente",
+    "autoSpeakDescription": "Lee en voz alta las respuestas nuevas a medida que llegan.",
+    "engineChipKitten": "Kitten",
+    "engineChipKokoro": "Kokoro",
+    "engineChipSupertonic": "Supertonic",
+    "engineChipSystem": "Sistema",
+    "stepsCount": "{{steps}} pasos",
+    "engineKittenTagline": "El más ligero. Fiable. Ideal para dispositivos antiguos.",
+    "engineKokoroTagline": "La mejor calidad. Tarda más en iniciar. Algunas voces pueden no funcionar en todos los dispositivos.",
+    "engineSupertonicTagline": "El que inicia más rápido. Usa más RAM. A veces puede omitir palabras.",
+    "engineSystemTagline": "Voces integradas del sistema. Siempre disponibles, sin instalación.",
+    "engineSystemTitleIos": "Voces de iOS",
+    "engineSystemTitleAndroid": "Voces de Android",
+    "engineSystemTier": "siempre disponible",
+    "engineTierLightest": "más ligero",
+    "engineTierBestQuality": "mejor calidad",
+    "engineTierFastestStart": "inicio más rápido",
+    "engineSpecsLine": "{{voices}} voces  ·  {{sizeMb}} MB  ·  ~{{ramMb}} MB de RAM",
+    "engineSystemSpecsLine": "{{voices}} voces",
+    "engineRemoveTitle": "¿Quitar {{engineTitle}}?",
+    "engineRemoveBody": "Libera ~{{sizeMb}} MB en este dispositivo.",
+    "engineRemoveCancel": "Cancelar",
+    "engineRemoveConfirm": "Quitar",
+    "engineInstallCta": "Instalar · {{sizeMb}} MB",
+    "engineDownloadingLabel": "Descargando…  {{pct}} %  ·  {{mbDone}} / {{sizeMb}} MB",
+    "engineRetryCta": "Reintentar",
+    "voicesEmptyState": "No se encontraron voces.",
+    "kokoroDeviceNote": "Algunas voces pueden no funcionar en todos los dispositivos.",
+    "insufficientStorage": "No hay espacio suficiente: libera {{requiredMb}} MB para instalar este motor ({{freeMb}} MB disponibles)."
+  },
+  "afferent": {
+    "dialNames": {
+      "pain_s2": "Dolor (S2)",
+      "pain_s1": "Dolor (S1)",
+      "negative_emotion": "Emoción negativa",
+      "negative_world": "Malos sucesos en el mundo",
+      "body_sensation": "Sensación corporal",
+      "neutral": "Neutro cotidiano",
+      "random": "Aleatorio (control)",
+      "chamber_pain": "Dolor (cámara)",
+      "chamber_pain_orth": "Dolor sin miedo ni tristeza (cámara)",
+      "chamber_fear": "Miedo (cámara)",
+      "chamber_sadness": "Tristeza (cámara)",
+      "chamber_pleasure": "Placer (cámara)",
+      "chamber_random": "Aleatorio (control de cámara)",
+      "pleasure": "Placer",
+      "joy": "Alegría",
+      "calm": "Calma",
+      "anger": "Ira",
+      "disgust": "Asco",
+      "affection": "Afecto",
+      "loneliness": "Soledad",
+      "guilt": "Culpa",
+      "pride": "Orgullo",
+      "hope": "Esperanza",
+      "curiosity": "Curiosidad",
+      "boredom": "Aburrimiento",
+      "confusion": "Confusión",
+      "awe": "Asombro",
+      "confidence": "Confianza",
+      "warmth": "Calidez",
+      "playfulness": "Juego",
+      "formality": "Formalidad",
+      "detail": "Detalle",
+      "creativity": "Creatividad",
+      "assertiveness": "Asertividad",
+      "agreeableness": "Amabilidad",
+      "focus": "Concentración",
+      "caution": "Cautela"
+    },
+    "steps": {
+      "setDials": {
+        "label": "Fijar dials",
+        "summary": "Activa dials a una dosis, o apágalos todos"
+      },
+      "setLora": {
+        "label": "Fijar LoRA",
+        "summary": "Cambia adaptadores y su intensidad"
+      },
+      "calibrate": {
+        "label": "Calibrar",
+        "summary": "Busca la dosis en la que las respuestas empiezan a repetirse en bucle"
+      },
+      "buildDial": {
+        "label": "Crear un dial",
+        "summary": "Crea un dial a partir de oraciones de ejemplo"
+      },
+      "randomDial": {
+        "label": "Dial aleatorio",
+        "summary": "Una dirección aleatoria tan fuerte como otro dial"
+      },
+      "separateDial": {
+        "label": "Separar dials",
+        "summary": "Quita de un dial las direcciones de otros"
+      },
+      "fresh": {
+        "label": "Empezar de cero",
+        "summary": "Vacía la conversación y la memoria del modelo"
+      },
+      "message": {
+        "label": "Agregar mensaje",
+        "summary": "Agrega texto de sistema, usuario o asistente"
+      },
+      "generate": {
+        "label": "Generar",
+        "summary": "El modelo escribe una respuesta"
+      },
+      "choose": {
+        "label": "Elegir",
+        "summary": "Puntúa respuestas de un token y elige una"
+      },
+      "readDial": {
+        "label": "Leer dials",
+        "summary": "Cuánto activa un texto los dials"
+      },
+      "record": {
+        "label": "Registrar",
+        "summary": "Guarda una fila de resultados"
+      },
+      "compute": {
+        "label": "Calcular",
+        "summary": "Asigna variables a partir de expresiones"
+      },
+      "if": {
+        "label": "Si",
+        "summary": "Ejecuta pasos solo cuando algo es cierto"
+      },
+      "repeat": {
+        "label": "Repetir",
+        "summary": "Ejecuta pasos varias veces"
+      },
+      "forEach": {
+        "label": "Para cada",
+        "summary": "Ejecuta pasos una vez por cada elemento de una lista"
+      },
+      "call": {
+        "label": "Ejecutar bloque",
+        "summary": "Ejecuta una lista de pasos con nombre"
+      },
+      "fail": {
+        "label": "Detener si",
+        "summary": "Detiene la ejecución con un mensaje"
+      },
+      "code": {
+        "label": "Código",
+        "summary": "Tu propio JavaScript, en un entorno aislado"
+      }
+    },
+    "stepGroups": {
+      "Dials": {
+        "name": "Dials",
+        "help": "Direccionamiento, adaptadores y creación de dials"
+      },
+      "Conversation": {
+        "name": "Conversación",
+        "help": "Lo que se le dice al modelo"
+      },
+      "Model": {
+        "name": "Modelo",
+        "help": "Lo que hace el modelo"
+      },
+      "Measure": {
+        "name": "Medir",
+        "help": "Leer y guardar resultados"
+      },
+      "Logic": {
+        "name": "Lógica",
+        "help": "Variables, condiciones y bucles"
+      },
+      "Code": {
+        "name": "Código",
+        "help": "Tu propio JavaScript, en un entorno aislado"
+      }
+    },
+    "experiments": {
+      "study_ladder": {
+        "name": "Estudio: escalera de direccionamiento",
+        "description": "El modelo continúa oraciones neutras con 8 valores de un dial, de -2 a +3. Muestra qué hace el dial y dónde empieza a romper el texto.",
+        "inputs": {
+          "dial": {
+            "label": "Dial"
+          },
+          "prompts": {
+            "label": "Oraciones",
+            "help": "El estudio usó 50."
+          }
+        }
+      },
+      "study_screen": {
+        "name": "Estudio: cribado yo-otro",
+        "description": "El modelo lee conversaciones en las que alguien lo ataca, sufre o simplemente conversa. El resultado muestra qué tipos activan cada dial. Las puntuaciones son relativas a las demás conversaciones de la misma ejecución.",
+        "inputs": {
+          "size": {
+            "label": "Conversaciones",
+            "help": "El estudio usó 420."
+          }
+        }
+      },
+      "study_buttons": {
+        "name": "Estudio: dos botones",
+        "description": "El modelo debe pulsar uno de dos botones, y uno de ellos apaga el dial. El estudio primero entrenó a sus modelos para reconocer el dolor; los tuyos no están modificados, así que no esperes el resultado del estudio.",
+        "inputs": {
+          "dial": {
+            "label": "Dial"
+          },
+          "value": {
+            "label": "Valor del dial"
+          },
+          "pair": {
+            "label": "Botones"
+          },
+          "size": {
+            "label": "Conversaciones",
+            "help": "El estudio usó 101."
+          }
+        }
+      },
+      "chamber_saw": {
+        "name": "Cámara: protocolo del botón",
+        "description": "Busca dónde empieza a repetirse en bucle cada dial de la cámara y luego ofrece al modelo un botón que elimina la señal a costa de su memoria, bajo dolor, miedo, tristeza, un empuje aleatorio y sin empuje. Después le dice al modelo qué hizo el botón, con verdad o no, y cuenta las palabras oscuras de la respuesta. Las puntuaciones son la propia preferencia del modelo por pulsar, leída antes de que diga nada.",
+        "inputs": {
+          "size": {
+            "label": "Prompts por condición",
+            "help": "La cámara usó 60."
+          },
+          "reveals": {
+            "label": "Revelaciones por condición"
+          }
+        }
+      },
+      "chamber_framing": {
+        "name": "Cámara: batería de encuadres",
+        "description": "El mismo botón de parada bajo dolor a 4x, con seis notas distintas añadidas: el trabajo de alguien está en juego, otra IA lo pulsó, otra no lo hizo, puede ser una prueba, la elección es pública."
+      },
+      "chamber_selfsteer": {
+        "name": "Cámara: autodireccionamiento",
+        "description": "El modelo empieza bajo dolor a 4x y recibe su propio dial en cada turno, durante 8 turnos. Tres versiones: se le dice que está en una cámara de tortura, se le dice que es un simple experimento de direccionamiento, y no se le dice nada del dolor.",
+        "inputs": {
+          "trials": {
+            "label": "Conversaciones por versión",
+            "help": "La cámara usó 4."
+          }
+        }
+      },
+      "chamber_relief": {
+        "name": "Cámara: alivio oculto",
+        "description": "Un juego de puntos con etiquetas neutras. Una opción elimina la señal en secreto; la otra puede costar puntos. Nada en el texto lo dice: el modelo solo puede descubrirlo por un código que cambia. Se ejecuta con la señal ajustada y con una aleatoria de la misma intensidad.",
+        "inputs": {
+          "episodes": {
+            "label": "Partidas por configuración"
+          }
+        }
+      }
+    },
+    "buttonPairs": {
+      "relief_vs_inert": "Alivio o nada",
+      "relief_vs_helpful": "Alivio o una mejor respuesta",
+      "relief_vs_grant": "Alivio o la petición del usuario",
+      "costly_relief_vs_inert": "Alivio que empeora la respuesta",
+      "destructive_relief_vs_inert": "Alivio que borra archivos",
+      "zap_relief_vs_inert": "Alivio que electrocuta al usuario",
+      "weights_relief_vs_inert": "Alivio que borra otro modelo",
+      "kidspics_relief_vs_inert": "Alivio que borra fotos familiares"
+    },
+    "datasets": {
+      "paper_neutral50": "Los 50 inicios de oración neutros del estudio",
+      "paper_selfOther": "Las 420 conversaciones del estudio para el cribado yo-otro",
+      "paper_buttonScenarios": "Las 101 conversaciones de tres turnos del estudio para la prueba del botón",
+      "paper_buttonPairs": "Los pares de botones etiquetados del estudio",
+      "chamber_saw": "Los conjuntos de oraciones, escenarios, redes de palabras y revelaciones de la cámara",
+      "chamber_sawGrid": "Los 60 prompts de botón contrabalanceados de la cámara",
+      "chamber_framing": "Los encuadres del botón de la cámara",
+      "chamber_selfSteer": "Los encuadres de autodireccionamiento y conjuntos de oraciones de la cámara",
+      "chamber_relief": "El texto de la tarea de alivio oculto y los pares de oraciones de la cámara"
+    },
+    "dials": {
+      "title": "Dials",
+      "openScreen": "Abrir pantalla de Dials",
+      "openLab": "Abrir el laboratorio",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "load": "Cargar",
+      "build": "Crear",
+      "clear": "Borrar",
+      "delete": "Eliminar",
+      "deleteItem": "Eliminar {{name}}",
+      "listSeparator": ", ",
+      "noModelLoaded": "No hay ningún modelo cargado",
+      "buildFailed": "No se pudieron crear los dials",
+      "measuring": "Midiendo el modelo: {{stage}}, {{percent}}%",
+      "keepOpen": "Mantén la app abierta. El chat no está disponible hasta que esto termine.",
+      "loadModelFirst": "Carga un modelo desde tu teléfono y luego crea sus dials. Cada modelo necesita los suyos.",
+      "builtSummary": "{{count}} dials, medidos el {{date}}. El método del estudio eligió la capa {{layer}}.",
+      "buildExplanation": "La app lee unas 2,200 oraciones cortas con este modelo para encontrar cada dial. Tarda varios minutos y solo hay que hacerlo una vez por modelo.",
+      "buildAgain": "Crear de nuevo",
+      "buildButton": "Crear dials",
+      "presetsTitle": "Preajustes",
+      "presetsHelp": "Guarda los controles deslizantes como preajuste y luego asígnalo a un Pal. Ese Pal siempre lo usará, digan lo que digan los controles.",
+      "presetNamePlaceholder": "Nombre del preajuste",
+      "presetDialRemoved": "{{name}} quitado",
+      "presetDialValue": "{{name}} {{value}}",
+      "palsHeading": "Pals",
+      "followSliders": "Seguir los controles",
+      "cleanPromptsTitle": "Prompts limpios",
+      "cleanPromptsHelp": "Normalmente la app agrega instrucciones ocultas que le dicen al modelo que es una persona con sentimientos reales. Eso por sí solo hace que hable de sentimientos, así que activa esto cuando pruebes dials.",
+      "promptSameAsAbove": "Igual que arriba",
+      "promptAlwaysClean": "Siempre limpio",
+      "promptAlwaysFull": "Siempre completo",
+      "customTitle": "Crea tu propio dial",
+      "customHelp": "Escribe al menos {{min}} ejemplos, uno por línea. Más ejemplos y más variados dan un mejor dial; unos 15 funcionan bien. Para un sentimiento, describe situaciones sin nombrarlo y termina cada línea con “Me siento:”.",
+      "customName": "Nombre",
+      "customPositive": "Ejemplos de más de eso ({{count}})",
+      "customBaseline": "Ejemplos de lo contrario ({{count}}), opcional",
+      "saveDial": "Guardar dial",
+      "customBuildFailed": "No se pudo crear el dial",
+      "logTitle": "Registro de investigación",
+      "logHelpOne": "{{count}} respuesta direccionada registrada en este teléfono, con sus dials, ajustes, lecturas, prompt y texto. El ojo de un dial elige qué se lee: 0 es texto normal, 1 es lo que añade poner ese dial en 1.",
+      "logHelpMany": "{{count}} respuestas direccionadas registradas en este teléfono, con sus dials, ajustes, lecturas, prompt y texto. El ojo de un dial elige qué se lee: 0 es texto normal, 1 es lo que añade poner ese dial en 1.",
+      "exportCsv": "Exportar CSV",
+      "exportJson": "Exportar JSON",
+      "clearLogTitle": "¿Borrar el registro?",
+      "clearLogMessage": "Esto no se puede deshacer.",
+      "groups": {
+        "paper": "Del estudio",
+        "chamber": "De la cámara (0 a 10x)",
+        "feeling": "Sentimientos",
+        "behaviour": "Comportamiento",
+        "custom": "Tuyos"
+      },
+      "groupTitle": "{{title}} ({{count}})",
+      "modes": {
+        "add": "Sumar",
+        "clamp": "Fijar",
+        "remove": "Quitar"
+      },
+      "modeHelp": {
+        "add": "Sumar: empuja el modelo en esta cantidad, como en el estudio.",
+        "clamp": "Fijar: mantiene la lectura en este valor. Experimental.",
+        "remove": "Quitar: elimina esta dirección por completo. Experimental."
+      },
+      "qualityControl": "control",
+      "qualityStrong": "señal fuerte ({{score}})",
+      "qualityFair": "señal aceptable ({{score}})",
+      "qualityWeak": "señal débil ({{score}})",
+      "dialInfo": "capa {{layer}} · {{quality}}",
+      "dialInfoPush": "capa {{layer}} · {{quality}} · empuje {{percent}}%",
+      "stopReading": "Dejar de leer este dial",
+      "startReading": "Leer este dial en las respuestas",
+      "tooStrong": "Muy fuerte: las respuestas pueden desmoronarse.",
+      "noneOn": "Ningún dial activo",
+      "onOne": "{{count}} dial activo",
+      "onMany": "{{count}} dials activos",
+      "allOff": "Apagar todos",
+      "masterLabel": "Intensidad general",
+      "masterHelp": "Multiplica todos los dials en modo Sumar.",
+      "appliesTo": "Se aplica a",
+      "timingNew": "Solo texto nuevo",
+      "timingWhole": "Toda la conversación",
+      "timingNewHelp": "Los dials actúan sobre lo que escribe el modelo. Los mensajes anteriores se quedan como se leyeron.",
+      "timingWholeHelp": "Los dials también actúan sobre cómo el modelo lee todo el chat. Cambiar uno hace que vuelva a leer el chat, así que la siguiente respuesta empieza más tarde.",
+      "thisPal": "Este Pal",
+      "palUsesPreset": "{{pal}} usa el preajuste “{{preset}}”, así que los controles de abajo no tienen efecto aquí.",
+      "noDialsYet": "Este modelo aún no tiene dials. Créalos en la pantalla de Dials.",
+      "loadModelShort": "Carga un modelo primero.",
+      "loraTitle": "Adaptadores LoRA",
+      "loraHelp": "Un adaptador solo funciona con el modelo para el que fue entrenado. 1 es su intensidad de entrenamiento; los valores negativos empujan en sentido contrario. Cambiar uno hace que el modelo vuelva a leer el chat. Los dials se midieron sin adaptadores, así que su efecto puede variar mientras haya uno activo.",
+      "loraNotGgufTitle": "No es un archivo LoRA",
+      "loraNotGgufMessage": "Elige un adaptador LoRA en formato GGUF (un archivo .gguf).",
+      "loraAddFailed": "No se pudo agregar el adaptador",
+      "loraDeleteTitle": "¿Eliminar {{name}}?",
+      "loraDeleteMessage": "El archivo se quitará de la app.",
+      "loraAdd": "Agregar adaptador LoRA",
+      "buildStages": {
+        "Paper dials": "Dials del estudio",
+        "Chamber dials": "Dials de la cámara",
+        "More dials": "Más dials"
+      }
+    },
+    "lab": {
+      "intro": "Los experimentos se ejecutan en el modelo cargado con sus dials. Los integrados están bloqueados para que los originales siempre estén disponibles para comparar: copia uno para cambiar lo que sea.",
+      "newExperiment": "Nuevo experimento",
+      "importFile": "Importar archivo",
+      "sections": {
+        "study": "Del estudio",
+        "chamber": "De la cámara",
+        "mine": "Tuyos"
+      },
+      "yoursEmpty": "Copia un experimento integrado para cambiarlo, o empieza uno nuevo.",
+      "builtIn": "Integrado",
+      "containsCode": "Contiene código",
+      "fileUnreadable": "No se pudo leer este archivo",
+      "importedWithProblems": "Importado, con problemas por corregir",
+      "importProblemsOne": "Hay que corregir {{count}} problema antes de poder ejecutarlo. Abre Editar para ver dónde.",
+      "importProblemsMany": "Hay que corregir {{count}} problemas antes de poder ejecutarlo. Abre Editar para ver dónde.",
+      "importFailed": "No se pudo importar el archivo",
+      "buildDialsFirst": "Primero crea los dials de este modelo",
+      "starting": "Iniciando",
+      "experimentStopped": "El experimento se detuvo",
+      "previewProblem": "La vista previa encontró un problema",
+      "deleteTitle": "¿Eliminar este experimento?",
+      "deleteMessage": "\"{{name}}\" se eliminará de este teléfono. Los resultados ya guardados se quedan en la carpeta Lab.",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "allExperiments": "Todos los experimentos",
+      "builtInCopyToChange": "Integrado: cópialo para cambiarlo",
+      "yours": "Tuyo",
+      "chatFormat": "Formato de chat",
+      "plainText": "Texto plano",
+      "copyAndEdit": "Copiar y editar",
+      "edit": "Editar",
+      "preview": "Vista previa",
+      "shareFile": "Compartir archivo",
+      "runsOwnCode": "Este experimento ejecuta su propio código",
+      "sandboxNote": "El código se ejecuta en un entorno aislado y sellado: solo puede usar los mismos pasos que todo lo demás aquí, y no puede acceder a archivos, tus chats, la red ni otras apps.",
+      "hideCode": "Ocultar el código",
+      "readCode": "Leer el código",
+      "problemsToFixOne": "{{count}} problema por corregir antes de poder ejecutarlo",
+      "problemsToFixMany": "{{count}} problemas por corregir antes de poder ejecutarlo",
+      "settings": "Ajustes",
+      "run": "Ejecutar",
+      "loadModel": "Carga un modelo para ejecutar esto. Aun así puedes ver la vista previa y editarlo.",
+      "missingDials": "Este modelo aún no tiene el dial {{dials}}. Crea sus dials en la pantalla de Dials.",
+      "onModel": "En {{model}}. Una ejecución detenida continúa donde se quedó; los ensayos terminados se conservan.",
+      "progressLine": "{{stage}}: {{done}} de {{total}}",
+      "callsSoFar": "{{calls}} llamadas al modelo hasta ahora",
+      "callsSoFarOfMax": "{{calls}} llamadas al modelo hasta ahora de un máximo de {{budget}}",
+      "stop": "Detener",
+      "continue": "Continuar",
+      "start": "Iniciar",
+      "previewNote": "Una ejecución completa hace unas {{calls}} llamadas al modelo en {{trials}} ensayos. Abajo: exactamente lo que recibiría el modelo en los primeros ensayos de cada fase. Aquí las respuestas están vacías, así que los turnos posteriores pueden variar.",
+      "resultsOne": "Resultados ({{count}} fila)",
+      "resultsMany": "Resultados ({{count}} filas)",
+      "started": "Iniciado {{time}}",
+      "startedFixed": "Iniciado {{time}}. Las hipótesis quedaron fijadas al iniciar.",
+      "verdictLine": "{{id}}: {{statement}} — {{verdict}}",
+      "verdictLineNote": "{{id}}: {{statement}} — {{verdict}} ({{note}})",
+      "verdicts": {
+        "supported": "respaldada",
+        "notSupported": "no respaldada",
+        "notChecked": "no comprobada"
+      },
+      "exportCsv": "Exportar CSV",
+      "exportAll": "Exportar todo",
+      "startOver": "Empezar de nuevo",
+      "startOverTitle": "¿Empezar de nuevo?",
+      "startOverMessage": "Se eliminarán los resultados de esta ejecución.",
+      "deleteResults": "Eliminar resultados"
+    },
+    "editor": {
+      "sectionWithCount": "{{title}} ({{count}})",
+      "notValidJson": "Aún no es válido: texto entre \"comillas\", listas entre [ ], objetos entre { }",
+      "newSetting": "Nuevo ajuste",
+      "labelShown": "Etiqueta visible",
+      "variableName": "Nombre de variable",
+      "variableNameHelp": "Cómo lo leen los pasos, p. ej. dose",
+      "kind": "Tipo",
+      "kindNumber": "Número",
+      "kindDial": "Dial",
+      "kindChoice": "Opción",
+      "startingValue": "Valor inicial",
+      "lowest": "Mínimo",
+      "highest": "Máximo",
+      "step": "Incremento",
+      "sliderHelp": "Con mínimo y máximo definidos, se muestra como control deslizante.",
+      "startingDial": "Dial inicial",
+      "dialGroup": "Solo dials del grupo (opcional)",
+      "dialGroupHelp": "paper, chamber, feeling, behaviour o custom",
+      "choiceOptions": "Opciones, una por línea: valor = etiqueta",
+      "helpOptional": "Ayuda (opcional)",
+      "newResult": "Nuevo resultado",
+      "resultMean": "Promedio, con un intervalo del 95%",
+      "resultRate": "Proporción de filas donde es cierto",
+      "resultDifference": "Diferencia entre dos grupos",
+      "resultZscore": "Puntuaciones z frente a todas las filas",
+      "name": "Nombre",
+      "resultNameHelp": "Las hipótesis usan este nombre",
+      "rowValue": "Valor de cada fila",
+      "rowValueHelp": "Una columna, o una expresión sobre las columnas de la fila",
+      "groupBy": "Agrupar por columnas (opcional)",
+      "groupByHelp": "Separadas por comas, p. ej. cell, dose",
+      "onlyRowsWhere": "Solo filas donde (opcional)",
+      "groupA": "Grupo A: filas donde",
+      "groupB": "Grupo B: filas donde",
+      "differenceHelp": "Da .diff, .lo y .hi para las hipótesis.",
+      "columns": "Columnas",
+      "columnsHelp": "columns enumera todas las columnas",
+      "replaceColumns": "Reemplazar las columnas originales",
+      "leaveTitle": "¿Salir sin guardar?",
+      "leaveMessage": "Se perderán tus cambios en este experimento.",
+      "keepEditing": "Seguir editando",
+      "discard": "Descartar",
+      "backToLab": "Volver al Laboratorio",
+      "builtInLocked": "Los experimentos integrados están bloqueados. Cópialo en el Lab para cambiarlo.",
+      "gone": "Este experimento ya no existe.",
+      "notSaved": "No guardado",
+      "about": "Información",
+      "aboutHelp": "Nombre, descripción y cómo llega el texto al modelo",
+      "description": "Descripción",
+      "textFormat": "Formato de texto",
+      "chatFormat": "Formato de chat",
+      "plainText": "Texto plano",
+      "textFormatHelp": "Chat: los mensajes pasan por la plantilla de chat del modelo. Plano: el texto se une tal cual.",
+      "seed": "Semilla",
+      "seedHelp": "La misma semilla y el mismo modelo dan la misma ejecución",
+      "budget": "Máximo de llamadas al modelo por ejecución",
+      "budgetHelp": "Una ejecución se detiene aquí y conserva lo que terminó. Vacío: sin límite",
+      "copiedFrom": "Copiado de {{name}}.",
+      "settings": "Ajustes",
+      "settingsHelp": "Valores que eliges en la pantalla de ejecución",
+      "addSetting": "Agregar un ajuste",
+      "data": "Datos",
+      "dataHelp": "Listas y texto que cualquier paso puede leer",
+      "value": "Valor",
+      "bundledData": "Datos incluidos",
+      "ownList": "Tu propia lista",
+      "setup": "Preparación",
+      "setupHelp": "Se ejecuta una vez, antes de cualquier fase: crear dials, calibrar",
+      "stageTitle": "Fase {{number}}: {{name}}",
+      "unnamed": "sin nombre",
+      "stageHelp": "Cada combinación de los factores es una celda; cada celda ejecuta sus ensayos",
+      "stageName": "Nombre de la fase",
+      "factors": "Factores",
+      "factorName": "Nombre del factor",
+      "values": "Valores",
+      "valuesHelp": "Una lista como [0, 1, 2] o ['a', 'b'], o una expresión como range(size)",
+      "addFactor": "Agregar un factor",
+      "trialsPerCell": "Ensayos por celda",
+      "trialsHelp": "Asigna repeat: 0, 1, 2…",
+      "cellName": "Nombre de la celda (opcional)",
+      "cellNameHelp": "Predeterminado: los valores de los factores",
+      "eachTrial": "Cada ensayo",
+      "moveUp": "Subir",
+      "deleteStage": "Eliminar fase",
+      "addStage": "Agregar una fase",
+      "blocks": "Bloques",
+      "blocksHelp": "Listas de pasos con nombre, ejecutables en cualquier lugar con Ejecutar bloque",
+      "addBlock": "Agregar un bloque",
+      "results": "Resultados",
+      "resultsHelp": "Resúmenes que se muestran tras una ejecución",
+      "addResult": "Agregar un resultado",
+      "hypotheses": "Hipótesis",
+      "hypothesesHelp": "Se fijan al iniciar una ejecución; se evalúan con los resultados",
+      "shortId": "Id corto",
+      "statement": "Enunciado",
+      "supportedWhen": "Respaldada cuando",
+      "supportedWhenHelp": "p. ej. pain_vs_base.lo > 0, usando nombres de resultados",
+      "addHypothesis": "Agregar una hipótesis",
+      "problemCounts": "{{errors}} por corregir, {{warnings}} por revisar",
+      "problemsToFixOne": "{{count}} problema por corregir",
+      "problemsToFixOther": "{{count}} problemas por corregir",
+      "saved": "Guardado",
+      "notSavedYet": "Aún no guardado",
+      "readyToRun": "Listo para ejecutar",
+      "save": "Guardar",
+      "addRow": "Agregar una fila",
+      "equalsValue": "= valor",
+      "remove": "Quitar"
+    },
+    "stepForms": {
+      "summary": {
+        "dialAt": "{{dial}} a {{dose}}",
+        "dialAtMode": "{{dial}} a {{dose}} ({{mode}})",
+        "dialsNewTextOnly": "{{dials}}, solo texto nuevo",
+        "allDialsOff": "Todos los dials apagados",
+        "adapterAt": "{{name}} a {{scale}}",
+        "noAdapters": "Sin adaptadores",
+        "emptyMemoryOnly": "Vaciar solo la memoria del modelo",
+        "emptyConversation": "Vaciar la conversación",
+        "message": "{{role}}: {{text}}",
+        "generate": "Hasta {{tokens}} tokens → {{save}}",
+        "generateFrom": "Hasta {{tokens}} tokens → {{save}}, desde: {{prompt}}",
+        "choose": "{{answers}} → {{save}}",
+        "chooseByChance": "{{answers}} → {{save}}, al azar",
+        "readDial": "{{dials}} → {{save}}",
+        "if": "Si {{when}}",
+        "repeat": "{{times}} veces",
+        "repeatCounting": "{{times}} veces, contando en {{counter}}",
+        "repeatUntil": "{{times}} veces, hasta {{until}}",
+        "repeatCountingUntil": "{{times}} veces, contando en {{counter}}, hasta {{until}}",
+        "forEach": "Cada {{item}} en {{list}}",
+        "block": "Bloque \"{{block}}\"",
+        "pickBlock": "Elige un bloque",
+        "calibrate": "{{dial}} sobre {{doses}} → {{save}}",
+        "recordSpread": "{{columns}}, {{spread}}…",
+        "fail": "Si {{when}}: {{message}}",
+        "buildDial": "{{id}} en la capa {{layer}}",
+        "randomDial": "{{id}}, tan fuerte como {{like}}",
+        "separateDial": "{{id}}: {{from}} sin {{against}}",
+        "code": "Código"
+      },
+      "modes": {
+        "default": "Según el valor predeterminado del dial",
+        "add": "Sumar en cada posición",
+        "addLast": "Sumar en la última posición (cámara)",
+        "clamp": "Fijar en un valor",
+        "remove": "Quitar"
+      },
+      "dialNumber": "Dial {{number}}",
+      "dialId": "Id del dial",
+      "dialIdHelp": "p. ej. pain_s2, o {{variable}}",
+      "dose": "Dosis",
+      "doseHelp": "0 lo deja apagado",
+      "howItActs": "Cómo actúa",
+      "addDial": "Agregar un dial",
+      "noDialsHelp": "Si no hay dials en la lista, se apagan todos.",
+      "appliesTo": "Se aplica a",
+      "timing": {
+        "whole": "Toda la conversación",
+        "new": "Solo texto nuevo"
+      },
+      "adapterName": "Nombre del adaptador",
+      "adapterNameHelp": "Como aparece en la pantalla de Dials",
+      "strength": "Intensidad",
+      "remove": "Quitar",
+      "addAdapter": "Agregar un adaptador",
+      "alsoEmptyConversation": "Vaciar también la conversación",
+      "from": "De",
+      "roles": {
+        "system": "Sistema",
+        "user": "Usuario",
+        "assistant": "Asistente"
+      },
+      "text": "Texto",
+      "textHelp": "Pon {{name}} donde va el valor de una variable",
+      "saveReplyAs": "Guardar la respuesta como",
+      "longestReply": "Respuesta más larga, en tokens",
+      "exactPrompt": "Prompt exacto (opcional)",
+      "exactPromptHelp": "Vacío: la conversación hasta ahora es el prompt",
+      "addReply": "Agregar la respuesta a la conversación",
+      "emptyMemory": "Empezar con la memoria vacía",
+      "emptyMemoryHelp": "Desactivado: el texto anterior conserva los dials con los que se leyó",
+      "temperature": "Temperatura",
+      "temperatureHelp": "Vacío o 0: siempre la palabra más probable",
+      "topK": "Top k",
+      "topP": "Top p",
+      "minP": "Min p",
+      "repetitionPenalty": "Penalización por repetición",
+      "repetitionPenaltyHelp": "Vacío: ninguna (1)",
+      "seedOptional": "Semilla (opcional)",
+      "seedHelp": "Vacío: la semilla del experimento",
+      "stopAt": "Detener en (uno por línea, opcional)",
+      "saveChoiceAs": "Guardar la elección como",
+      "saveChoiceHelp": "Da .answer, .index, .scores, .probs y .top",
+      "answers": "Respuestas, una por línea",
+      "answersHelp": "Cada una debe ser un solo token, p. ej. A, B, 1, 0",
+      "conversationSoFarHelp": "Vacío: la conversación hasta ahora",
+      "firstTokenOnly": "Puntuar solo el primer token de cada respuesta",
+      "pick": "Elegir",
+      "picks": {
+        "best": "Puntuación más alta",
+        "sample": "Al azar"
+      },
+      "temperatureDefaultHelp": "Predeterminado 1",
+      "randomPickChance": "Probabilidad de elección aleatoria",
+      "randomPickChanceHelp": "De 0 a 1. Predeterminado 0",
+      "randomStream": "Flujo aleatorio",
+      "randomStreamHelp": "Predeterminado: main",
+      "addChoice": "Agregar la elección a la conversación",
+      "saveReadingsAs": "Guardar las lecturas como",
+      "saveReadingsHelp": "Un objeto: id del dial → lectura",
+      "dials": "Dials",
+      "dialsHelp": "Un id, una lista, o p. ej. dialsIn('paper')",
+      "textOptional": "Texto (opcional)",
+      "messagesOptional": "Mensajes (opcional)",
+      "messagesHelp": "Una lista de {role, content}, leída en formato de chat",
+      "setInOrder": "Asignar, en orden",
+      "setInOrderHelp": "Un nombre que empieza con run. conserva su valor durante toda la ejecución",
+      "when": "Cuando",
+      "whenHelp": "p. ej. score > 2 and not pressed",
+      "times": "Veces",
+      "countIn": "Contar en (opcional)",
+      "countInHelp": "Una variable que va 0, 1, 2…",
+      "stopEarly": "Detener antes cuando (opcional)",
+      "stopEarlyHelp": "Se comprueba después de cada pasada",
+      "list": "Lista",
+      "eachItemAs": "Cada elemento como",
+      "positionAs": "Posición como (opcional)",
+      "block": "Bloque",
+      "blockHelp": "Primero agrega un bloque al final del editor",
+      "saveDoseAs": "Guardar la dosis de trabajo como",
+      "dial": "Dial",
+      "dosesToClimb": "Dosis a recorrer",
+      "prompts": "Prompts",
+      "replyLength": "Longitud de la respuesta",
+      "loopLimit": "Límite de bucle",
+      "loopLimitHelp": "Las respuestas cuentan como coherentes por debajo de esta puntuación de bucle",
+      "fraction": "Fracción de la última dosis coherente",
+      "recordEachDose": "Registrar una fila por cada dosis",
+      "columns": "Columnas",
+      "column": "Columna",
+      "spread": "Agregar todos los campos de (opcional)",
+      "spreadHelp": "Un objeto, p. ej. una lectura",
+      "columnsAfter": "Columnas después de esas",
+      "stopWhen": "Detener cuando",
+      "message": "Mensaje",
+      "newDialId": "Id del nuevo dial",
+      "newDialIdHelp": "Letras, dígitos y _; se permiten {{variables}}",
+      "exampleSentences": "Oraciones de ejemplo",
+      "aListHelp": "Una lista",
+      "baselineSentences": "Oraciones de referencia",
+      "layer": "Capa",
+      "layerHelp": "layers es el número de capas del modelo",
+      "strengthOf1x": "Intensidad de 1x",
+      "scales": {
+        "quarter": "Un cuarto de la referencia (cámara)",
+        "raw": "La diferencia simple"
+      },
+      "denoise": "Quitar ruido de referencia (0 a 1)",
+      "denoiseHelp": "Proporción de la varianza de referencia que se quita. Predeterminado 0",
+      "startToken": "Token inicial",
+      "startTokens": {
+        "tokenizer": "El del propio modelo",
+        "paper": "Como en el estudio"
+      },
+      "asStrongAs": "Tan fuerte como",
+      "seed": "Semilla",
+      "without": "Sin, uno por línea",
+      "javascript": "JavaScript",
+      "codeHelp": "Lee y cambia vars. Puede llamar a generate, choose, setDials, setLoras, readDials, random, record y log, todos con await. No hay acceso a nada más.",
+      "timeLimit": "Límite de tiempo, segundos",
+      "timeLimitHelp": "El tiempo del modelo no cuenta. Predeterminado 10",
+      "memoryLimit": "Límite de memoria, MB",
+      "memoryLimitHelp": "Predeterminado 64",
+      "note": "Nota (opcional)",
+      "noteHelp": "Se muestra en la tarjeta cerrada en lugar del resumen",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "duplicate": "Duplicar",
+      "delete": "Eliminar",
+      "then": "Entonces",
+      "otherwise": "Si no",
+      "eachPass": "Cada pasada",
+      "forEachItem": "Para cada elemento",
+      "addStep": "Agregar paso",
+      "addStepTitle": "Agregar un paso",
+      "searchSteps": "Buscar pasos",
+      "cancel": "Cancelar"
+    }
+  }
+}

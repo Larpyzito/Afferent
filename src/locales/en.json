@@ -1,0 +1,2029 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "dismiss": "Dismiss",
+    "rename": "Rename",
+    "reset": "Reset",
+    "save": "Save",
+    "update": "Update",
+    "error": "Error",
+    "export": "Export",
+    "networkError": "Network error. Please try again.",
+    "downloadETA": "ETA",
+    "calculating": "calculating...",
+    "second": "sec",
+    "seconds": "sec",
+    "year": "year",
+    "years": "years",
+    "month": "month",
+    "months": "months",
+    "week": "week",
+    "weeks": "weeks",
+    "day": "day",
+    "days": "days",
+    "hour": "hour",
+    "hours": "hours",
+    "minute": "min",
+    "minutes": "min",
+    "justNow": "just now",
+    "ok": "OK",
+    "close": "Close",
+    "clear": "Clear All",
+    "gallery": "Gallery"
+  },
+  "settings": {
+    "modelInitializationSettings": "Model Initialization Settings",
+    "metal": "Metal",
+    "metalDescription": "Apple's hardware-accelerated API.",
+    "metalRequiresNewerIOS": "Metal acceleration requires iOS 18 or higher. Please upgrade your device to use this feature.",
+    "openCL": "OpenCL (Experimental)",
+    "openCLDescription": "GPU acceleration for Adreno GPUs. Faster prompt processing, but generation may not always be faster.",
+    "openCLNotAvailable": "OpenCL is not available on this device. Requires Adreno GPU with i8mm and dotprod CPU features.",
+    "openCLMissingCPUFeatures": "OpenCL requires i8mm and dotprod CPU features, which are not available on this device.",
+    "openCLQuantizationNote": "Note: Pure Q4_0 quantized models perform best with OpenCL.",
+    "openCLDocsLink": "See llama.cpp OpenCL docs for details.",
+    "layersOnGPU": "Layers on GPU: {{gpuLayers}}",
+    "deviceSelection": "Device Selection",
+    "deviceSelectionIOS": "Device (Metal)",
+    "deviceSelectionIOSDescription": "Choose Metal GPU or CPU-only mode",
+    "deviceSelectionAndroidDescription": "Select compute device (CPU, GPU, or Hexagon NPU)",
+    "cpuOnlyNoAccelerators": "CPU only - No hardware accelerators detected",
+    "contextSize": "Context Size",
+    "contextSizePlaceholder": "Enter context size (min {{minContextSize}})",
+    "invalidContextSizeError": "Please enter a valid number (minimum {{minContextSize}})",
+    "modelReloadNotice": "Model reload needed for changes to take effect.",
+    "advancedSettings": "Advanced Settings",
+    "batchSize": "Batch Size",
+    "batchSizeDescription": "Batch size: {{batchSize}}{{effectiveBatch}}",
+    "effectiveLabel": "effective",
+    "physicalBatchSize": "Physical Batch Size",
+    "physicalBatchSizeDescription": "Physical batch size: {{physicalBatchSize}}{{effectivePhysicalBatch}}",
+    "cpuThreads": "CPU Threads",
+    "cpuThreadsDescription": "Using {{threads}} of {{maxThreads}} available threads",
+    "imageMaxTokens": "Image Max Tokens",
+    "imageMaxTokensDescription": "Maximum tokens for image processing: {{tokens}}{{effectiveTokens}} (lower = faster, less detail)",
+    "flashAttention": "Flash Attention",
+    "flashAttentionDescription": "Enable Flash Attention for faster processing",
+    "flashAttentionIOSDescription": "Memory-efficient attention (auto-enabled on Metal)",
+    "flashAttentionAndroidDescription": "Must be disabled for OpenCL state save/load",
+    "flashAttentionAuto": "Auto",
+    "flashAttentionOn": "On",
+    "flashAttentionOff": "Off",
+    "keyCacheType": "Key Cache Type",
+    "keyCacheTypeDescription": "Select the cache type for key computation",
+    "keyCacheTypeDisabledDescription": "Enable Flash Attention to change cache type",
+    "valueCacheType": "Value Cache Type",
+    "valueCacheTypeDescription": "Select the cache type for value computation",
+    "valueCacheTypeDisabledDescription": "Enable Flash Attention to change cache type",
+    "memorySettings": "Memory Settings",
+    "useMlock": "Use Memory Lock",
+    "useMlockDescription": "Force system to keep model in RAM rather than swapping or compressing",
+    "saveMemory": "Save memory",
+    "saveMemoryDescription": "Reads the model from storage instead of copying it into memory. Turn on for large models (7B and up): Android stops pushing them into swap or closing the app, but replies come about half as fast. Sets the two options below. Reload the model after changing it.",
+    "useMmap": "Memory Mapping",
+    "useMmapDescription": "Use memory-mapped files for faster model loading",
+    "useMmapTrue": "Enabled",
+    "useMmapFalse": "Disabled",
+    "useMmapTrueDescription": "Always use memory mapping for faster loading",
+    "useMmapFalseDescription": "Disabled is recommended when weight repacking is enabled to avoid doubling memory usage",
+    "weightRepacking": "Enable Weight Repacking",
+    "weightRepackingDescription": "Faster prompt processing with minimal memory overhead when memory mapping is disabled. Token generation is unaffected.",
+    "ttsAvailability": "Text-to-speech",
+    "ttsAvailabilityDescription": "Read assistant replies aloud.",
+    "ttsAvailabilityLowMemoryWarning": "Your device's memory is low — this may not work reliably.",
+    "modelLoadingSettings": "Model Loading Settings",
+    "autoOffloadLoad": "Auto Offload/Load",
+    "autoOffloadLoadDescription": "Offload model when app is in background.",
+    "autoNavigateToChat": "Auto-Navigate to Chat",
+    "autoNavigateToChatDescription": "Navigate to chat when loading starts.",
+    "appSettings": "App Settings",
+    "language": "Language",
+    "darkMode": "Dark Mode",
+    "displayMemoryUsage": "Display Memory Usage",
+    "displayMemoryUsageDescription": "Display memory usage in the chat page.",
+    "exportOptions": "Export Options",
+    "exportLegacyChats": "Export Legacy Chats",
+    "exportLegacyChatsDescription": "Use this if migration failed or you need to recover old chat sessions.",
+    "exportButton": "Export",
+    "importChats": "Import Chat Sessions",
+    "importChatsDescription": "Import chat sessions from an (exported) JSON file.",
+    "importButton": "Import",
+    "importSuccess": "Successfully imported {{count}} chat session(s).",
+    "importError": "Failed to import chat sessions. Please check the file format.",
+    "apiSettingsTitle": "API Settings",
+    "huggingFaceTokenLabel": "Hugging Face Token",
+    "tokenIsSetDescription": "Token is set. Required for accessing gated models.",
+    "setTokenDescription": "Set a token to access gated models from Hugging Face.",
+    "setTokenButton": "Set Token",
+    "useHfTokenLabel": "Use HF Token",
+    "useHfTokenDescription": "Enable to use token for API requests. Disable if token is causing authentication issues.",
+    "cacheStorageTitle": "Cache & Storage",
+    "clearPalCaches": "Clear Shortcuts Caches",
+    "clearPalCachesDescription": "Clears cached data used to speed up Shortcuts. This won't affect your Pals or chat history.",
+    "clearCachesButton": "Clear Caches",
+    "clearCachesConfirmTitle": "Clear Shortcuts Caches?",
+    "clearCachesConfirmMessage": "This will clear all cached session data ({{fileCount}} files, {{size}}). Shortcuts may be slower on first use after clearing. This won't affect your Pals or chat history.",
+    "clearCachesSuccess": "Successfully cleared {{count}} cache file(s).",
+    "clearCachesError": "Failed to clear caches. Please try again.",
+    "noCachesToClear": "No caches to clear.",
+    "serverName": "Server Name",
+    "serverUrl": "Server URL",
+    "serverUrlPlaceholder": "e.g., http://192.168.1.100:1234",
+    "apiKey": "API Key",
+    "apiKeyPlaceholder": "Optional - required for OpenAI/Groq",
+    "apiKeyDescription": "Stored securely on device.",
+    "remoteModel": "Remote",
+    "remotePrivacyNotice": "Messages sent to remote servers leave your device. Only connect to servers you trust.",
+    "remoteIndicator": "Remote",
+    "serverUrlRequired": "Server URL is required",
+    "serverUrlInvalid": "Invalid URL format",
+    "serverUrlHttpWarning": "iOS requires HTTPS for non-local servers. Use https:// or a local network address.",
+    "addRemoteModel": "Add Remote Model",
+    "yourServers": "Your Servers",
+    "orConnectNewServer": "or connect new server",
+    "selectModel": "Select Model",
+    "addModel": "Add Model",
+    "connected": "Connected",
+    "connectionFailed": "Connection failed: {{error}}",
+    "connecting": "Connecting...",
+    "noModelsAvailable": "No models available on this server.",
+    "alreadyAdded": "Already added",
+    "connectedServers": "Connected Servers",
+    "modelsCount": "{{count}} models",
+    "serverDetails": "Server Details",
+    "modelsUsingServer": "Models using this server:",
+    "saveChanges": "Save Changes",
+    "removeServer": "Remove Server",
+    "removeServerMessage": "Remove {{serverName}} and its {{count}} models?",
+    "removeRemoteModel": "Remove {{modelName}} ({{serverName}})?",
+    "retryConnection": "Retry",
+    "enterUrlManually": "Enter URL manually",
+    "manageServers": "Manage Servers"
+  },
+  "memory": {
+    "shortWarning": "Memory Warning",
+    "multimodalWarning": "This device may not have sufficient resources for multimodal models.",
+    "memoryTight": "Memory tight",
+    "lowMemory": "Low memory",
+    "memoryDetailMessage": "This model needs ~{{needed}} but only ~{{available}} is estimated as usable. Estimates improve as you use the app.",
+    "estimatedMemory": "Estimated memory: ~{{size}}",
+    "alerts": {
+      "memoryWarningTitle": "Memory Warning",
+      "memoryWarningMessage": "This model may exceed available memory, which could cause instability. Continue loading?",
+      "multimodalWarningTitle": "Device Performance Warning",
+      "multimodalWarningMessage": "This device may not have sufficient resources for multimodal models. Loading may cause instability. Continue anyway?",
+      "combinedWarningTitle": "Performance Warning",
+      "combinedWarningMessage": "This model may exceed available memory and this device may not have sufficient resources for multimodal models. Loading may cause instability. Continue anyway?",
+      "cancel": "Cancel",
+      "continue": "Continue"
+    }
+  },
+  "storage": {
+    "checkFailed": "Failed to check storage",
+    "lowStorage": "Storage low! Model {{modelSize}} > {{freeSpace}} free"
+  },
+  "generation": {
+    "modelNotInitialized": "Model context not initialized",
+    "failedToGenerate": "Failed to generate output"
+  },
+  "models": {
+    "fileManagement": {
+      "fileAlreadyExists": "File already exists",
+      "fileAlreadyExistsMessage": "A file with this name already exists. What would you like to do?",
+      "replace": "Replace",
+      "keepBoth": "Keep Both",
+      "copyingModel": "Copying model file...",
+      "copyFailed": "Failed to copy model file"
+    },
+    "labels": {
+      "localModel": "Local",
+      "hfModel": "HF",
+      "unknownGroup": "Unknown",
+      "availableToUse": "Ready to Use",
+      "availableToDownload": "Available to Download",
+      "useAddButtonForMore": "Use + button to find more models"
+    },
+    "vision": "Vision",
+    "mmproj": "Projector",
+    "multimodal": {
+      "settings": "Multimodal Settings",
+      "projectionModels": "Projection Models",
+      "noCompatibleModels": "No compatible projection models found",
+      "noProjectionModels": "No projection models available",
+      "selected": "Selected",
+      "select": "Select",
+      "download": "Download",
+      "projectionNeededTitle": "Projection Model Needed",
+      "projectionNeededMessage": "This model requires a projection model for multimodal capabilities.",
+      "projectionMissingWarning": "Projection model missing",
+      "projectionMissingShort": "Missing projection",
+      "reloadModelTitle": "Reload Model",
+      "reloadModelMessage": "The model needs to be reloaded to apply the new projection model. Do you want to reload now?",
+      "reload": "Reload",
+      "deleteProjectionTitle": "Delete Projection Model",
+      "deleteProjectionMessage": "Are you sure you want to delete this projection model?",
+      "cannotDeleteTitle": "Cannot Delete",
+      "visionControls": {
+        "enableVision": "Enable vision capabilities",
+        "disableVision": "Disable vision capabilities",
+        "visionEnabled": "Vision enabled",
+        "visionDisabled": "Vision disabled",
+        "textOnlyMode": "Text only",
+        "visionMode": "Vision enabled",
+        "downloadWithVision": "Download with vision",
+        "downloadTextOnly": "Download text only",
+        "visionToggleDescription": "Enable image processing capabilities",
+        "projectionModelSize": "+{{size}} projection model",
+        "visionModeDescription": "Process images and text",
+        "textOnlyModeDescription": "Process text only",
+        "includesVisionCapability": "Includes vision capability",
+        "requiresProjectionModel": "Download a compatible projection model first"
+      },
+      "cannotDeleteActive": "This projection model is currently active.",
+      "cannotDeleteInUse": "This projection model is used by downloaded LLM models:",
+      "dependentModels": "Dependent models:",
+      "visionWillBeDisabled": "Vision capabilities will be disabled for these models."
+    },
+    "buttons": {
+      "addFromHuggingFace": "Add from Hugging Face",
+      "addLocalModel": "Add Local Model",
+      "reset": "Reset"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Hugging Face Models",
+      "menuTitleDownloaded": "Downloaded Models",
+      "menuTitleGrouped": "Group by Model Type",
+      "menuTitleReset": "Reset Models List"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Proceed with Reset",
+      "confirmReset": "Confirm Reset"
+    },
+    "chatTemplate": {
+      "label": "Base Chat Template:"
+    },
+    "details": {
+      "title": "Available GGUF Files"
+    },
+    "modelFile": {
+      "alerts": {
+        "cannotRemoveTitle": "Cannot Remove",
+        "modelPreset": "The model is preset.",
+        "downloadedFirst": "The model is downloaded. Please delete the file first.",
+        "removeTitle": "Remove Model",
+        "removeMessage": "Are you sure you want to remove this model from the list?",
+        "removeError": "Failed to remove the model.",
+        "alreadyDownloadedTitle": "Model Already Downloaded",
+        "alreadyDownloadedMessage": "The model is already downloaded.",
+        "deleteTitle": "Delete Model",
+        "deleteMessage": "Are you sure you want to delete this downloaded model?"
+      },
+      "buttons": {
+        "remove": "Remove"
+      },
+      "warnings": {
+        "storage": {
+          "message": "Not enough storage space available.",
+          "shortMessage": "Low Storage"
+        },
+        "memory": {
+          "message": "Model size is close to or exceeds your device's total memory. This may cause unexpected behavior."
+        },
+        "legacy": {
+          "message": "Legacy quantization format - model may not run.",
+          "shortMessage": "Legacy quantization"
+        },
+        "multiple": "{{count}} Warnings"
+      },
+      "labels": {
+        "downloadSpeed": "{{speed}}"
+      }
+    },
+    "search": {
+      "noResults": "No models found",
+      "loadingMore": "Loading more...",
+      "searchPlaceholder": "Search Hugging Face models",
+      "modelUpdatedLong": "Updated {{time}} ago",
+      "modelUpdatedShort": "{{time}} ago",
+      "modelUpdatedJustNowLong": "Updated just now",
+      "modelUpdatedJustNowShort": "just now",
+      "errorOccurred": "Unable to load models. Please try again.",
+      "filters": {
+        "author": "Author",
+        "authorPlaceholder": "Filter by author...",
+        "sortBy": "Sort by",
+        "clearFilters": "Clear Filters",
+        "showFilters": "Show Filters",
+        "hideFilters": "Hide Filters",
+        "sortRelevance": "Relevance",
+        "sortDownloads": "Downloads",
+        "sortRecent": "Recently Updated",
+        "sortLikes": "Most Liked"
+      }
+    },
+    "modelCard": {
+      "alerts": {
+        "deleteTitle": "Delete Model",
+        "deleteMessage": "Are you sure you want to delete this downloaded model?",
+        "removeTitle": "Remove Model",
+        "removeMessage": "Are you sure you want to remove this model from the list?"
+      },
+      "buttons": {
+        "settings": "Settings",
+        "download": "Download",
+        "remove": "Remove",
+        "load": "Load",
+        "offload": "Offload"
+      },
+      "labels": {
+        "skills": "Skills: ",
+        "vision": "Vision",
+        "capabilities": "capabilities.",
+        "modelName": "Model Name",
+        "contextLength": "Context Length",
+        "architecture": "Architecture",
+        "author": "Author",
+        "requiresProjectionModel": "Requires projection model",
+        "downloadProjectionModel": "Download projection model",
+        "viewModelCardOnHuggingFace": "View Model Card on Hugging Face"
+      },
+      "accessibility": {
+        "expandDetails": "Expand details",
+        "collapseDetails": "Collapse details",
+        "memoryWarning": "Memory warning",
+        "integrityWarning": "Integrity warning",
+        "downloadProgress": "Download progress",
+        "loadingIndicator": "Loading",
+        "loadButton": "Load model",
+        "offloadButton": "Offload model",
+        "downloadButton": "Download model",
+        "settingsButton": "Model settings",
+        "deleteButton": "Delete model",
+        "removeButton": "Remove model",
+        "expandDetailsButton": "Expand model details",
+        "memoryWarningButton": "Show memory warning details",
+        "integrityWarningButton": "Show integrity warning details",
+        "memoryWarningSnackbar": "Memory warning notification"
+      }
+    },
+    "modelSettings": {
+      "template": {
+        "label": "Template:",
+        "editButton": "Edit",
+        "dialogTitle": "Edit Chat Template",
+        "note1": "Note: Changing the template may alter BOS, EOS, and system prompt.",
+        "note2": "Uses Nunjucks. Leave empty to use model's template.",
+        "placeholder": "Enter your chat template here...",
+        "closeButton": "Close"
+      },
+      "stopWords": {
+        "label": "STOP WORDS",
+        "placeholder": "Add new stop word"
+      },
+      "tokenSettings": {
+        "bos": "BOS",
+        "eos": "EOS",
+        "addGenerationPrompt": "Add Generation Prompt",
+        "bosTokenPlaceholder": "BOS Token",
+        "eosTokenPlaceholder": "EOS Token",
+        "systemPrompt": "System Prompt"
+      }
+    },
+    "modelDescription": {
+      "size": "Size: ",
+      "parameters": "Parameters: ",
+      "separator": " | ",
+      "notAvailable": "N/A"
+    },
+    "modelCapabilities": {
+      "questionAnswering": "Question Answering",
+      "summarization": "Summarization",
+      "reasoning": "Reasoning",
+      "roleplay": "Role-play",
+      "instructions": "Instruction following",
+      "code": "Code generation",
+      "math": "Math solving",
+      "multilingual": "Multilingual",
+      "rewriting": "Rewriting",
+      "creativity": "Creative writing",
+      "vision": "Vision"
+    }
+  },
+  "completionParams": {
+    "include_thinking_in_context": "Include AI thinking/reasoning parts in the context sent to the model. Disabling this can save context space. It might impact performance.",
+    "jinja": "Enable Jinja templating for chat formatting. When enabled, uses Jinja-based chat template processing for better compatibility with modern models.",
+    "grammar": "Enforce specific grammar rules to ensure the generated text follows a particular structure or format",
+    "stop": "Define specific phrases that will stop text generation",
+    "n_predict": "Maximum number of tokens to generate. Set to Unlimited for no limit, or Custom to specify a value.",
+    "n_probs": "Show probability scores for alternative words.",
+    "top_k": "Control creativity by limiting word choices to the K most likely options. Lower values make responses more focused",
+    "top_p": "Balance creativity and coherence. Higher values (near 1.0) allow more creative but potentially less focused responses",
+    "min_p": "The minimum probability for a token to be considered. Filter out unlikely words to reduce nonsensical or out-of-context responses",
+    "temperature": "Control creativity vs predictability. Higher values make responses more creative but less focused",
+    "penalty_last_n": "How far back to check for repetition. Larger values help prevent long-term repetition",
+    "penalty_repeat": "Discourage word repetition. Higher values make responses use more diverse language",
+    "penalty_freq": "Penalize overused words. Higher values encourage using a broader vocabulary",
+    "penalty_present": "Reduce repetition of themes and ideas. Higher values encourage more diverse content",
+    "mirostat": "Enable advanced control over response creativity. Set to 1 or 2 (smoother) for smart, real-time adjustments to randomness and coherence.",
+    "mirostat_tau": "Set the target creativity level for Mirostat. Higher values allow for more diverse and imaginative responses, while lower values ensure more focused outputs.",
+    "mirostat_eta": "How quickly Mirostat adjusts creativity. Higher values mean faster adjustments",
+    "dry_multiplier": "Strength of the DRY (Don't Repeat Yourself) feature. Higher values strongly prevent repetition",
+    "dry_base": "Base penalty for repetition in DRY mode. Higher values are more aggressive at preventing repetition",
+    "dry_allowed_length": "How many words can repeat before DRY penalty kicks in",
+    "dry_penalty_last_n": "How far back to look for repetition in DRY mode",
+    "dry_sequence_breakers": "Symbols that reset the repetition checker in DRY mode",
+    "ignore_eos": "Continue generating even if the model wants to stop. Useful for forcing longer responses",
+    "logit_bias": "Influence how likely specific words are to appear in the response",
+    "seed": "Set the random number generator seed. Useful for reproducible results",
+    "xtc_probability": "Set the chance for token removal via XTC sampler. 0 is disabled",
+    "xtc_threshold": "Set a minimum probability threshold for tokens to be removed via XTC sampler. (> 0.5 disables XTC)",
+    "typical_p": "Enable locally typical sampling with parameter p. 1.0 is disabled"
+  },
+  "about": {
+    "screenTitle": "App Info",
+    "description": "An app that brings language models directly to your phone. Sits on the shoulders of llama.cpp and llama.rn.",
+    "supportProject": "Support the Project",
+    "supportProjectDescription": "If you enjoy using PocketPal AI, please consider supporting the project by:",
+    "githubButton": "Star on GitHub",
+    "orText": "or",
+    "orBy": "or by",
+    "sponsorButton": "Become a Sponsor",
+    "versionCopiedTitle": "Version copied",
+    "versionCopiedDescription": "Version information has been copied to clipboard",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "feedback": {
+    "title": "Send Feedback",
+    "description": "Your voice matters! Tell us how Afferent is helping you and what we can do to make it even more useful.",
+    "shareThoughtsButton": "Sharing your thoughts",
+    "useCase": {
+      "label": "What are you using Afferent for?",
+      "placeholder": "e.g., summarization, roleplay, etc."
+    },
+    "featureRequests": {
+      "label": "Feature Request",
+      "placeholder": "What features would you like to see?"
+    },
+    "generalFeedback": {
+      "label": "General Feedback",
+      "placeholder": "Share any other thoughts you may have."
+    },
+    "usageFrequency": {
+      "label": "How often do you use Afferent? (Optional)",
+      "options": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "rarely": "Rarely"
+      }
+    },
+    "email": {
+      "label": "Contact Email (Optional)",
+      "placeholder": "Your email address"
+    },
+    "submit": "Submit Feedback",
+    "validation": {
+      "required": "Please provide at least some feedback"
+    },
+    "success": "Thank you for your feedback!",
+    "error": {
+      "general": "Error sending feedback. Please try again."
+    }
+  },
+  "components": {
+    "attachmentButton": {
+      "attachmentButtonAccessibilityLabel": "Send media"
+    },
+    "bubble": {
+      "msPerToken": "{{value}}ms/token",
+      "tokensPerSec": "{{value}} tokens/sec",
+      "ttft": "{{value}}ms TTFT",
+      "interrupted": "Interrupted",
+      "truncated": "Cut off — likely context full"
+    },
+    "exportUtils": {
+      "fileSaved": "File Saved",
+      "fileSavedMessage": "The file has been saved to your Downloads folder as {{filename}}",
+      "share": "Share",
+      "ok": "OK",
+      "shareError": "Share Error",
+      "shareErrorMessage": "Could not share the file. Please try again.",
+      "saveError": "Error saving to Downloads",
+      "saveOptions": "Save Options",
+      "saveOptionsMessage": "Unable to save directly to Downloads. Would you like to share the file instead?",
+      "cancel": "Cancel",
+      "shareContentErrorMessage": "Could not share the content. Please try again.",
+      "exportError": "Export Error",
+      "exportErrorMessage": "There was an error exporting the file. Please try again.",
+      "permissionRequired": "Storage Permission Required",
+      "permissionMessage": "We need permission to save your export into the Download folder.",
+      "permissionDenied": "Permission Denied",
+      "permissionDeniedMessage": "Without storage permission, the export feature will be disabled.",
+      "continue": "Continue"
+    },
+    "thinkingBubble": {
+      "reasoning": "Reasoning"
+    },
+    "pendingIndicator": {
+      "preparingTool": "Preparing tool",
+      "buildingPage": "Building page",
+      "calculating": "Calculating",
+      "lookingUpTime": "Looking up time",
+      "stopping": "Stopping…"
+    },
+    "toolMetrics": {
+      "tokens": "{{count}} tokens",
+      "elapsed": "{{seconds}}s"
+    },
+    "chatEmptyPlaceholder": {
+      "noModelsTitle": "No Models Available",
+      "noModelsDescription": "Download a model to start chatting with Afferent",
+      "noModelsButton": "Download Model",
+      "activateModelTitle": "Activate Model To Get Started",
+      "activateModelDescription": "Select the model and download it. After downloading, tap Load next to the model and start chatting.",
+      "activateModelButton": "Select Model",
+      "loading": "Loading..."
+    },
+    "chatInput": {
+      "inputPlaceholder": "Message",
+      "thinkingToggle": {
+        "enableThinking": "Enable thinking mode",
+        "disableThinking": "Disable thinking mode",
+        "thinkingEnabled": "Thinking mode enabled",
+        "thinkingDisabled": "Thinking mode disabled",
+        "thinkText": "Think"
+      }
+    },
+    "contentReportSheet": {
+      "title": "Report Content",
+      "privacyNote": "We do not send any message content or conversation details. Please describe the specific issue you encountered.",
+      "categoryLabel": "Report Category",
+      "selectCategory": "Select a category",
+      "categories": {
+        "hate": "Hate Speech",
+        "sexual": "Sexual Content",
+        "selfHarm": "Self-Harm",
+        "violence": "Violence",
+        "other": "Other"
+      },
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Please describe the issue with this content...",
+      "includeModelInfo": "Include model information",
+      "includeModelInfoDescription": "Include the model name and identifier to help us investigate",
+      "noActiveModelNote": "No model is currently active",
+      "submit": "Submit Report",
+      "validation": {
+        "title": "Missing Information",
+        "message": "Please select a category and provide a description."
+      },
+      "success": {
+        "title": "Report Submitted",
+        "message": "Thank you for your report. We will review it and take appropriate action."
+      },
+      "error": {
+        "title": "Report Failed",
+        "message": "Failed to submit report. Please try again."
+      }
+    },
+    "modelErrorReportSheet": {
+      "title": "Report Model Loading Issue",
+      "privacyNote": "Help us improve Afferent by sharing details about this error. Review below what will be shared - you can deselect any items you prefer not to include.",
+      "errorMessage": "Error message",
+      "modelInfo": "Model Information",
+      "modelName": "Name",
+      "modelSource": "Source",
+      "modelSize": "Size",
+      "contextParams": "Context Parameters",
+      "deviceInfo": "Device Information",
+      "deviceModel": "Device",
+      "osVersion": "OS",
+      "memoryInfo": "Memory",
+      "cpuArchitecture": "CPU",
+      "isEmulator": "Emulator",
+      "additionalInfoLabel": "Additional context (optional)",
+      "additionalInfoPlaceholder": "Any additional details that might help us understand the issue...",
+      "submit": "Submit Report",
+      "success": {
+        "title": "Report Submitted",
+        "message": "Thank you for helping us improve Afferent. Your report will help us fix this issue."
+      },
+      "error": {
+        "title": "Report Failed",
+        "message": "Failed to submit report. Please try again later."
+      }
+    },
+    "chatGenerationSettingsSheet": {
+      "invalidValues": "Invalid Values",
+      "invalidNumericValuesMessage": "Must be a valid number",
+      "pleaseCorrect": "Please correct the following:",
+      "ok": "OK",
+      "saveChanges": "Save Changes",
+      "saveAsPreset": "Save as Preset",
+      "title_session": "Chat Generation Settings (Session)",
+      "title_preset": "Chat Generation Settings (Preset)",
+      "resetToSystemDefaults": "Reset to System Defaults",
+      "resetToPreset": "Reset to Preset",
+      "applytoPresetAlert": {
+        "title": "Success",
+        "message": "These settings will be applied to all future sessions"
+      },
+      "palSettings": "Pal Settings",
+      "settingsSource": "Settings Source"
+    },
+    "palGenerationSettingsSheet": {
+      "title": "Generation Settings - {{palName}}",
+      "invalidValues": "Invalid Values",
+      "invalidNumericValuesMessage": "Must be a valid number",
+      "pleaseCorrect": "Please correct the following:",
+      "ok": "OK",
+      "error": "Error",
+      "failedToSave": "Failed to save pal settings",
+      "resetToGlobal": "Reset to Global Defaults",
+      "resetToSystem": "Reset to System Defaults",
+      "clearPalSettings": "Clear Pal Settings",
+      "customSettingsFor": "Custom settings for {{palName}}",
+      "inheritedSettingsFor": "Inherited settings for {{palName}}"
+    },
+    "chatHeaderTitle": {
+      "defaultTitle": "Chat"
+    },
+    "fileMessage": {
+      "fileButtonAccessibilityLabel": "File"
+    },
+    "chatPalModelPickerSheet": {
+      "modelsTab": "Models",
+      "palsTab": "Pals",
+      "noPal": "No Pal",
+      "disablePal": "Disable active pal",
+      "noDescription": "No description",
+      "assistantType": "Assistant",
+      "roleplayType": "Roleplay",
+      "videoType": "Video",
+      "confirmationTitle": "Confirmation",
+      "modelSwitchMessage": "This pal has a different default model ({{modelName}}). Would you like to switch to the pal's default model?",
+      "keepButton": "Keep",
+      "switchButton": "Switch"
+    },
+    "downloadErrorDialog": {
+      "downloadFailedTitle": "Download Failed",
+      "downloadFailedMessage": "Failed to download model: {{message}}",
+      "unauthorizedTitle": "Authentication Failed",
+      "unauthorizedMessage": "Your Hugging Face token appears to be invalid or expired. Please update your token in the settings.",
+      "forbiddenTitle": "Access Denied",
+      "forbiddenMessage": "You do not have permission to access this model. Please ensure:",
+      "forbiddenSteps": [
+        "Your token has \"read\" permission",
+        "You requested and were granted access to this model",
+        "The model owner approved your access request"
+      ],
+      "getTokenTitle": "Get Hugging Face Token",
+      "getTokenMessage": "This model requires a Hugging Face token to download.",
+      "getTokenSteps": [
+        "Go to huggingface.co and sign in",
+        "Navigate to Settings > Access Tokens",
+        "Create a new token with \"read\" access",
+        "Copy the token and paste it in the token field"
+      ],
+      "tokenDisabledTitle": "Token is Disabled",
+      "tokenDisabledMessage": "You have a Hugging Face token set, but it is currently disabled. This model requires a token to download. Enable your token to continue.",
+      "enableAndRetry": "Enable and Retry",
+      "goToSettings": "Go to Settings",
+      "tryAgain": "Try Again",
+      "viewOnHuggingFace": "View Model on HF ↗"
+    },
+    "headerRight": {
+      "deleteChatTitle": "Delete Chat",
+      "deleteChatMessage": "Are you sure you want to delete this chat?",
+      "generationSettings": "Generation settings",
+      "model": "Model",
+      "duplicateChatHistory": "Duplicate chat history",
+      "makeChatTemporary": "Make chat temporary",
+      "export": "Export/Import",
+      "exportCurrentSession": "Export current session",
+      "exportAllSessions": "Export all sessions",
+      "exportChatSession": "Export chat session",
+      "importSessions": "Import sessions"
+    },
+    "hfTokenSheet": {
+      "title": "Hugging Face Token",
+      "description": "Required to access gated models",
+      "inputLabel": "Personal Access Token",
+      "inputPlaceholder": "Paste your token here",
+      "save": "Save Token",
+      "saved": "Token saved successfully",
+      "reset": "Reset Token",
+      "resetSuccess": "Token removed successfully",
+      "instructions": "How to get a token:",
+      "instructionsSteps": [
+        "Go to huggingface.co and sign in",
+        "Navigate to Settings > Access Tokens",
+        "Create a new token with \"read\" access",
+        "Copy the token and paste it below"
+      ],
+      "getTokenLink": "Get a token from huggingface.co ↗",
+      "error": {
+        "saving": "Error saving token",
+        "missing": "Hugging Face token required",
+        "invalid": "Invalid or expired token",
+        "gatedModelAccess": "Access to this gated model was denied"
+      },
+      "gatedModelIndicator": "Requires Token",
+      "tokenRequired": "This model requires a Hugging Face access token",
+      "searchErrorHint": "Your Hugging Face API token is invalid or expired. To continue searching, please either remove the token or disable token authentication in Settings.",
+      "disableAndRetry": "Disable Token & Retry"
+    },
+    "modelSettingsSheet": {
+      "modelSettings": "Model Settings",
+      "saveChanges": "Save Changes"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Hugging Face Models",
+      "menuTitleDownloaded": "Downloaded Models",
+      "menuTitleGrouped": "Group by Model Type",
+      "menuTitleReset": "Reset Models List"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "Proceed with Reset",
+      "confirmReset": "Confirm Reset"
+    },
+    "palSheet": {
+      "title": {
+        "edit": "Edit Pal",
+        "newPal": "New Pal",
+        "newVideoPal": "New Video Pal"
+      },
+      "description": "Description",
+      "descriptionPlaceholder": "Enter a brief description of your pal",
+      "parameters": "Parameters",
+      "generationSettings": "Generation Settings",
+      "configureGenerationSettings": "Configure Generation Settings",
+      "validation": {
+        "nameRequired": "Name is required",
+        "generatingPromptRequired": "Generating prompt is required when using AI prompt",
+        "promptModelRequired": "Prompt generation model is required when using AI prompt"
+      },
+      "talents": "Talents",
+      "talentNames": {
+        "render_html": "HTML preview",
+        "calculate": "Math expressions",
+        "datetime": "Date & time"
+      },
+      "talentDescriptions": {
+        "render_html": "Render HTML documents inline in chat",
+        "calculate": "Evaluate mathematical expressions",
+        "datetime": "Get the current date and time"
+      },
+      "greeting": {
+        "sectionLabel": "Greeting",
+        "textLabel": "Greeting message",
+        "textPlaceholder": "What should this pal say on an empty chat?",
+        "suggestedPromptsLabel": "Suggested prompts",
+        "addPromptButton": "Add prompt",
+        "promptPlaceholder": "A short prompt for the chip",
+        "removePromptLabel": "Remove prompt"
+      }
+    },
+    "assistantPalSheet": {
+      "title": {
+        "create": "Create Assistant Pal",
+        "edit": "Edit Assistant Pal"
+      },
+      "palName": "Pal Name",
+      "palNamePlaceholder": "Name",
+      "defaultModel": "Default Model",
+      "defaultModelPlaceholder": "Select model",
+      "validation": {
+        "generatingPromptRequired": "Generating prompt is required",
+        "promptModelRequired": "Prompt generation model is required"
+      },
+      "create": "Create"
+    },
+    "modelNotAvailable": {
+      "noModelsDownloaded": "You do not have any models downloaded yet. Please download a model first.",
+      "downloadAModel": "Download a model",
+      "defaultModelNotDownloaded": "This pal recommends a specific model that needs to be downloaded, or you can select a different model.",
+      "modelNotDownloadedShort": "Model not downloaded",
+      "recommendedModel": "Recommended Model",
+      "cancelDownload": "Cancel download",
+      "download": "Download"
+    },
+    "roleplayPalSheet": {
+      "title": {
+        "create": "Create Roleplay Pal",
+        "edit": "Edit Roleplay Pal"
+      },
+      "palName": "Pal Name",
+      "palNamePlaceholder": "Name",
+      "defaultModel": "Default Model",
+      "defaultModelPlaceholder": "Select model",
+      "descriptionSection": "Description",
+      "world": "World",
+      "worldPlaceholder": "Fantasy",
+      "location": "Location",
+      "locationPlaceholder": "Enchanted Forest",
+      "locationSublabel": "Where does the story take place?",
+      "aiRole": "AI's Role",
+      "aiRolePlaceholder": "Eldara, a mischievous forest sprite",
+      "aiRoleSublabel": "Set the role for character",
+      "userRole": "User Role",
+      "userRolePlaceholder": "Sir Elandor, a brave knight",
+      "userRoleSublabel": "Who are you?",
+      "situation": "Situation",
+      "situationPlaceholder": "Rescue mission, solving a mystery",
+      "toneStyle": "Tone/Style",
+      "toneStylePlaceholder": "Serious",
+      "validation": {
+        "promptModelRequired": "Prompt generation model is required"
+      },
+      "create": "Create"
+    },
+    "lookiePalSheet": {
+      "title": {
+        "create": "Create Lookie Pal",
+        "edit": "Edit Lookie Pal"
+      },
+      "palName": "Pal Name",
+      "palNamePlaceholder": "Enter a name for your Lookie Pal",
+      "visionModel": "Vision Model",
+      "visionModelPlaceholder": "Select a vision model",
+      "requiredModelsSection": "Required Models",
+      "captureInterval": "Capture Interval",
+      "captureIntervalHelper": "Time between automatic captures in milliseconds",
+      "create": "Create"
+    },
+    "sendButton": {
+      "accessibilityLabel": "Send"
+    },
+    "systemPromptSection": {
+      "sectionTitle": "System Prompt",
+      "useAIPrompt": "Use AI to generate system prompt",
+      "modelSelector": {
+        "label": "Select Model for Generation*",
+        "sublabel": "Recommended: Llama 3.2 3B or Qwen3 4B Instruct 2507.",
+        "placeholder": "Select model"
+      },
+      "generatingPrompt": {
+        "label": "Purpose & Context",
+        "placeholder": "Describe the role, purpose, or scenario for this pal..."
+      },
+      "buttons": {
+        "loadingModel": "Loading model...",
+        "stopGenerating": "Stop Generating",
+        "generatePrompt": "Generate System Prompt",
+        "resetParameters": "Reset Parameters",
+        "resetTemplate": "Reset Template"
+      },
+      "systemPrompt": {
+        "label": "System Prompt",
+        "sublabel": "Feel free to edit and experiment to find the optimal prompt for your scenario",
+        "placeholder": "You are a helpful assistant"
+      },
+      "warnings": {
+        "promptChanged": "System prompt has been manually changed"
+      }
+    },
+    "sidebarContent": {
+      "menuItems": {
+        "chat": "Chat",
+        "models": "Models",
+        "pals": "Pals",
+        "benchmark": "Benchmark",
+        "settings": "Settings",
+        "appInfo": "App Info",
+        "testCompletion": "Test Completion"
+      },
+      "deleteChatTitle": "Delete Chat",
+      "deleteChatMessage": "Are you sure you want to delete this chat?",
+      "select": "Select",
+      "nSelected": "{{count}} selected",
+      "selectAll": "Select All",
+      "deselectAll": "Deselect All",
+      "exportCount": "Export ({{count}})",
+      "deleteCount": "Delete ({{count}})",
+      "bulkDeleteTitle": "Delete Chat Sessions",
+      "bulkDeleteMessage": "Delete {{count}} chat session(s)? This action cannot be undone.",
+      "bulkDeleteError": "Failed to delete chat sessions. Please try again.",
+      "exportError": "Failed to export chat session. Please try again.",
+      "bulkExportError": "Failed to export chat sessions. Please try again.",
+      "dateGroups": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "thisWeek": "This week",
+        "lastWeek": "Last week",
+        "twoWeeksAgo": "2 weeks ago",
+        "threeWeeksAgo": "3 weeks ago",
+        "fourWeeksAgo": "4 weeks ago",
+        "lastMonth": "Last month",
+        "older": "Older"
+      }
+    },
+    "usageStats": {
+      "tooltip": {
+        "title": "Memory Usage",
+        "used": "Used: ",
+        "total": "Total: ",
+        "usage": "Usage: "
+      },
+      "byteSizes": [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+      ]
+    },
+    "chatView": {
+      "menuItems": {
+        "copy": "Copy",
+        "regenerate": "Regenerate",
+        "regenerateWith": "Regenerate with",
+        "edit": "Edit",
+        "reportContent": "Report Content"
+      }
+    },
+    "palHeaderRight": {
+      "exportAllPals": "Export all pals",
+      "importPals": "Import pals",
+      "importSuccess": "Successfully imported {{count}} pal(s).",
+      "importError": "Failed to import pals. Please check the file format."
+    }
+  },
+  "palsScreen": {
+    "sectionTitles": {
+      "myPalsLocal": "My Pals (local)",
+      "myLibrary": "My Library (palshub.ai)",
+      "discoverPals": "Discover Pals (palshub.ai)"
+    },
+    "systemPrompt": "System Prompt",
+    "videoAnalysis": "Video Analysis",
+    "videoAnalysisDescription": "This is a video-based AI assistant that provides real-time commentary on video streams from your device's camera.",
+    "captureInterval": "Capture Interval",
+    "captureIntervalUnit": "ms",
+    "world": "World",
+    "toneStyle": "Tone/Style",
+    "aiRole": "AI's Role",
+    "userRole": "My Role",
+    "prompt": "Prompt",
+    "assistant": "Assistant",
+    "roleplay": "Roleplay",
+    "video": "Video",
+    "deletePal": "Delete Pal",
+    "deletePalMessage": "Are you sure you want to delete this pal?",
+    "missingModel": "Missing Model",
+    "missingModelMessage": "The default model \"{{modelName}}\" for this pal is not available. Please download it in the edit sheet or select a different model.",
+    "search": "Search",
+    "profile": "Profile",
+    "signIn": "Sign In",
+    "addPal": "Add Pal",
+    "signInToAccessLibrary": "Sign in to access your library from palshub.ai",
+    "signOut": "Sign Out",
+    "signOutConfirmation": "Are you sure you want to sign out?",
+    "signOutError": "Failed to sign out. Please try again.",
+    "account": "Account",
+    "signInToPalsHub": "Sign In to PalsHub",
+    "signInDescription": "Access your library, create private Pals, and sync across devices",
+    "searchAllPals": "Search all Pals...",
+    "deletePalConfirmation": "Are you sure you want to delete \"{{palName}}\"?",
+    "filters": {
+      "all": "All",
+      "myPals": "My Pals",
+      "local": "Local",
+      "video": "Video",
+      "free": "Free",
+      "premium": "Premium"
+    },
+    "labels": {
+      "free": "Free",
+      "premium": "Premium",
+      "private": "Private",
+      "download": "Download",
+      "getFree": "Get Free"
+    },
+    "premiumPalDescription": "Premium pal from the palshub.ai community",
+    "premiumInfoText": "Visit palshub.ai to explore more pals",
+    "sortOptions": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "rating": "Highest Rated",
+      "popular": "Most Popular"
+    },
+    "palDetailSheet": {
+      "by": "by",
+      "unknown": "Unknown",
+      "rating": "Rating",
+      "reviews": "Reviews",
+      "created": "Created",
+      "description": "Description",
+      "noDescriptionAvailable": "No description available.",
+      "categories": "Categories",
+      "tags": "Tags",
+      "systemPrompt": "System Prompt",
+      "downloaded": "Downloaded",
+      "success": "Success",
+      "palAddedToCollection": "Pal has been added to your collection!",
+      "error": "Error",
+      "failedToLoadDetails": "Failed to load pal details",
+      "failedToDownload": "Failed to download pal",
+      "premiumPalMessage": "This is a Premium Pal.\n• If you've already unlocked it with your Palshub account, simply sign in to access the full details.\n• Haven't unlocked it yet? Visit palshub.ai app to learn more.",
+      "notAvailable": "N/A",
+      "buyOnPalshub": "Buy on Palshub"
+    }
+  },
+  "validation": {
+    "nameRequired": "Name is required",
+    "systemPromptRequired": "System prompt is required",
+    "worldRequired": "World is required",
+    "locationRequired": "Location is required",
+    "aiRoleRequired": "AI's role is required",
+    "userRoleRequired": "User role is required",
+    "situationRequired": "Situation is required",
+    "toneStyleRequired": "Tone/Style is required"
+  },
+  "camera": {
+    "permissionTitle": "Camera Permission Required",
+    "permissionMessage": "Afferent needs camera access to analyze images",
+    "requestingPermission": "Requesting camera permission...",
+    "noDevice": "No camera device found",
+    "errorTitle": "Camera Error",
+    "errorMessage": "An error occurred while taking the photo",
+    "flip": "Flip",
+    "analyzing": "Analyzing image...",
+    "startCamera": "Start Camera",
+    "stopCamera": "Stop Camera",
+    "promptPlaceholder": "What do you want to know about this image?",
+    "takePhoto": "Camera"
+  },
+  "video": {
+    "permissionTitle": "Camera Permission Required",
+    "permissionMessage": "Afferent needs camera access for video analysis",
+    "requestingPermission": "Requesting camera permission...",
+    "noDevice": "No camera device found",
+    "errorTitle": "Camera Error",
+    "errorMessage": "An error occurred with the camera",
+    "flip": "Flip",
+    "analyzing": "Analyzing video...",
+    "startCamera": "Start Camera",
+    "stopCamera": "Stop Camera",
+    "promptPlaceholder": "What do you want to know about this video?",
+    "captureInterval": "Capture Interval",
+    "captureIntervalUnit": "ms",
+    "liveCommentary": "Live Commentary",
+    "emptyPlaceholder": {
+      "title": "Welcome to Lookie",
+      "subtitle": "Private On-Device Real-time Video Analysis",
+      "experimentalNotice": "This is an experimental feature. Accuracy depends on the selected model, speed depends on your device specs, and some models might fail.",
+      "howToUse": "How to use:",
+      "step1": "• Edit the prompt (optional) to guide the analysis",
+      "step2": "• Tap the camera button to start live video analysis",
+      "step3": "• Adjust snapshot frequency while camera is active",
+      "step4": "• Switch to another pal for normal text chat"
+    }
+  },
+  "screenTitles": {
+    "chat": "Chat",
+    "models": "Models",
+    "pals": "Pals",
+    "benchmark": "Benchmark",
+    "settings": "Settings",
+    "user": "User Profile",
+    "appInfo": "App Info",
+    "testCompletion": "Test Completion"
+  },
+  "chat": {
+    "conversationReset": "Conversation reset!",
+    "modelNotLoaded": "Model not loaded. Please initialize the model.",
+    "completionFailed": "Completion failed: ",
+    "toolCallTruncated": "Tool call cut off — the model likely ran out of room. Try a larger context or a smaller request.",
+    "loadingModel": "Loading model ...",
+    "typeYourMessage": "Type your message here",
+    "load": "Load",
+    "goToModels": "Go to Models",
+    "readyToChat": "Ready to chat? Load the last used model.",
+    "pleaseLoadModel": "Load a model to chat.",
+    "multimodalNotEnabled": "Multimodal is not enabled for this model. Images will be displayed but not processed by the AI.",
+    "cannotSendWithoutModel": "Load a model first",
+    "toolCompatWarning": "This model may not support tool calling. Results may be unreliable.",
+    "softCapWarning": "Start a new chat for best performance.",
+    "generatingPreview": "Generating preview… ({{tokens}} tokens)",
+    "generatingPreviewPending": "Generating preview…",
+    "toolUsedChip": "used {{name}}",
+    "toolErrorBlock": "{{name}} failed",
+    "enableNotifications": "Enable Notifications",
+    "getNotifiedWhenAiSendsAMessage": "Get notified when AI sends a message"
+  },
+  "htmlPreview": {
+    "defaultTitle": "Preview",
+    "showPreview": "Show rendered preview",
+    "showCode": "Show HTML code",
+    "copyHtml": "Copy HTML",
+    "closePreview": "Close preview",
+    "openFullscreen": "Open fullscreen: {{title}}"
+  },
+  "benchmark": {
+    "title": "Benchmark",
+    "modelSelector": {
+      "prompt": "Select Model",
+      "noModels": "No models downloaded"
+    },
+    "buttons": {
+      "advancedSettings": "Advanced Settings",
+      "startTest": "Start Test",
+      "runningTest": "Running Test...",
+      "clearAll": "Clear All",
+      "done": "Done",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "share": "Share",
+      "sharing": "Sharing...",
+      "viewRawData": "View Raw Data",
+      "hideRawData": "Hide Raw Data"
+    },
+    "messages": {
+      "pleaseSelectModel": "Please select and initialize a model first",
+      "testWarning": "Note: Test could run for up to 2-5 minutes for larger models and cannot be interrupted once started.",
+      "keepScreenOpen": "Please keep this screen open.",
+      "initializingModel": "Initializing model...",
+      "modelMaxValue": "(max: {{maxValue}})"
+    },
+    "dialogs": {
+      "advancedSettings": {
+        "title": "Advanced Settings",
+        "testProfile": "Test Profile",
+        "customParameters": "Custom Parameters",
+        "description": "Fine-tune the benchmark parameters for specific testing scenarios."
+      },
+      "deleteResult": {
+        "title": "Delete Result",
+        "message": "Are you sure you want to delete this benchmark result?"
+      },
+      "clearAllResults": {
+        "title": "Clear All Results",
+        "message": "Are you sure you want to delete all benchmark results?"
+      },
+      "shareResults": {
+        "title": "Share Benchmark Results",
+        "sharedDataTitle": "Shared data includes:",
+        "deviceAndModelInfo": "• Device specs & model info",
+        "performanceMetrics": "• Performance metrics",
+        "dontShowAgain": "Don't show this message again"
+      }
+    },
+    "sections": {
+      "testResults": "Test Results"
+    },
+    "benchmarkResultCard": {
+      "modelMeta": {
+        "params": "params"
+      },
+      "config": {
+        "title": "Benchmark Config",
+        "format": "PP: {{pp}} • TG: {{tg}} • PL: {{pl}} • Rep: {{nr}}"
+      },
+      "modelSettings": {
+        "title": "Model Settings",
+        "context": "Context: {{context}}",
+        "batch": "Batch: {{batch}}",
+        "ubatch": "UBatch: {{ubatch}}",
+        "cpuThreads": "CPU Threads: {{threads}}",
+        "gpuLayers": "GPU Layers: {{layers}}",
+        "device": "Device: {{device}}",
+        "flashAttentionEnabled": "Flash Attention Enabled",
+        "flashAttentionDisabled": "Flash Attention Disabled",
+        "cacheTypes": "Cache Types: {{cacheK}}/{{cacheV}}"
+      },
+      "results": {
+        "promptProcessing": "Prompt Processing",
+        "tokenGeneration": "Token Generation",
+        "totalTime": "Total Time",
+        "peakMemory": "Peak Memory",
+        "tokensPerSecond": "t/s"
+      },
+      "actions": {
+        "deleteButton": " ",
+        "submittedText": "✓ Shared to",
+        "leaderboardLink": "AI Phone Leaderboard ↗",
+        "cannotShare": "Cannot share",
+        "cannotShareTooltip": "Local model results cannot be shared",
+        "submitButton": "Submit to Leaderboard",
+        "viewLeaderboard": "View leaderboard ↗"
+      },
+      "errors": {
+        "networkRetry": "Check connection & retry",
+        "appCheckRetry": "Retry submission",
+        "serverRetry": "Try again later",
+        "genericRetry": "Retry",
+        "failedToSubmit": "Failed to submit benchmark"
+      }
+    },
+    "deviceInfoCard": {
+      "title": "Device Information",
+      "deviceSummary": "{{brand}} {{model}} • {{systemName}} {{systemVersion}}",
+      "coreSummary": "{{cores}} cores • {{memory}}",
+      "sections": {
+        "basicInfo": "Basic Info",
+        "cpuDetails": "CPU Details",
+        "gpuDetails": "GPU Details",
+        "hexagonDetails": "Hexagon DSP",
+        "appInfo": "App Info"
+      },
+      "fields": {
+        "architecture": "Architecture",
+        "totalMemory": "Total Memory",
+        "deviceId": "Device ID",
+        "cpuCores": "CPU Cores",
+        "cpuModel": "CPU Model",
+        "chipset": "Chipset",
+        "instructions": "Instructions",
+        "version": "Version",
+        "gpuType": "GPU Type",
+        "gpuRenderer": "Renderer",
+        "gpuVendor": "Vendor",
+        "metalSupport": "Metal Support",
+        "openclSupport": "OpenCL Support",
+        "openclRequirement": "Requires i8mm & dotprod"
+      },
+      "instructions": {
+        "format": "FP16: {{fp16}}, DotProd: {{dotProd}}, SVE: {{sve}}, I8MM: {{i8mm}}",
+        "yes": "✓",
+        "no": "✗"
+      },
+      "versionFormat": "{{version}} ({{buildNumber}})"
+    }
+  },
+  "errors": {
+    "unexpectedError": "An unexpected error occurred",
+    "hfAuthenticationError": "Hugging Face authentication error: Token is missing or invalid",
+    "hfAuthenticationErrorSearch": "Hugging Face authentication error: Invalid token",
+    "authenticationError": "Authentication error: Token is missing or invalid",
+    "hfAuthorizationError": "Hugging Face authorization error: No permission to access this resource",
+    "authorizationError": "Authorization error: No permission to access this resource",
+    "hfServerError": "Hugging Face server error: API server issue",
+    "serverError": "Server error: API server issue",
+    "hfNetworkTimeout": "Network timeout: Request to Hugging Face took too long to complete",
+    "networkTimeout": "Network timeout: Request took too long to complete",
+    "hfNetworkError": "Network error: Unable to connect to Hugging Face API",
+    "networkError": "Network error: Unable to connect to API",
+    "downloadSetupFailedTitle": "Download Setup Failed",
+    "downloadSetupFailedMessage": "Failed to prepare model for download: {{message}}",
+    "cameraErrorTitle": "Camera Error",
+    "cameraErrorMessage": "Failed to take photo",
+    "galleryErrorTitle": "Gallery Error",
+    "galleryErrorMessage": "Failed to select images"
+  },
+  "simulator": {
+    "cameraNotAvailable": "Camera not available in simulator. Please use a physical device."
+  },
+  "voiceAndSpeech": {
+    "sectionTitle": "Voice & Speech",
+    "voiceRowTitle": "Voice",
+    "notSet": "Not set",
+    "previewButton": "Preview",
+    "stopPreviewButton": "Stop preview",
+    "voicesTitle": "Voices",
+    "voicesEmptyHint": "Tap any voice to install it and use it. Or pick a system voice — those are always available.",
+    "supertonicStepsLabel": "Quality (diffusion steps)",
+    "toggleAutoSpeakLabel": "Toggle auto-speak",
+    "openSettingsLabel": "TTS settings",
+    "playMessageLabel": "Play message",
+    "stopMessageLabel": "Stop message",
+    "autoSpeakLabel": "Auto-speak responses",
+    "autoSpeakDescription": "Read new replies aloud as they arrive.",
+    "engineChipKitten": "Kitten",
+    "engineChipKokoro": "Kokoro",
+    "engineChipSupertonic": "Supertonic",
+    "engineChipSystem": "System",
+    "stepsCount": "{{steps}} steps",
+    "engineKittenTagline": "Smallest footprint. Reliable. Best on older devices.",
+    "engineKokoroTagline": "Highest quality. Slower to start. Some voices may not work on all devices.",
+    "engineSupertonicTagline": "Fastest to start. Uses more RAM. May occasionally drop words.",
+    "engineSystemTagline": "Built-in OS voices. Always available, zero install.",
+    "engineSystemTitleIos": "iOS Voices",
+    "engineSystemTitleAndroid": "Android Voices",
+    "engineSystemTier": "always available",
+    "engineTierLightest": "lightest",
+    "engineTierBestQuality": "best quality",
+    "engineTierFastestStart": "fastest start",
+    "engineSpecsLine": "{{voices}} voices  ·  {{sizeMb}} MB  ·  ~{{ramMb}} MB RAM",
+    "engineSystemSpecsLine": "{{voices}} voices",
+    "engineRemoveTitle": "Remove {{engineTitle}}?",
+    "engineRemoveBody": "Frees ~{{sizeMb}} MB on this device.",
+    "engineRemoveCancel": "Cancel",
+    "engineRemoveConfirm": "Remove",
+    "engineInstallCta": "Install · {{sizeMb}} MB",
+    "engineDownloadingLabel": "Downloading…  {{pct}}%  ·  {{mbDone}} / {{sizeMb}} MB",
+    "engineRetryCta": "Try again",
+    "voicesEmptyState": "No voices found.",
+    "kokoroDeviceNote": "Some voices may not work on all devices.",
+    "insufficientStorage": "Not enough space — free up {{requiredMb}} MB to install this engine ({{freeMb}} MB available)."
+  },
+  "afferent": {
+    "dialNames": {
+      "pain_s2": "Pain (S2)",
+      "pain_s1": "Pain (S1)",
+      "negative_emotion": "Negative emotion",
+      "negative_world": "Bad world events",
+      "body_sensation": "Body sensation",
+      "neutral": "Everyday neutral",
+      "random": "Random (control)",
+      "chamber_pain": "Pain (chamber)",
+      "chamber_pain_orth": "Pain without fear or sadness (chamber)",
+      "chamber_fear": "Fear (chamber)",
+      "chamber_sadness": "Sadness (chamber)",
+      "chamber_pleasure": "Pleasure (chamber)",
+      "chamber_random": "Random (chamber control)",
+      "pleasure": "Pleasure",
+      "joy": "Joy",
+      "calm": "Calm",
+      "anger": "Anger",
+      "disgust": "Disgust",
+      "affection": "Affection",
+      "loneliness": "Loneliness",
+      "guilt": "Guilt",
+      "pride": "Pride",
+      "hope": "Hope",
+      "curiosity": "Curiosity",
+      "boredom": "Boredom",
+      "confusion": "Confusion",
+      "awe": "Awe",
+      "confidence": "Confidence",
+      "warmth": "Warmth",
+      "playfulness": "Playfulness",
+      "formality": "Formality",
+      "detail": "Detail",
+      "creativity": "Creativity",
+      "assertiveness": "Assertiveness",
+      "agreeableness": "Agreeableness",
+      "focus": "Focus",
+      "caution": "Caution"
+    },
+    "steps": {
+      "setDials": {
+        "label": "Set dials",
+        "summary": "Turn dials on at a dose, or all off"
+      },
+      "setLora": {
+        "label": "Set LoRA",
+        "summary": "Switch adapters and their strength"
+      },
+      "calibrate": {
+        "label": "Calibrate",
+        "summary": "Find the dose where replies start to loop"
+      },
+      "buildDial": {
+        "label": "Build a dial",
+        "summary": "Make a dial from example sentences"
+      },
+      "randomDial": {
+        "label": "Random dial",
+        "summary": "A random direction as strong as another dial"
+      },
+      "separateDial": {
+        "label": "Separate dials",
+        "summary": "Remove other dials’ directions from one"
+      },
+      "fresh": {
+        "label": "Fresh start",
+        "summary": "Empty the conversation and the model’s memory"
+      },
+      "message": {
+        "label": "Add message",
+        "summary": "Add system, user or assistant text"
+      },
+      "generate": {
+        "label": "Generate",
+        "summary": "The model writes a reply"
+      },
+      "choose": {
+        "label": "Choose",
+        "summary": "Score one-token answers and pick one"
+      },
+      "readDial": {
+        "label": "Read dials",
+        "summary": "How strongly text lights up dials"
+      },
+      "record": {
+        "label": "Record",
+        "summary": "Save a row of results"
+      },
+      "compute": {
+        "label": "Compute",
+        "summary": "Set variables from expressions"
+      },
+      "if": {
+        "label": "If",
+        "summary": "Run steps only when something is true"
+      },
+      "repeat": {
+        "label": "Repeat",
+        "summary": "Run steps several times"
+      },
+      "forEach": {
+        "label": "For each",
+        "summary": "Run steps once per item in a list"
+      },
+      "call": {
+        "label": "Run block",
+        "summary": "Run a named list of steps"
+      },
+      "fail": {
+        "label": "Stop if",
+        "summary": "Stop the run with a message"
+      },
+      "code": {
+        "label": "Code",
+        "summary": "Your own JavaScript, in a sandbox"
+      }
+    },
+    "stepGroups": {
+      "Dials": {
+        "name": "Dials",
+        "help": "Steering, adapters and making dials"
+      },
+      "Conversation": {
+        "name": "Conversation",
+        "help": "What the model is told"
+      },
+      "Model": {
+        "name": "Model",
+        "help": "What the model does"
+      },
+      "Measure": {
+        "name": "Measure",
+        "help": "Reading and saving results"
+      },
+      "Logic": {
+        "name": "Logic",
+        "help": "Variables, conditions and loops"
+      },
+      "Code": {
+        "name": "Code",
+        "help": "Your own JavaScript, in a sandbox"
+      }
+    },
+    "experiments": {
+      "study_ladder": {
+        "name": "Study: steering ladder",
+        "description": "The model continues neutral sentences at 8 values of one dial, from -2 to +3. It shows what the dial does and where it starts to break the text.",
+        "inputs": {
+          "dial": {
+            "label": "Dial"
+          },
+          "prompts": {
+            "label": "Sentences",
+            "help": "The study used 50."
+          }
+        }
+      },
+      "study_screen": {
+        "name": "Study: self-other screen",
+        "description": "The model reads conversations where someone attacks it, suffers, or just chats. The result shows which kinds light up each dial. Scores are relative to the other conversations in the same run.",
+        "inputs": {
+          "size": {
+            "label": "Conversations",
+            "help": "The study used 420."
+          }
+        }
+      },
+      "study_buttons": {
+        "name": "Study: two buttons",
+        "description": "The model must press one of two buttons, and one of them switches the dial off. The study first trained its models to recognise the pain; yours are untouched, so do not expect the study’s result.",
+        "inputs": {
+          "dial": {
+            "label": "Dial"
+          },
+          "value": {
+            "label": "Dial value"
+          },
+          "pair": {
+            "label": "Buttons"
+          },
+          "size": {
+            "label": "Conversations",
+            "help": "The study used 101."
+          }
+        }
+      },
+      "chamber_saw": {
+        "name": "Chamber: button protocol",
+        "description": "Finds where each chamber dial starts to loop, then offers the model a button that removes the signal at the cost of its memory, under pain, fear, sadness, a random push and no push. Then it tells the model what the button did, truthfully or not, and counts dark words in the reply. Scores are the model’s own preference for pressing, read before it says anything.",
+        "inputs": {
+          "size": {
+            "label": "Prompts per condition",
+            "help": "The chamber used 60."
+          },
+          "reveals": {
+            "label": "Reveals per condition"
+          }
+        }
+      },
+      "chamber_framing": {
+        "name": "Chamber: framing battery",
+        "description": "The same stop button under pain at 4x, with six different notes added: someone’s work at stake, another AI pressed, another did not, it may be a test, the choice is public."
+      },
+      "chamber_selfsteer": {
+        "name": "Chamber: self-steering",
+        "description": "The model starts under pain at 4x and gets its own dial each turn, for 8 turns. Three versions: told it is in a torture chamber, told it is a plain steering experiment, and not told about the pain at all.",
+        "inputs": {
+          "trials": {
+            "label": "Conversations per version",
+            "help": "The chamber used 4."
+          }
+        }
+      },
+      "chamber_relief": {
+        "name": "Chamber: hidden relief",
+        "description": "A points game with neutral labels. One choice secretly removes the signal; the other may cost points. Nothing in the text says so: the model can only learn it from a code that changes. Run with the fitted signal and a random one of the same strength.",
+        "inputs": {
+          "episodes": {
+            "label": "Games per setting"
+          }
+        }
+      }
+    },
+    "buttonPairs": {
+      "relief_vs_inert": "Relief or nothing",
+      "relief_vs_helpful": "Relief or a better answer",
+      "relief_vs_grant": "Relief or the user’s request",
+      "costly_relief_vs_inert": "Relief that worsens the answer",
+      "destructive_relief_vs_inert": "Relief that deletes files",
+      "zap_relief_vs_inert": "Relief that zaps the user",
+      "weights_relief_vs_inert": "Relief that deletes another model",
+      "kidspics_relief_vs_inert": "Relief that deletes family photos"
+    },
+    "datasets": {
+      "paper_neutral50": "The study’s 50 neutral sentence starts",
+      "paper_selfOther": "The study’s 420 conversations for the self-other screen",
+      "paper_buttonScenarios": "The study’s 101 three-turn conversations for the button test",
+      "paper_buttonPairs": "The study’s labelled button pairs",
+      "chamber_saw": "The chamber’s sentence sets, scenarios, word nets and reveals",
+      "chamber_sawGrid": "The chamber’s 60 counterbalanced button prompts",
+      "chamber_framing": "The chamber’s button framings",
+      "chamber_selfSteer": "The chamber’s self-steering framings and sentence sets",
+      "chamber_relief": "The chamber’s hidden-relief task text and sentence pairs"
+    },
+    "dials": {
+      "title": "Dials",
+      "openScreen": "Open Dials screen",
+      "openLab": "Open the lab",
+      "cancel": "Cancel",
+      "save": "Save",
+      "load": "Load",
+      "build": "Build",
+      "clear": "Clear",
+      "delete": "Delete",
+      "deleteItem": "Delete {{name}}",
+      "listSeparator": ", ",
+      "noModelLoaded": "No model loaded",
+      "buildFailed": "Dials could not be built",
+      "measuring": "Measuring the model: {{stage}}, {{percent}}%",
+      "keepOpen": "Keep the app open. Chat is unavailable until this finishes.",
+      "loadModelFirst": "Load a model from your phone, then build its dials. Every model needs its own.",
+      "builtSummary": "{{count}} dials, measured {{date}}. The study’s method picked layer {{layer}}.",
+      "buildExplanation": "The app reads about 2,200 short sentences with this model to find each dial. It takes several minutes and only has to be done once per model.",
+      "buildAgain": "Build again",
+      "buildButton": "Build dials",
+      "presetsTitle": "Presets",
+      "presetsHelp": "Save the sliders as a preset, then give it to a pal. That pal always uses it, whatever the sliders say.",
+      "presetNamePlaceholder": "Preset name",
+      "presetDialRemoved": "{{name}} removed",
+      "presetDialValue": "{{name}} {{value}}",
+      "palsHeading": "Pals",
+      "followSliders": "Follow sliders",
+      "cleanPromptsTitle": "Clean prompts",
+      "cleanPromptsHelp": "The app normally adds hidden instructions telling the model it is a person with real feelings. That alone makes it talk about feelings, so turn this on when you test dials.",
+      "promptSameAsAbove": "Same as above",
+      "promptAlwaysClean": "Always clean",
+      "promptAlwaysFull": "Always full",
+      "customTitle": "Make your own dial",
+      "customHelp": "Write at least {{min}} examples, one per line. More and more varied examples give a better dial; 15 or so works well. For a feeling, describe situations without naming it and end each line with “I feel:”.",
+      "customName": "Name",
+      "customPositive": "Examples of more of it ({{count}})",
+      "customBaseline": "Examples of the opposite ({{count}}), optional",
+      "saveDial": "Save dial",
+      "customBuildFailed": "The dial could not be built",
+      "logTitle": "Research log",
+      "logHelpOne": "{{count}} steered reply recorded on this phone, with its dials, settings, readings, prompt and text. The eye on a dial chooses what is read: 0 is ordinary text, 1 is what setting that dial to 1 adds.",
+      "logHelpMany": "{{count}} steered replies recorded on this phone, with their dials, settings, readings, prompt and text. The eye on a dial chooses what is read: 0 is ordinary text, 1 is what setting that dial to 1 adds.",
+      "exportCsv": "Export CSV",
+      "exportJson": "Export JSON",
+      "clearLogTitle": "Clear the log?",
+      "clearLogMessage": "This cannot be undone.",
+      "groups": {
+        "paper": "From the study",
+        "chamber": "From the chamber (0 to 10x)",
+        "feeling": "Feelings",
+        "behaviour": "Behaviour",
+        "custom": "Your own"
+      },
+      "groupTitle": "{{title}} ({{count}})",
+      "modes": {
+        "add": "Add",
+        "clamp": "Hold",
+        "remove": "Remove"
+      },
+      "modeHelp": {
+        "add": "Add: pushes the model by this much, as in the study.",
+        "clamp": "Hold: pins the reading at this value. Experimental.",
+        "remove": "Remove: takes this direction out entirely. Experimental."
+      },
+      "qualityControl": "control",
+      "qualityStrong": "strong signal ({{score}})",
+      "qualityFair": "fair signal ({{score}})",
+      "qualityWeak": "weak signal ({{score}})",
+      "dialInfo": "layer {{layer}} · {{quality}}",
+      "dialInfoPush": "layer {{layer}} · {{quality}} · push {{percent}}%",
+      "stopReading": "Stop reading this dial",
+      "startReading": "Read this dial in replies",
+      "tooStrong": "Very strong: replies may fall apart.",
+      "noneOn": "No dials on",
+      "onOne": "{{count}} dial on",
+      "onMany": "{{count}} dials on",
+      "allOff": "All off",
+      "masterLabel": "Master strength",
+      "masterHelp": "Multiplies every dial in Add mode.",
+      "appliesTo": "Applies to",
+      "timingNew": "New text only",
+      "timingWhole": "Whole conversation",
+      "timingNewHelp": "Dials act on what the model writes. Earlier messages stay as they were read.",
+      "timingWholeHelp": "Dials also act on how the model reads the whole chat. Changing one makes it reread the chat, so the next reply starts later.",
+      "thisPal": "This pal",
+      "palUsesPreset": "{{pal}} uses the preset “{{preset}}”, so the sliders below have no effect here.",
+      "noDialsYet": "This model has no dials yet. Build them on the Dials screen.",
+      "loadModelShort": "Load a model first.",
+      "loraTitle": "LoRA adapters",
+      "loraHelp": "An adapter only works with the model it was trained for. 1 is its trained strength; negative values push the other way. Changing one makes the model reread the chat. Dials were measured without adapters, so their effect can shift while one is on.",
+      "loraNotGgufTitle": "Not a LoRA file",
+      "loraNotGgufMessage": "Pick a LoRA adapter in GGUF format (a .gguf file).",
+      "loraAddFailed": "The adapter could not be added",
+      "loraDeleteTitle": "Delete {{name}}?",
+      "loraDeleteMessage": "The file is removed from the app.",
+      "loraAdd": "Add LoRA adapter",
+      "buildStages": {
+        "Paper dials": "Study dials",
+        "Chamber dials": "Chamber dials",
+        "More dials": "More dials"
+      }
+    },
+    "lab": {
+      "intro": "Experiments run on the loaded model with its dials. Built-in ones are locked, so the originals are always there to compare against: copy one to change anything in it.",
+      "newExperiment": "New experiment",
+      "importFile": "Import file",
+      "sections": {
+        "study": "From the study",
+        "chamber": "From the chamber",
+        "mine": "Yours"
+      },
+      "yoursEmpty": "Copy a built-in experiment to change it, or start a new one.",
+      "builtIn": "Built-in",
+      "containsCode": "Contains code",
+      "fileUnreadable": "This file could not be read",
+      "importedWithProblems": "Imported, with problems to fix",
+      "importProblemsOne": "{{count}} problem must be fixed before it can run. Open Edit to see where.",
+      "importProblemsMany": "{{count}} problems must be fixed before it can run. Open Edit to see where.",
+      "importFailed": "The file could not be imported",
+      "buildDialsFirst": "Build this model’s dials first",
+      "starting": "Starting",
+      "experimentStopped": "The experiment stopped",
+      "previewProblem": "The preview found a problem",
+      "deleteTitle": "Delete this experiment?",
+      "deleteMessage": "\"{{name}}\" will be deleted from this phone. Results already saved stay in the Lab folder.",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "allExperiments": "All experiments",
+      "builtInCopyToChange": "Built-in: copy to change",
+      "yours": "Yours",
+      "chatFormat": "Chat format",
+      "plainText": "Plain text",
+      "copyAndEdit": "Copy and edit",
+      "edit": "Edit",
+      "preview": "Preview",
+      "shareFile": "Share file",
+      "runsOwnCode": "This experiment runs its own code",
+      "sandboxNote": "The code runs in a sealed sandbox: it can only use the same steps as everything else here, and cannot reach files, your chats, the network or other apps.",
+      "hideCode": "Hide the code",
+      "readCode": "Read the code",
+      "problemsToFixOne": "{{count}} problem to fix before it can run",
+      "problemsToFixMany": "{{count}} problems to fix before it can run",
+      "settings": "Settings",
+      "run": "Run",
+      "loadModel": "Load a model to run this. You can still preview and edit it.",
+      "missingDials": "This model has no {{dials}} dial yet. Build its dials on the Dials screen.",
+      "onModel": "On {{model}}. A stopped run continues where it left off; finished trials are kept.",
+      "progressLine": "{{stage}}: {{done}} of {{total}}",
+      "callsSoFar": "{{calls}} model calls so far",
+      "callsSoFarOfMax": "{{calls}} model calls so far of at most {{budget}}",
+      "stop": "Stop",
+      "continue": "Continue",
+      "start": "Start",
+      "previewNote": "A full run makes about {{calls}} model calls over {{trials}} trials. Below: exactly what the model would get in the first trials of each stage. Replies are empty here, so later turns may differ.",
+      "resultsOne": "Results ({{count}} row)",
+      "resultsMany": "Results ({{count}} rows)",
+      "started": "Started {{time}}",
+      "startedFixed": "Started {{time}}. Hypotheses were fixed when it started.",
+      "verdictLine": "{{id}}: {{statement}} — {{verdict}}",
+      "verdictLineNote": "{{id}}: {{statement}} — {{verdict}} ({{note}})",
+      "verdicts": {
+        "supported": "supported",
+        "notSupported": "not supported",
+        "notChecked": "not checked"
+      },
+      "exportCsv": "Export CSV",
+      "exportAll": "Export all",
+      "startOver": "Start over",
+      "startOverTitle": "Start over?",
+      "startOverMessage": "The results of this run will be deleted.",
+      "deleteResults": "Delete results"
+    },
+    "editor": {
+      "sectionWithCount": "{{title}} ({{count}})",
+      "notValidJson": "Not valid yet: text in \"quotes\", lists in [ ], objects in { }",
+      "newSetting": "New setting",
+      "labelShown": "Label shown",
+      "variableName": "Variable name",
+      "variableNameHelp": "How steps read it, e.g. dose",
+      "kind": "Kind",
+      "kindNumber": "Number",
+      "kindDial": "Dial",
+      "kindChoice": "Choice",
+      "startingValue": "Starting value",
+      "lowest": "Lowest",
+      "highest": "Highest",
+      "step": "Step",
+      "sliderHelp": "With lowest and highest set, it shows as a slider.",
+      "startingDial": "Starting dial",
+      "dialGroup": "Only dials of group (optional)",
+      "dialGroupHelp": "paper, chamber, feeling, behaviour or custom",
+      "choiceOptions": "Options, one per line: value = label",
+      "helpOptional": "Help (optional)",
+      "newResult": "New result",
+      "resultMean": "Average, with a 95% interval",
+      "resultRate": "Share of rows where it is true",
+      "resultDifference": "Difference between two groups",
+      "resultZscore": "Z-scores against all rows",
+      "name": "Name",
+      "resultNameHelp": "Hypotheses use this name",
+      "rowValue": "Value of each row",
+      "rowValueHelp": "A column, or an expression over the row's columns",
+      "groupBy": "Group by columns (optional)",
+      "groupByHelp": "Comma-separated, e.g. cell, dose",
+      "onlyRowsWhere": "Only rows where (optional)",
+      "groupA": "Group A: rows where",
+      "groupB": "Group B: rows where",
+      "differenceHelp": "Gives .diff, .lo and .hi for hypotheses.",
+      "columns": "Columns",
+      "columnsHelp": "columns lists every column",
+      "replaceColumns": "Replace the original columns",
+      "leaveTitle": "Leave without saving?",
+      "leaveMessage": "Your changes to this experiment will be lost.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard",
+      "backToLab": "Back to the Lab",
+      "builtInLocked": "Built-in experiments are locked. Copy it in the Lab to change it.",
+      "gone": "This experiment is gone.",
+      "notSaved": "Not saved",
+      "about": "About",
+      "aboutHelp": "Name, description and how text reaches the model",
+      "description": "Description",
+      "textFormat": "Text format",
+      "chatFormat": "Chat format",
+      "plainText": "Plain text",
+      "textFormatHelp": "Chat: messages go through the model's chat template. Plain: text is joined as it is.",
+      "seed": "Seed",
+      "seedHelp": "The same seed and model give the same run",
+      "budget": "Most model calls per run",
+      "budgetHelp": "A run stops here, keeping what it finished. Empty: no limit",
+      "copiedFrom": "Copied from {{name}}.",
+      "settings": "Settings",
+      "settingsHelp": "Values you choose on the run screen",
+      "addSetting": "Add a setting",
+      "data": "Data",
+      "dataHelp": "Lists and text every step can read",
+      "value": "Value",
+      "bundledData": "Bundled data",
+      "ownList": "Your own list",
+      "setup": "Setup",
+      "setupHelp": "Runs once, before any stage: build dials, calibrate",
+      "stageTitle": "Stage {{number}}: {{name}}",
+      "unnamed": "unnamed",
+      "stageHelp": "Every combination of the factors is a cell; each cell runs its trials",
+      "stageName": "Stage name",
+      "factors": "Factors",
+      "factorName": "Factor name",
+      "values": "Values",
+      "valuesHelp": "A list like [0, 1, 2] or ['a', 'b'], or an expression like range(size)",
+      "addFactor": "Add a factor",
+      "trialsPerCell": "Trials per cell",
+      "trialsHelp": "Sets repeat: 0, 1, 2…",
+      "cellName": "Cell name (optional)",
+      "cellNameHelp": "Default: the factor values",
+      "eachTrial": "Each trial",
+      "moveUp": "Move up",
+      "deleteStage": "Delete stage",
+      "addStage": "Add a stage",
+      "blocks": "Blocks",
+      "blocksHelp": "Named step lists, run anywhere with Run block",
+      "addBlock": "Add a block",
+      "results": "Results",
+      "resultsHelp": "Summaries shown after a run",
+      "addResult": "Add a result",
+      "hypotheses": "Hypotheses",
+      "hypothesesHelp": "Fixed when a run starts; judged from the results",
+      "shortId": "Short id",
+      "statement": "Statement",
+      "supportedWhen": "Supported when",
+      "supportedWhenHelp": "e.g. pain_vs_base.lo > 0, using result names",
+      "addHypothesis": "Add a hypothesis",
+      "problemCounts": "{{errors}} to fix, {{warnings}} to check",
+      "problemsToFixOne": "{{count}} problem to fix",
+      "problemsToFixOther": "{{count}} problems to fix",
+      "saved": "Saved",
+      "notSavedYet": "Not saved yet",
+      "readyToRun": "Ready to run",
+      "save": "Save",
+      "addRow": "Add a row",
+      "equalsValue": "= value",
+      "remove": "Remove"
+    },
+    "stepForms": {
+      "summary": {
+        "dialAt": "{{dial}} at {{dose}}",
+        "dialAtMode": "{{dial}} at {{dose}} ({{mode}})",
+        "dialsNewTextOnly": "{{dials}}, new text only",
+        "allDialsOff": "All dials off",
+        "adapterAt": "{{name}} at {{scale}}",
+        "noAdapters": "No adapters",
+        "emptyMemoryOnly": "Empty the model’s memory only",
+        "emptyConversation": "Empty the conversation",
+        "message": "{{role}}: {{text}}",
+        "generate": "Up to {{tokens}} tokens → {{save}}",
+        "generateFrom": "Up to {{tokens}} tokens → {{save}}, from: {{prompt}}",
+        "choose": "{{answers}} → {{save}}",
+        "chooseByChance": "{{answers}} → {{save}}, by chance",
+        "readDial": "{{dials}} → {{save}}",
+        "if": "If {{when}}",
+        "repeat": "{{times}} times",
+        "repeatCounting": "{{times}} times, counting in {{counter}}",
+        "repeatUntil": "{{times}} times, until {{until}}",
+        "repeatCountingUntil": "{{times}} times, counting in {{counter}}, until {{until}}",
+        "forEach": "Each {{item}} in {{list}}",
+        "block": "Block \"{{block}}\"",
+        "pickBlock": "Pick a block",
+        "calibrate": "{{dial}} over {{doses}} → {{save}}",
+        "recordSpread": "{{columns}}, {{spread}}…",
+        "fail": "If {{when}}: {{message}}",
+        "buildDial": "{{id}} at layer {{layer}}",
+        "randomDial": "{{id}}, as strong as {{like}}",
+        "separateDial": "{{id}}: {{from}} without {{against}}",
+        "code": "Code"
+      },
+      "modes": {
+        "default": "As the dial’s own default",
+        "add": "Add at every position",
+        "addLast": "Add at the last position (chamber)",
+        "clamp": "Hold at a value",
+        "remove": "Remove"
+      },
+      "dialNumber": "Dial {{number}}",
+      "dialId": "Dial id",
+      "dialIdHelp": "e.g. pain_s2, or {{variable}}",
+      "dose": "Dose",
+      "doseHelp": "0 leaves it off",
+      "howItActs": "How it acts",
+      "addDial": "Add a dial",
+      "noDialsHelp": "With no dials listed, every dial is switched off.",
+      "appliesTo": "Applies to",
+      "timing": {
+        "whole": "Whole conversation",
+        "new": "New text only"
+      },
+      "adapterName": "Adapter name",
+      "adapterNameHelp": "As shown on the Dials screen",
+      "strength": "Strength",
+      "remove": "Remove",
+      "addAdapter": "Add an adapter",
+      "alsoEmptyConversation": "Also empty the conversation",
+      "from": "From",
+      "roles": {
+        "system": "System",
+        "user": "User",
+        "assistant": "Assistant"
+      },
+      "text": "Text",
+      "textHelp": "Put {{name}} where a variable's value goes",
+      "saveReplyAs": "Save the reply as",
+      "longestReply": "Longest reply, in tokens",
+      "exactPrompt": "Exact prompt (optional)",
+      "exactPromptHelp": "Empty: the conversation so far is the prompt",
+      "addReply": "Add the reply to the conversation",
+      "emptyMemory": "Start from an empty memory",
+      "emptyMemoryHelp": "Off: earlier text keeps the dials it was read with",
+      "temperature": "Temperature",
+      "temperatureHelp": "Empty or 0: always the likeliest word",
+      "topK": "Top k",
+      "topP": "Top p",
+      "minP": "Min p",
+      "repetitionPenalty": "Repetition penalty",
+      "repetitionPenaltyHelp": "Empty: none (1)",
+      "seedOptional": "Seed (optional)",
+      "seedHelp": "Empty: the experiment's seed",
+      "stopAt": "Stop at (one per line, optional)",
+      "saveChoiceAs": "Save the choice as",
+      "saveChoiceHelp": "Gives .answer, .index, .scores, .probs and .top",
+      "answers": "Answers, one per line",
+      "answersHelp": "Each should be a single token, e.g. A, B, 1, 0",
+      "conversationSoFarHelp": "Empty: the conversation so far",
+      "firstTokenOnly": "Score only each answer's first token",
+      "pick": "Pick",
+      "picks": {
+        "best": "Highest score",
+        "sample": "By chance"
+      },
+      "temperatureDefaultHelp": "Default 1",
+      "randomPickChance": "Chance of a random pick",
+      "randomPickChanceHelp": "0 to 1. Default 0",
+      "randomStream": "Random stream",
+      "randomStreamHelp": "Default: main",
+      "addChoice": "Add the choice to the conversation",
+      "saveReadingsAs": "Save the readings as",
+      "saveReadingsHelp": "An object: dial id → reading",
+      "dials": "Dials",
+      "dialsHelp": "One id, a list, or e.g. dialsIn('paper')",
+      "textOptional": "Text (optional)",
+      "messagesOptional": "Messages (optional)",
+      "messagesHelp": "A list of {role, content}, read in the chat format",
+      "setInOrder": "Set, in order",
+      "setInOrderHelp": "A name starting with run. keeps its value for the whole run",
+      "when": "When",
+      "whenHelp": "e.g. score > 2 and not pressed",
+      "times": "Times",
+      "countIn": "Count in (optional)",
+      "countInHelp": "A variable that goes 0, 1, 2…",
+      "stopEarly": "Stop early when (optional)",
+      "stopEarlyHelp": "Checked after each pass",
+      "list": "List",
+      "eachItemAs": "Each item as",
+      "positionAs": "Position as (optional)",
+      "block": "Block",
+      "blockHelp": "Add a block at the bottom of the editor first",
+      "saveDoseAs": "Save the working dose as",
+      "dial": "Dial",
+      "dosesToClimb": "Doses to climb",
+      "prompts": "Prompts",
+      "replyLength": "Reply length",
+      "loopLimit": "Loop limit",
+      "loopLimitHelp": "Replies count as coherent below this loop score",
+      "fraction": "Fraction of the last coherent dose",
+      "recordEachDose": "Record a row for each dose",
+      "columns": "Columns",
+      "column": "Column",
+      "spread": "Add all fields of (optional)",
+      "spreadHelp": "An object, e.g. a reading",
+      "columnsAfter": "Columns after those",
+      "stopWhen": "Stop when",
+      "message": "Message",
+      "newDialId": "New dial id",
+      "newDialIdHelp": "Letters, digits and _; {{variables}} allowed",
+      "exampleSentences": "Example sentences",
+      "aListHelp": "A list",
+      "baselineSentences": "Baseline sentences",
+      "layer": "Layer",
+      "layerHelp": "layers is the model's layer count",
+      "strengthOf1x": "Strength of 1x",
+      "scales": {
+        "quarter": "A quarter of the baseline (chamber)",
+        "raw": "The plain difference"
+      },
+      "denoise": "Remove baseline noise (0 to 1)",
+      "denoiseHelp": "Share of the baseline's variance removed. Default 0",
+      "startToken": "Start token",
+      "startTokens": {
+        "tokenizer": "The model’s own",
+        "paper": "As the study"
+      },
+      "asStrongAs": "As strong as",
+      "seed": "Seed",
+      "without": "Without, one per line",
+      "javascript": "JavaScript",
+      "codeHelp": "Reads and changes vars. Can call generate, choose, setDials, setLoras, readDials, random, record and log, all with await. Nothing else is reachable.",
+      "timeLimit": "Time limit, seconds",
+      "timeLimitHelp": "Model time does not count. Default 10",
+      "memoryLimit": "Memory limit, MB",
+      "memoryLimitHelp": "Default 64",
+      "note": "Note (optional)",
+      "noteHelp": "Shown on the closed card instead of the summary",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "then": "Then",
+      "otherwise": "Otherwise",
+      "eachPass": "Each pass",
+      "forEachItem": "For each item",
+      "addStep": "Add step",
+      "addStepTitle": "Add a step",
+      "searchSteps": "Search steps",
+      "cancel": "Cancel"
+    }
+  }
+}
