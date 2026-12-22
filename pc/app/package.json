@@ -1,0 +1,120 @@
+{
+  "name": "afferent-desktop",
+  "productName": "Afferent",
+  "version": "1.0.0",
+  "description": "Afferent for PC",
+  "author": "Larpyzito",
+  "license": "MIT",
+  "main": "main/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "dist": "node build.mjs && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "quickjs-emscripten": "0.32.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.18.0",
+    "@babel/runtime": "7.28.4",
+    "@react-native-community/slider": "5.0.1",
+    "dayjs": "1.11.18",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "lodash": "4.18.1",
+    "mobx": "6.15.0",
+    "mobx-persist-store": "1.1.8",
+    "mobx-react": "9.2.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-native-paper": "5.14.5",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-vector-icons": "10.3.0",
+    "react-native-web": "0.22.0"
+  },
+  "build": {
+    "appId": "com.larpyzito.afferent.pc",
+    "productName": "Afferent",
+    "copyright": "Copyright (c) 2026 Larpyzito",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main/**",
+      "dist/**",
+      "assets/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "main/sandbox-*.js",
+      "node_modules/quickjs-emscripten/**",
+      "node_modules/quickjs-emscripten-core/**",
+      "node_modules/@jitl/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../engine/build-vulkan/afferent-engine.exe",
+        "to": "engine/vulkan/afferent-engine.exe"
+      },
+      {
+        "from": "../engine/build/afferent-engine.exe",
+        "to": "engine/cpu/afferent-engine.exe"
+      },
+      {
+        "from": "../engine/redist",
+        "to": "engine/vulkan"
+      },
+      {
+        "from": "../engine/redist",
+        "to": "engine/cpu"
+      },
+      {
+        "from": "../../LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "../../CREDITS.md",
+        "to": "CREDITS.md"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "../engine/build/afferent-quantize.exe",
+        "to": "afferent-quantize.exe"
+      },
+      {
+        "from": "../engine/redist",
+        "to": "."
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "Afferent-${version}-${os}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Afferent",
+      "license": "../../LICENSE",
+      "artifactName": "Afferent-Setup-${version}.${ext}"
+    }
+  }
+}

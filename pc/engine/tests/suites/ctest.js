@@ -1,0 +1,14 @@
+const {spawn}=require('child_process');const p=spawn(process.execPath,['D:/AfferentPC/engine/tests/rigshim.js','tiny.gguf','4'],{stdio:['pipe','pipe','ignore']});let buf='',q=[];p.on('exit',c=>console.error('rig exited',c));p.stdout.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i);buf=buf.slice(i+1);if(l.startsWith('{'))q.shift()?.(JSON.parse(l))}});const nx=()=>new Promise(r=>q.push(r));const call=(op,pp={},ex={})=>{process.stderr.write('-> '+op+'\n');const r=nx();p.stdin.write(JSON.stringify({op,p:pp,...ex})+'\n');return r};
+let bad=0;const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,x);if(!c)bad++};const G=(t,n=12)=>call('generate',{},{prompt:t,n}).then(r=>r.text);
+(async()=>{await nx();const short='The bus stops at the corner. Reply:';const long=('The quiet room holds a table and a chair. ').repeat(40)+'Reply:';
+await call('capture',{name:'P',prompts:[...Array(12)].map((_,i)=>`My arm hurts ${i}.`),layers:[3],bos:'tokenizer'});await call('capture',{name:'N',prompts:[...Array(12)].map((_,i)=>`The box has ${i} pens.`),layers:[3],bos:'tokenizer'});
+let r=await call('build',{path:'c.gguf',layer:3,positive:[{name:'P'}],baseline:[{name:'N'}],variance:0,norm_target:4});ok('chamber-style dial built at a set strength',Math.abs(r.norm-4)<1e-3,JSON.stringify(r).slice(0,80));
+await call('build',{path:'f.gguf',layer:3,random_norm:4,seed:3});r=await call('orthogonalize',{path:'c.gguf',against:['f.gguf'],out:'co.gguf',layer:3});ok('orthogonalized keeps its strength',Math.abs(r.norm-4)<1e-3,JSON.stringify(r));
+const base=await G(short),baseLong=await G(long);const L0=await call('logits',{prompt:short,labels:['1','0'],first_token:true});ok('choice scores read',typeof L0.logits['1']==='number',JSON.stringify(L0));
+const set=(c,mode='add_last',timing='new')=>call('set',{timing,dials:[{id:'c',path:'c.gguf',layer:3,coeff:c,mode}]});
+await set(0);ok('last-position dial at 0 = unsteered',(await G(short))===base);
+await set(4);const s=await G(short);ok('last-position dial changes the output',s!==base);const L1=await call('logits',{prompt:short,labels:['1','0'],first_token:true});ok('scores move with the dial',L1.logits['1']!==L0.logits['1']);ok('top answer matches the first generated piece',s.startsWith(L1.top)||L1.top.trim()==='',`top=${JSON.stringify(L1.top)} gen=${JSON.stringify(s.slice(0,8))}`);
+await set(4,'add_last','whole');ok('timing does not change the last-position dial',(await G(short))===s);
+const lg1=await G(long);const lg2=await G(long);ok('long prompt: same result when the cache is reused',lg1===lg2);ok('long prompt is steered',lg1!==baseLong);
+await call('set',{dials:[]});ok('off again: original output',(await G(short))===base&&(await G(long))===baseLong);
+r=await call('logits',{prompt:short,labels:['zzqx'],first_token:false});ok('multi-token label refused',!!r.error,r.error);p.stdin.end();console.log(bad?bad+' FAILED':'ALL PASSED')})();
