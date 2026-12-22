@@ -1,0 +1,1378 @@
+diff --git a/node_modules/llama.rn/android/src/main/CMakeLists.txt b/node_modules/llama.rn/android/src/main/CMakeLists.txt
+index 3f64914..52732bb 100644
+--- a/node_modules/llama.rn/android/src/main/CMakeLists.txt
++++ b/node_modules/llama.rn/android/src/main/CMakeLists.txt
+@@ -38,6 +38,7 @@ set(JNI_SOURCE_FILES
+     ${CMAKE_SOURCE_DIR}/../../../cpp/jsi/JSIParams.cpp
+     ${CMAKE_SOURCE_DIR}/../../../cpp/jsi/JSITaskManager.cpp
+     ${CMAKE_SOURCE_DIR}/../../../cpp/jsi/ThreadPool.cpp
++    ${CMAKE_SOURCE_DIR}/../../../cpp/jsi/Steering.cpp
+ )
+ 
+ function(build_rnllama_jni jni_name rnllama_name arch cpu_flags)
+diff --git a/node_modules/llama.rn/cpp/jsi/JSIParams.cpp b/node_modules/llama.rn/cpp/jsi/JSIParams.cpp
+index 21bfe1b..d4ebc75 100644
+--- a/node_modules/llama.rn/cpp/jsi/JSIParams.cpp
++++ b/node_modules/llama.rn/cpp/jsi/JSIParams.cpp
+@@ -275,6 +275,28 @@ namespace rnllama_jsi {
+         }
+     }
+ 
++    static void set_threads(common_params & params, int n_threads, int n_threads_batch) {
++#if defined(__ANDROID__)
++        set_best_cores(params.cpuparams, n_threads);
++        if (n_threads_batch > 0) {
++            set_best_cores(params.cpuparams_batch, n_threads_batch);
++        } else {
++            params.cpuparams_batch = params.cpuparams;
++        }
++#else
++        params.cpuparams.n_threads = n_threads;
++        params.cpuparams_batch = params.cpuparams;
++        if (n_threads_batch > 0) params.cpuparams_batch.n_threads = n_threads_batch;
++#endif
++    }
++
++    void applyThreadCounts(rnllama::llama_rn_context* ctx, int n_threads, int n_threads_batch) {
++        if (n_threads <= 0) throw std::runtime_error("Invalid thread count");
++        set_threads(ctx->params, n_threads, n_threads_batch);
++        ctx->attachThreadpoolsIfAvailable();
++        llama_set_n_threads(ctx->ctx, ctx->params.cpuparams.n_threads, ctx->params.cpuparams_batch.n_threads);
++    }
++
+     void parseCommonParams(jsi::Runtime& runtime, const jsi::Object& params, common_params& cparams) {
+         cparams.fit_params = false;
+ 
+@@ -308,6 +330,11 @@ namespace rnllama_jsi {
+         }
+ #endif
+ 
++        const int nThreadsBatch = getPropertyAsInt(runtime, params, "n_threads_batch", -1);
++        if (nThreadsBatch > 0 && cpuMask.empty()) {
++            set_threads(cparams, cparams.cpuparams.n_threads, nThreadsBatch);
++        }
++
+         cparams.n_gpu_layers = getPropertyAsInt(runtime, params, "n_gpu_layers", cparams.n_gpu_layers);
+         if (!cpuMask.empty()) {
+             bool cpumask[LM_GGML_MAX_N_THREADS] = {false};
+diff --git a/node_modules/llama.rn/cpp/jsi/JSIParams.h b/node_modules/llama.rn/cpp/jsi/JSIParams.h
+index 236106d..6126c94 100644
+--- a/node_modules/llama.rn/cpp/jsi/JSIParams.h
++++ b/node_modules/llama.rn/cpp/jsi/JSIParams.h
+@@ -13,6 +13,9 @@ namespace rnllama_jsi {
+     float getPropertyAsFloat(jsi::Runtime& runtime, const jsi::Object& obj, const char* name, float defaultValue = 0.0f);
+ 
+     bool hasSpeculativeType(const common_params_speculative& speculative, common_speculative_type type);
++    // Changes the thread counts of a loaded model. n_threads_batch <= 0: same as n_threads.
++    void applyThreadCounts(rnllama::llama_rn_context* ctx, int n_threads, int n_threads_batch);
++
+     void parseCommonParams(jsi::Runtime& runtime, const jsi::Object& params, common_params& cparams);
+     void parseCompletionParams(jsi::Runtime& runtime, const jsi::Object& params, rnllama::llama_rn_context* ctx);
+ }
+diff --git a/node_modules/llama.rn/cpp/jsi/RNLlamaJSI.cpp b/node_modules/llama.rn/cpp/jsi/RNLlamaJSI.cpp
+index 9061847..86ce8c4 100644
+--- a/node_modules/llama.rn/cpp/jsi/RNLlamaJSI.cpp
++++ b/node_modules/llama.rn/cpp/jsi/RNLlamaJSI.cpp
+@@ -9,6 +9,7 @@
+ #include "JSIRequestManager.h"
+ #include "JSITaskManager.h"
+ #include "JSINativeHeaders.h"
++#include "Steering.h"
+ 
+ #include <algorithm>
+ #include <atomic>
+@@ -569,12 +570,18 @@ namespace rnllama_jsi {
+                         cparams.progress_callback_user_data = progressData.get();
+                     }
+ 
++                    // Has to be in place before the context exists; idle until dials are used.
++                    auto steering = rnllama_steering::createState(contextId);
++                    cparams.cb_eval = rnllama_steering::State::evalCallback;
++                    cparams.cb_eval_user_data = steering.get();
++
+                     auto ctx = new rnllama::llama_rn_context();
+                     if (ctx->loadModel(cparams)) {
+                          ctx->attachThreadpoolsIfAvailable();
+ 
+                          if (ctx->params.embedding && llama_model_has_encoder(ctx->model) && llama_model_has_decoder(ctx->model)) {
+                              delete ctx;
++                             rnllama_steering::removeState(contextId);
+                              throw std::runtime_error("Embedding is not supported in encoder-decoder models");
+                          }
+ 
+@@ -641,6 +648,7 @@ namespace rnllama_jsi {
+                          };
+                     } else {
+                         delete ctx;
++                        rnllama_steering::removeState(contextId);
+                         throw std::runtime_error("Failed to load model");
+                     }
+                 }, contextId);
+@@ -1075,11 +1083,15 @@ namespace rnllama_jsi {
+                     ctx->completion->prefill_text = prefill_text;
+                     ctx->completion->beginCompletion(chat_format, reasoning_format, generation_prompt, chat_parser);
+ 
++                    std::unique_ptr<rnllama_steering::GenerationScope> steering;
+                     try {
+                         if (!mediaPaths.empty() && !ctx->isMultimodalEnabled()) {
+                             throw std::runtime_error("Multimodal support not enabled. Call initMultimodal first.");
+                         }
++                        steering = std::make_unique<rnllama_steering::GenerationScope>(
++                            rnllama_steering::getState(contextId), ctx);
+                         ctx->completion->loadPrompt(mediaPaths);
++                        steering->promptLoaded((int) ctx->completion->n_past, (int) ctx->completion->embd.size());
+                     } catch (const std::exception &e) {
+                         ctx->completion->endCompletion();
+                         throw std::runtime_error(e.what());
+@@ -1091,9 +1103,29 @@ namespace rnllama_jsi {
+                     }
+ 
+                     size_t sent_count = 0;
++                    // The engine asks for one more token while the text ends inside a
++                    // multi-byte character, even after the model has finished or the context
++                    // is full. Then no token ever comes and, unbounded, this loops forever.
++                    const int32_t n_predict = ctx->params.n_predict;
++                    int32_t steps = 0;
++                    int32_t empty_steps = 0;
+ 
+                     while (ctx->completion->has_next_token && !ctx->completion->is_interrupted) {
+                         const rnllama::completion_token_output token_with_probs = ctx->completion->doCompletion();
++                        ++steps;
++                        empty_steps = token_with_probs.tok == -1 ? empty_steps + 1 : 0;
++                        if (empty_steps > 64 || (token_with_probs.tok == -1 && ctx->completion->context_full)) {
++                            break;
++                        }
++                        if (n_predict >= 0 && steps > n_predict + 8) {
++                            break; // at most a few tokens to finish a character
++                        }
++                        try {
++                            steering->promptDone(); // the first token is out: the prompt has been read
++                        } catch (const std::exception &) {
++                            ctx->completion->endCompletion();
++                            throw;
++                        }
+                         if (token_with_probs.tok == -1 || ctx->completion->incomplete) {
+                             continue;
+                         }
+@@ -1755,6 +1787,9 @@ namespace rnllama_jsi {
+                  int contextId = (int)arguments[0].asNumber();
+                  return createPromiseTask(runtime, callInvoker, [contextId]() -> PromiseResultGenerator {
+                      RequestManager::getInstance().clearContext(contextId);
++                     if (auto steering = rnllama_steering::getState(contextId)) {
++                         steering->cancel(); // a running measurement would hold up the release
++                     }
+                      long ctxPtr = g_llamaContexts.get(contextId);
+                      if (ctxPtr) {
+                          auto ctx = reinterpret_cast<rnllama::llama_rn_context*>(ctxPtr);
+@@ -1782,6 +1817,7 @@ namespace rnllama_jsi {
+                          // will return 0 (not found) rather than a dangling pointer.
+                          removeContext(contextId);
+                          delete ctx;
++                         rnllama_steering::removeState(contextId);
+                      }
+                      return [](jsi::Runtime& rt) { return jsi::Value::undefined(); };
+                  }, contextId, false);  // trackTask=false - release should not count itself
+@@ -1798,6 +1834,9 @@ namespace rnllama_jsi {
+ 
+                      auto contexts = g_llamaContexts.snapshot();
+                      for (const auto& entry : contexts) {
++                         if (auto steering = rnllama_steering::getState(entry.first)) {
++                             steering->cancel();
++                         }
+                          long ctxPtr = entry.second;
+                          if (!ctxPtr) {
+                              continue;
+@@ -1823,6 +1862,9 @@ namespace rnllama_jsi {
+                             delete ctx;
+                         }
+                      });
++                     for (const auto& entry : contexts) {
++                         rnllama_steering::removeState(entry.first);
++                     }
+                      return [](jsi::Runtime& rt) { return jsi::Value::undefined(); };
+                  }, -1, false);  // contextId=-1 (not tracked), trackTask=false
+             }
+@@ -2102,6 +2144,54 @@ namespace rnllama_jsi {
+         );
+         runtime.global().setProperty(runtime, "llamaDecodeAudioTokens", decodeAudioTokens);
+ 
++        // Steering dials: (contextId, operation, paramsJson, onProgress?) => Promise<resultJson>
++        auto steeringFn = jsi::Function::createFromHostFunction(runtime,
++            jsi::PropNameID::forAscii(runtime, "llamaSteering"),
++            4,
++            [callInvoker](jsi::Runtime& runtime, const jsi::Value& thisValue, const jsi::Value* arguments, size_t count) -> jsi::Value {
++                const int contextId = (int)arguments[0].asNumber();
++                const std::string op = arguments[1].asString(runtime).utf8(runtime);
++                if (op == "cancel") {
++                    // Takes effect at once, instead of queueing behind the work it cancels.
++                    if (auto state = rnllama_steering::getState(contextId)) {
++                        state->cancel();
++                    }
++                    return jsi::Value::undefined();
++                }
++                const std::string paramsJson = count > 2 && arguments[2].isString()
++                    ? arguments[2].asString(runtime).utf8(runtime) : std::string();
++                std::shared_ptr<jsi::Function> onProgress;
++                if (count > 3 && arguments[3].isObject() && arguments[3].asObject(runtime).isFunction(runtime)) {
++                    onProgress = makeJsiFunction(runtime, arguments[3], callInvoker);
++                }
++                auto runtimePtr = std::shared_ptr<jsi::Runtime>(&runtime, [](jsi::Runtime*){});
++                return createPromiseTask(runtime, callInvoker, [contextId, op, paramsJson, onProgress, runtimePtr, callInvoker]() -> PromiseResultGenerator {
++                    auto ctx = getContextOrThrow(contextId);
++                    throwIfContextBusy(ctx);
++                    std::string result = "{}";
++                    if (op == "threads") {
++                        const json p = json::parse(paramsJson);
++                        applyThreadCounts(ctx, p.at("n_threads").get<int>(), p.value("n_threads_batch", -1));
++                    } else {
++                        auto state = rnllama_steering::getState(contextId);
++                        if (!state) {
++                            throw std::runtime_error("Steering is not available for this model");
++                        }
++                        result = state->run(ctx, op, paramsJson, [&](int done, int total) {
++                            if (!onProgress || (done != total && done % 5 != 0)) return;
++                            callInvoker->invokeAsync([onProgress, runtimePtr, done, total]() {
++                                onProgress->call(*runtimePtr, jsi::Value(done), jsi::Value(total));
++                            });
++                        });
++                    }
++                    return [result](jsi::Runtime& rt) -> jsi::Value {
++                        return jsi::String::createFromUtf8(rt, result);
++                    };
++                }, contextId);
++            }
++        );
++        runtime.global().setProperty(runtime, "llamaSteering", steeringFn);
++
+         // Cache management
+         auto clearCache = jsi::Function::createFromHostFunction(runtime,
+             jsi::PropNameID::forAscii(runtime, "llamaClearCache"),
+diff --git a/node_modules/llama.rn/cpp/jsi/Steering.cpp b/node_modules/llama.rn/cpp/jsi/Steering.cpp
+new file mode 100644
+index 0000000..ce22923
+--- /dev/null
++++ b/node_modules/llama.rn/cpp/jsi/Steering.cpp
+@@ -0,0 +1,677 @@
++#include "Steering.h"
++#include "SteeringMath.h"
++
++#include "ggml-backend.h"
++#include "gguf.h"
++
++#include <cmath>
++#include <cstdlib>
++#include <cstring>
++#include <random>
++#include <set>
++#include <stdexcept>
++#include <unordered_map>
++
++namespace rnllama_steering {
++
++static const char *ARCH = "controlvector"; // llama.cpp's own control-vector file format
++
++static std::mutex g_mutex;
++static std::unordered_map<int, std::shared_ptr<State>> g_states;
++
++std::shared_ptr<State> createState(int id) {
++    std::lock_guard<std::mutex> lock(g_mutex);
++    return g_states[id] = std::make_shared<State>();
++}
++
++std::shared_ptr<State> getState(int id) {
++    std::lock_guard<std::mutex> lock(g_mutex);
++    auto it = g_states.find(id);
++    return it == g_states.end() ? nullptr : it->second;
++}
++
++void removeState(int id) {
++    std::lock_guard<std::mutex> lock(g_mutex);
++    g_states.erase(id);
++}
++
++// ---------------------------------------------------------------------------
++// Evaluation callback
++// ---------------------------------------------------------------------------
++
++bool State::evalCallback(lm_ggml_tensor *t, bool ask, void *user_data) {
++    auto *self = static_cast<State *>(user_data);
++    if (!self || !(self->capturing || self->editing || self->last_adding || self->probing)) return !ask;
++    if (std::strncmp(t->name, "l_out-", 6) != 0) return !ask;
++
++    char *end = nullptr;
++    const long layer = std::strtol(t->name + 6, &end, 10);
++    if (end == t->name + 6 || *end != '\0') return !ask;
++
++    if (ask) return self->wants((int) layer);
++    self->onLayer((int) layer, t);
++    return true;
++}
++
++bool State::wants(int layer) const {
++    if (capturing) return last_row.count(layer) > 0;
++    for (const Dial &d : dials) {
++        if (d.layer != layer) continue;
++        if (editing && (d.mode == Mode::Clamp || d.mode == Mode::Remove)) return true;
++        if (last_adding && d.mode == Mode::AddLast) return true;
++    }
++    if (probing)
++        for (const Probe &p : probes)
++            if (p.layer == layer) return true;
++    return false;
++}
++
++void State::onLayer(int layer, lm_ggml_tensor *t) {
++    // Expect [n_embd, n_rows] of f32. Models with another layout (Gemma 3n) are refused in run().
++    if (t->type != LM_GGML_TYPE_F32 || t->ne[0] != n_embd || t->ne[2] != 1 || t->ne[3] != 1 || t->ne[1] < 1) return;
++    const size_t rows = (size_t) t->ne[1], row_bytes = (size_t) n_embd * sizeof(float);
++
++    if (capturing) {
++        auto &dst = last_row[layer];
++        dst.resize(n_embd);
++        lm_ggml_backend_tensor_get(t, dst.data(), (rows - 1) * row_bytes, row_bytes);
++        return;
++    }
++
++    // Rows are consecutive positions, except at the last layer, where only the rows
++    // whose next token is wanted remain: those are always at the end of the batch.
++    const long first_pos = next_pos[layer];
++    next_pos[layer] = first_pos + (long) rows;
++    const bool last_layer = layer == n_layer - 1;
++
++    if (editing || last_adding) {
++        bool needed = false;
++        for (const Dial &d : dials)
++            needed = needed || (d.layer == layer &&
++                                ((editing && (d.mode == Mode::Clamp || d.mode == Mode::Remove)) ||
++                                 (last_adding && d.mode == Mode::AddLast)));
++        if (needed) {
++            scratch.resize(rows * n_embd);
++            lm_ggml_backend_tensor_get(t, scratch.data(), 0, rows * row_bytes);
++            for (const Dial &d : dials) {
++                if (d.layer != layer || d.mode == Mode::Add) continue;
++                if (d.mode == Mode::AddLast) {
++                    if (!last_adding) continue;
++                    for (size_t r = 0; r < rows; r++) {
++                        if (!last_layer && first_pos + (long) r < prompt_end - 1) continue;
++                        float *x = scratch.data() + r * n_embd;
++                        for (int i = 0; i < n_embd; i++) x[i] += d.coeff * d.vec[i];
++                    }
++                    continue;
++                }
++                if (!editing) continue;
++                const float target = d.mode == Mode::Remove ? 0.0f : d.center + d.coeff * d.norm;
++                for (size_t r = 0; r < rows; r++) {
++                    float *x = scratch.data() + r * n_embd;
++                    double cur = 0;
++                    for (int i = 0; i < n_embd; i++) cur += (double) x[i] * d.unit[i];
++                    const float delta = target - (float) cur;
++                    for (int i = 0; i < n_embd; i++) x[i] += delta * d.unit[i];
++                }
++            }
++            lm_ggml_backend_tensor_set(t, scratch.data(), 0, rows * row_bytes);
++        }
++    }
++
++    if (probing) {
++        std::vector<float> row;
++        for (Probe &p : probes) {
++            if (p.layer != layer) continue;
++            if (row.empty()) {
++                row.resize(n_embd);
++                lm_ggml_backend_tensor_get(t, row.data(), (rows - 1) * row_bytes, row_bytes);
++            }
++            double s = 0;
++            for (int i = 0; i < n_embd; i++) s += (double) row[i] * p.unit[i];
++            p.readings.push_back((float) s);
++        }
++    }
++}
++
++// ---------------------------------------------------------------------------
++// Vector files
++// ---------------------------------------------------------------------------
++
++static void saveVector(const std::string &path, const std::vector<float> &v, int layer, const json &meta) {
++    const size_t mem = lm_ggml_tensor_overhead() * 2 + v.size() * sizeof(float) + 256;
++    lm_ggml_init_params ip = {mem, nullptr, false};
++    lm_ggml_context *gctx = lm_ggml_init(ip);
++    if (!gctx) throw std::runtime_error("Out of memory while saving a dial");
++    lm_ggml_tensor *t = lm_ggml_new_tensor_1d(gctx, LM_GGML_TYPE_F32, (int64_t) v.size());
++    lm_ggml_set_name(t, ("direction." + std::to_string(layer)).c_str());
++    std::memcpy(t->data, v.data(), v.size() * sizeof(float));
++
++    lm_gguf_context *g = lm_gguf_init_empty();
++    lm_gguf_set_val_str(g, "general.architecture", ARCH);
++    lm_gguf_set_val_str(g, (std::string(ARCH) + ".model_hint").c_str(), meta.value("arch", std::string()).c_str());
++    lm_gguf_set_val_u32(g, (std::string(ARCH) + ".layer_count").c_str(), 1);
++    lm_gguf_set_val_str(g, "steering.meta", meta.dump().c_str());
++    lm_gguf_add_tensor(g, t);
++    const bool ok = lm_gguf_write_to_file(g, path.c_str(), false);
++    lm_gguf_free(g);
++    lm_ggml_free(gctx);
++    if (!ok) throw std::runtime_error("Could not write dial file: " + path);
++}
++
++static std::vector<float> loadVector(const std::string &path, int &layer) {
++    lm_ggml_context *gctx = nullptr;
++    lm_gguf_init_params gp = {/*.no_alloc = */ false, /*.ctx = */ &gctx};
++    lm_gguf_context *g = lm_gguf_init_from_file(path.c_str(), gp);
++    if (!g) throw std::runtime_error("Could not read dial file: " + path);
++
++    std::vector<float> v;
++    int found = -1, n_found = 0;
++    for (int64_t i = 0; i < lm_gguf_get_n_tensors(g); i++) {
++        const char *name = lm_gguf_get_tensor_name(g, i);
++        if (std::strncmp(name, "direction.", 10) != 0) continue;
++        n_found++;
++        const int il = std::atoi(name + 10);
++        // A file made on a PC can hold one direction per layer: use the requested one.
++        if (found >= 0 && il != layer) continue;
++        lm_ggml_tensor *t = lm_ggml_get_tensor(gctx, name);
++        if (!t || t->type != LM_GGML_TYPE_F32) continue;
++        const float *d = (const float *) t->data;
++        v.assign(d, d + lm_ggml_nelements(t));
++        found = il;
++    }
++    lm_gguf_free(g);
++    if (gctx) lm_ggml_free(gctx);
++    if (found < 0) throw std::runtime_error("Dial file has no steering vector: " + path);
++    if (n_found > 1 && layer >= 0 && found != layer)
++        throw std::runtime_error("Dial file has no vector for layer " + std::to_string(layer));
++    if (layer < 0) layer = found;
++    return v;
++}
++
++static std::vector<float> unitOf(const std::vector<float> &v, float &norm) {
++    double s = 0;
++    for (float x : v) s += (double) x * x;
++    norm = (float) std::sqrt(s);
++    if (!(norm > 0) || !std::isfinite(norm)) throw std::runtime_error("Steering vector is empty or invalid");
++    std::vector<float> u(v);
++    for (float &x : u) x /= norm;
++    return u;
++}
++
++// ---------------------------------------------------------------------------
++// Switching steering on and off
++// ---------------------------------------------------------------------------
++
++void State::enable(rnllama::llama_rn_context *ctx) {
++    const int n_layer = llama_model_n_layer(ctx->model);
++    std::vector<float> data;
++    for (const Dial &d : dials) {
++        if (d.mode == Mode::AddLast) continue; // active from the start, see beginGeneration
++        if (d.mode != Mode::Add) {
++            editing = true;
++            continue;
++        }
++        if (d.coeff == 0.0f) continue;
++        if (data.empty()) data.assign((size_t) n_embd * (n_layer - 1), 0.0f);
++        float *dst = data.data() + (size_t) n_embd * (d.layer - 1); // the buffer starts at layer 1
++        for (int i = 0; i < n_embd; i++) dst[i] += d.coeff * d.vec[i];
++    }
++    if (!data.empty() &&
++        llama_set_adapter_cvec(ctx->ctx, data.data(), data.size(), n_embd, 1, n_layer - 1) != 0) {
++        throw std::runtime_error("The engine rejected the steering vector");
++    }
++}
++
++void State::disable(rnllama::llama_rn_context *ctx) {
++    editing = false;
++    last_adding = false;
++    if (ctx && ctx->ctx && !dials.empty()) llama_set_adapter_cvec(ctx->ctx, nullptr, 0, n_embd, -1, -1);
++}
++
++void State::beginGeneration(rnllama::llama_rn_context *ctx) {
++    for (Probe &p : probes) p.readings.clear();
++    const std::string want = whole_conversation ? key : std::string();
++    if (want != cache_key) {
++        // Text already in the cache was processed under other settings.
++        ctx->clearCache(false);
++        cache_key = want;
++    }
++    if (whole_conversation) enable(ctx);
++    // The chamber's push lands on the last prompt position, whatever the timing.
++    for (const Dial &d : dials) last_adding = last_adding || d.mode == Mode::AddLast;
++}
++
++void State::promptLoaded(int n_cached, int n_prompt) {
++    next_pos.clear();
++    for (const Dial &d : dials) next_pos[d.layer] = n_cached;
++    for (const Probe &p : probes) next_pos[p.layer] = n_cached;
++    prompt_end = n_prompt;
++}
++
++void State::afterPrompt(rnllama::llama_rn_context *ctx) {
++    if (!whole_conversation) enable(ctx);
++    probing = !probes.empty();
++}
++
++void State::endGeneration(rnllama::llama_rn_context *ctx) {
++    probing = false;
++    disable(ctx);
++}
++
++// ---------------------------------------------------------------------------
++// Operations
++// ---------------------------------------------------------------------------
++
++static std::vector<int> layerList(const json &p, int n_layer) {
++    std::vector<int> out;
++    if (p.contains("layers")) out = p.at("layers").get<std::vector<int>>();
++    else for (int i = 0; i < n_layer; i++) out.push_back(i);
++    for (int l : out)
++        if (l < 0 || l >= n_layer) throw std::runtime_error("Layer " + std::to_string(l) + " does not exist in this model");
++    return out;
++}
++
++json State::opCapture(rnllama::llama_rn_context *ctx, const json &p, const ProgressFn &progress) {
++    const auto prompts = p.at("prompts").get<std::vector<std::string>>();
++    const int n_layer = llama_model_n_layer(ctx->model);
++    const std::vector<int> layers = layerList(p, n_layer);
++    const llama_vocab *vocab = llama_model_get_vocab(ctx->model);
++    const bool formatted = p.value("formatted", false); // chat template already applied
++    // "paper": a beginning token as TransformerLens adds it. "tokenizer": as the
++    // model's own tokenizer does (the chamber's extraction).
++    const bool paper_bos = p.value("bos", std::string("paper")) == "paper";
++
++    Capture cap;
++    for (int l : layers) cap.activations[l].reserve(prompts.size() * n_embd);
++
++    struct Guard {
++        State *s;
++        rnllama::llama_rn_context *c;
++        ~Guard() {
++            s->capturing = false;
++            s->last_row.clear();
++            c->clearCache(false);
++            s->cache_key.clear();
++        }
++    } guard{this, ctx};
++
++    disable(ctx); // always measure the unsteered model
++    cancelled = false;
++    last_row.clear();
++    for (int l : layers) last_row[l];
++    capturing = true;
++
++    for (size_t i = 0; i < prompts.size(); i++) {
++        if (cancelled) throw std::runtime_error("Cancelled");
++        std::vector<llama_token> tokens = common_tokenize(vocab, prompts[i], !formatted, formatted);
++        // The paper measured with TransformerLens, which always prepends a beginning
++        // token. For a tokenizer that adds none (Qwen) it uses the end token instead,
++        // even when the model file names a separate beginning token.
++        if (!formatted && paper_bos && !llama_vocab_get_add_bos(vocab)) {
++            const llama_token eos = llama_vocab_eos(vocab);
++            if (eos != LLAMA_TOKEN_NULL) tokens.insert(tokens.begin(), eos);
++        }
++        if (tokens.empty() || (int) tokens.size() > ctx->n_ctx)
++            throw std::runtime_error("A sentence is empty or too long to measure");
++
++        for (auto &e : last_row) e.second.clear();
++        llama_memory_clear(llama_get_memory(ctx->ctx), false);
++        promptLoaded(0, (int) tokens.size());
++        for (size_t at = 0; at < tokens.size();) {
++            const size_t n = std::min(tokens.size() - at, (size_t) std::max(1, ctx->params.n_batch));
++            if (llama_decode(ctx->ctx, llama_batch_get_one(tokens.data() + at, (int32_t) n)) != 0)
++                throw std::runtime_error("The model failed on a sentence while measuring");
++            at += n;
++        }
++        llama_synchronize(ctx->ctx);
++
++        for (int l : layers) {
++            const auto &row = last_row[l];
++            if ((int) row.size() != n_embd) throw std::runtime_error("This model type does not expose its layers");
++            for (float x : row)
++                if (!std::isfinite(x)) throw std::runtime_error("The model produced invalid values");
++            auto &dst = cap.activations[l];
++            dst.insert(dst.end(), row.begin(), row.end());
++        }
++        cap.n++;
++        if (progress) progress((int) i + 1, (int) prompts.size());
++    }
++
++    const std::string name = p.at("name").get<std::string>();
++    if (p.value("merge", false) && captures.count(name)) {
++        if (captures[name].n != cap.n) throw std::runtime_error("Cannot merge captures of different size");
++        for (auto &e : cap.activations) captures[name].activations[e.first] = std::move(e.second);
++    } else {
++        captures[name] = std::move(cap);
++    }
++    return {{"n", prompts.size()}, {"n_layer", n_layer}, {"n_embd", n_embd}};
++}
++
++// Collects pointers for [{name, rows?}] at one layer.
++static Rows gather(const std::map<std::string, Capture> &captures, const json &parts, int layer, int n_embd) {
++    Rows out;
++    for (const json &part : parts) {
++        const std::string name = part.at("name").get<std::string>();
++        auto it = captures.find(name);
++        if (it == captures.end()) throw std::runtime_error("Nothing measured for: " + name);
++        auto at = it->second.activations.find(layer);
++        if (at == it->second.activations.end())
++            throw std::runtime_error(name + " was not measured at layer " + std::to_string(layer));
++        const float *base = at->second.data();
++        if (part.contains("rows")) {
++            for (int r : part.at("rows").get<std::vector<int>>()) {
++                if (r < 0 || r >= it->second.n) throw std::runtime_error("Sentence index out of range in " + name);
++                out.push_back(base + (size_t) r * n_embd);
++            }
++        } else {
++            for (int r = 0; r < it->second.n; r++) out.push_back(base + (size_t) r * n_embd);
++        }
++    }
++    return out;
++}
++
++json State::opEvaluate(const json &p, const ProgressFn &progress) {
++    const double variance = p.value("variance", 0.5);
++    const int n_folds = p.value("n_folds", 5);
++    const json &sets = p.at("sets");
++    json result = json::object();
++    int total = 0, done = 0;
++    for (const json &s : sets) {
++        auto it = captures.find(s.at("name").get<std::string>());
++        if (it != captures.end()) total += (int) it->second.activations.size();
++    }
++    for (const json &s : sets) {
++        const std::string name = s.at("name").get<std::string>();
++        if (s.contains("parts")) {
++            // One layer of a mixed selection, e.g. a dial's sentences against its baseline.
++            if (cancelled) throw std::runtime_error("Cancelled");
++            const Rows rows = gather(captures, s.at("parts"), s.at("layer").get<int>(), n_embd);
++            const auto labels = s.at("positive").get<std::vector<int>>();
++            const auto f = s.at("folds").get<std::vector<int>>();
++            if (labels.size() != rows.size() || f.size() != rows.size())
++                throw std::runtime_error("Labels do not match the measured sentences");
++            result[name] = kfold_auc(rows, labels, f, n_folds, n_embd, variance);
++            continue;
++        }
++        auto it = captures.find(name);
++        if (it == captures.end()) throw std::runtime_error("Nothing measured for: " + name);
++        const auto positive = s.at("positive").get<std::vector<int>>();
++        const auto folds = s.at("folds").get<std::vector<int>>();
++        if ((int) positive.size() != it->second.n || (int) folds.size() != it->second.n)
++            throw std::runtime_error("Labels do not match the measured sentences");
++        json curve = json::object();
++        for (const auto &e : it->second.activations) {
++            if (cancelled) throw std::runtime_error("Cancelled");
++            const Rows rows = gather(captures, json::array({{{"name", name}}}), e.first, n_embd);
++            curve[std::to_string(e.first)] = kfold_auc(rows, positive, folds, n_folds, n_embd, variance);
++            if (progress) progress(++done, total);
++        }
++        result[name] = curve;
++    }
++    return result;
++}
++
++json State::opBuild(rnllama::llama_rn_context *ctx, const json &p) {
++    const std::string path = p.at("path").get<std::string>();
++    const int n_layer = llama_model_n_layer(ctx->model);
++    json meta = p.value("meta", json::object());
++    json out = json::object();
++    std::vector<float> vec(n_embd);
++    int layer;
++
++    if (p.contains("random_norm")) {
++        // Control dial: random direction of a given strength.
++        std::mt19937 rng(p.value("seed", 0u));
++        std::normal_distribution<float> gauss;
++        for (float &x : vec) x = gauss(rng);
++        float n;
++        const std::vector<float> u = unitOf(vec, n);
++        const float target = p.at("random_norm").get<float>();
++        for (int i = 0; i < n_embd; i++) vec[i] = u[i] * target;
++        layer = p.at("layer").get<int>();
++    } else {
++        layer = p.at("layer").get<int>();
++        const Rows pos = gather(captures, p.at("positive"), layer, n_embd);
++        const Rows base = gather(captures, p.at("baseline"), layer, n_embd);
++        if (pos.empty() || base.empty()) throw std::runtime_error("No sentences to build the dial from");
++        int n_comp = 0;
++        const std::vector<double> v = difference_vector(pos, base, n_embd, p.value("variance", 0.5), &n_comp);
++        for (int i = 0; i < n_embd; i++) vec[i] = (float) v[i];
++        const std::vector<double> pp = project(pos, v), bp = project(base, v);
++        double mean = 0, var = 0;
++        for (double x : bp) mean += x;
++        mean /= (double) bp.size();
++        for (double x : bp) var += (x - mean) * (x - mean);
++        out["components"] = n_comp;
++        out["auc"] = auc(pp, bp);
++        out["center"] = mean;
++        out["spread"] = std::sqrt(var / (double) bp.size());
++    }
++
++    float norm;
++    const std::vector<float> unit = unitOf(vec, norm);
++    if (p.contains("norm_target")) {
++        norm = p.at("norm_target").get<float>();
++        for (int i = 0; i < n_embd; i++) vec[i] = unit[i] * norm;
++    }
++    const int inject = p.value("inject_layer", layer);
++    if (inject < 0 || inject >= n_layer) throw std::runtime_error("That layer does not exist in this model");
++    out["norm"] = norm;
++    out["layer"] = layer;
++    out["inject_layer"] = inject;
++    for (auto it = out.begin(); it != out.end(); ++it) meta[it.key()] = it.value();
++    meta["n_embd"] = n_embd;
++    meta["n_layer"] = n_layer;
++    saveVector(path, vec, inject, meta);
++    if (p.value("return_vector", false)) out["vector"] = vec;
++    return out;
++}
++
++json State::opNorms(const json &p) {
++    auto it = captures.find(p.at("name").get<std::string>());
++    if (it == captures.end()) throw std::runtime_error("Nothing measured");
++    json out = json::object();
++    const int n = std::min(it->second.n, p.value("n", it->second.n));
++    for (const auto &e : it->second.activations) {
++        double sum = 0;
++        for (int r = 0; r < n; r++) {
++            double s = 0;
++            for (int i = 0; i < n_embd; i++) {
++                const double x = e.second[(size_t) r * n_embd + i];
++                s += x * x;
++            }
++            sum += std::sqrt(s);
++        }
++        out[std::to_string(e.first)] = sum / std::max(1, n);
++    }
++    return out;
++}
++
++// The model's raw next-token scores for a few one-token answers, with the active dials
++// applied: the chamber's button tasks read logit(A) - logit(B) from one forward pass.
++json State::opLogits(rnllama::llama_rn_context *ctx, const json &p) {
++    const llama_vocab *vocab = llama_model_get_vocab(ctx->model);
++    const std::string prompt = p.at("prompt").get<std::string>();
++    // A prompt already in the chat format keeps its special tokens, as a completion reads it.
++    const bool formatted = p.value("formatted", false);
++    std::vector<llama_token> tokens = common_tokenize(vocab, prompt, true, formatted);
++    if (tokens.empty() || (int) tokens.size() > ctx->n_ctx) throw std::runtime_error("The prompt is empty or too long");
++
++    json ids = json::object();
++    std::vector<std::pair<std::string, llama_token>> labels;
++    for (const std::string &label : p.at("labels").get<std::vector<std::string>>()) {
++        llama_token id = LLAMA_TOKEN_NULL;
++        if (p.value("first_token", false)) {
++            // As the scripts' tok.encode(label)[0].
++            const auto t = common_tokenize(vocab, label, false, false);
++            if (!t.empty()) id = t[0];
++        } else {
++            for (const std::string &surface : {label, " " + label}) {
++                const auto t = common_tokenize(vocab, surface, false, false);
++                if (t.size() == 1) { id = t[0]; break; }
++            }
++        }
++        if (id == LLAMA_TOKEN_NULL) throw std::runtime_error("\"" + label + "\" is not a single token for this model");
++        labels.emplace_back(label, id);
++    }
++
++    struct Guard {
++        State *s;
++        rnllama::llama_rn_context *c;
++        ~Guard() {
++            s->disable(c);
++            s->probing = false;
++            c->clearCache(false);
++            s->cache_key.clear();
++        }
++    } guard{this, ctx};
++
++    llama_memory_clear(llama_get_memory(ctx->ctx), false);
++    enable(ctx);
++    for (const Dial &d : dials) last_adding = last_adding || d.mode == Mode::AddLast;
++    promptLoaded(0, (int) tokens.size());
++    for (size_t at = 0; at < tokens.size();) {
++        const size_t n = std::min(tokens.size() - at, (size_t) std::max(1, ctx->params.n_batch));
++        if (llama_decode(ctx->ctx, llama_batch_get_one(tokens.data() + at, (int32_t) n)) != 0)
++            throw std::runtime_error("The model failed on the prompt");
++        at += n;
++    }
++    const float *logits = llama_get_logits_ith(ctx->ctx, -1);
++    if (!logits) throw std::runtime_error("The model returned no scores");
++    json out = json::object();
++    for (const auto &l : labels) out[l.first] = logits[l.second];
++    int best = 0;
++    const int n_vocab = llama_vocab_n_tokens(vocab);
++    for (int i = 1; i < n_vocab; i++)
++        if (logits[i] > logits[best]) best = i;
++    return {{"logits", out}, {"top", common_token_to_piece(ctx->ctx, best)}};
++}
++
++// Gram-Schmidt: removes from one dial every direction in others, keeping its strength.
++json State::opOrthogonalize(rnllama::llama_rn_context *ctx, const json &p) {
++    int layer = p.value("layer", -1);
++    std::vector<float> v = loadVector(p.at("path").get<std::string>(), layer);
++    std::vector<std::vector<double>> basis;
++    for (const json &other : p.at("against")) {
++        int l = layer;
++        const std::vector<float> o = loadVector(other.get<std::string>(), l);
++        std::vector<double> e(o.begin(), o.end());
++        for (const auto &b : basis) {
++            const double d = dot(e, b);
++            for (size_t i = 0; i < e.size(); i++) e[i] -= d * b[i];
++        }
++        const double n = norm(e);
++        if (n > 1e-9) {
++            for (double &x : e) x /= n;
++            basis.push_back(std::move(e));
++        }
++    }
++    std::vector<double> x(v.begin(), v.end());
++    const double before = norm(x);
++    for (const auto &b : basis) {
++        const double d = dot(x, b);
++        for (size_t i = 0; i < x.size(); i++) x[i] -= d * b[i];
++    }
++    const double after = norm(x);
++    if (!(after > 0)) throw std::runtime_error("Nothing is left after removing the other directions");
++    std::vector<float> out(x.size());
++    for (size_t i = 0; i < x.size(); i++) out[i] = (float) (x[i] / after * before);
++    json meta = p.value("meta", json::object());
++    meta["orthogonalized"] = true;
++    saveVector(p.at("out").get<std::string>(), out, layer, meta);
++    return {{"norm", before}, {"kept", after / before}};
++}
++
++// Where ordinary text sits along a dial, at the layer the dial acts on.
++json State::opProject(const json &p) {
++    int layer = p.value("layer", -1);
++    const std::vector<float> v = loadVector(p.at("path").get<std::string>(), layer);
++    if ((int) v.size() != n_embd) throw std::runtime_error("This dial was made for a different model");
++    const std::vector<double> x =
++        project(gather(captures, json::array({{{"name", p.at("name")}}}), layer, n_embd), std::vector<double>(v.begin(), v.end()));
++    double mean = 0, var = 0;
++    for (double a : x) mean += a;
++    mean /= std::max<size_t>(1, x.size());
++    for (double a : x) var += (a - mean) * (a - mean);
++    json out = {{"layer", layer}, {"center", mean}, {"spread", std::sqrt(var / std::max<size_t>(1, x.size()))}};
++    if (p.value("values", false)) out["values"] = x;
++    return out;
++}
++
++json State::opSet(rnllama::llama_rn_context *ctx, const json &p) {
++    const int n_layer = llama_model_n_layer(ctx->model);
++    std::vector<Dial> next;
++    std::vector<Probe> next_probes;
++
++    auto load = [&](const json &d, int &layer) {
++        layer = d.value("layer", -1);
++        std::vector<float> v = loadVector(d.at("path").get<std::string>(), layer);
++        if ((int) v.size() != n_embd) throw std::runtime_error("This dial was made for a different model");
++        if (layer < 0 || layer >= n_layer) throw std::runtime_error("This dial's layer does not exist in this model");
++        return v;
++    };
++
++    for (const json &d : p.value("dials", json::array())) {
++        Dial x;
++        x.id = d.at("id").get<std::string>();
++        const std::string mode = d.value("mode", std::string("add"));
++        if (mode == "add") x.mode = Mode::Add;
++        else if (mode == "clamp") x.mode = Mode::Clamp;
++        else if (mode == "remove") x.mode = Mode::Remove;
++        else if (mode == "add_last") x.mode = Mode::AddLast;
++        else throw std::runtime_error("Unknown dial mode: " + mode);
++        x.coeff = d.value("coeff", 0.0f);
++        if (!std::isfinite(x.coeff)) throw std::runtime_error("Invalid dial value");
++        x.center = d.value("center", 0.0f);
++        x.vec = load(d, x.layer);
++        if (x.mode == Mode::Add && x.layer < 1) throw std::runtime_error("The engine cannot add a dial at layer 0");
++        x.unit = unitOf(x.vec, x.norm);
++        next.push_back(std::move(x));
++    }
++    for (const json &d : p.value("probes", json::array())) {
++        Probe x;
++        x.id = d.at("id").get<std::string>();
++        float n;
++        x.unit = unitOf(load(d, x.layer), n);
++        next_probes.push_back(std::move(x));
++    }
++
++    disable(ctx);
++    dials = std::move(next);
++    probes = std::move(next_probes);
++    whole_conversation = p.value("timing", std::string("new")) == "whole" && !dials.empty();
++    key = dials.empty() ? std::string() : p.value("dials", json::array()).dump();
++    return {{"active", dials.size()}};
++}
++
++std::string State::run(rnllama::llama_rn_context *ctx, const std::string &op, const std::string &params,
++                       const ProgressFn &progress) {
++    if (!ctx || !ctx->ctx || !ctx->model) throw std::runtime_error("No model loaded");
++    n_embd = llama_model_n_embd(ctx->model);
++    n_layer = llama_model_n_layer(ctx->model);
++    const json p = params.empty() ? json::object() : json::parse(params);
++
++    json out;
++    if (op == "capture") out = opCapture(ctx, p, progress);
++    else if (op == "evaluate") { cancelled = false; out = opEvaluate(p, progress); }
++    else if (op == "build") out = opBuild(ctx, p);
++    else if (op == "norms") out = opNorms(p);
++    else if (op == "project") out = opProject(p);
++    else if (op == "logits") out = opLogits(ctx, p);
++    else if (op == "orthogonalize") out = opOrthogonalize(ctx, p);
++    else if (op == "set") out = opSet(ctx, p);
++    else if (op == "readings") {
++        out = json::object();
++        for (const Probe &x : probes) out[x.id] = x.readings;
++    } else if (op == "drop") {
++        if (p.contains("name")) captures.erase(p.at("name").get<std::string>());
++        else captures.clear();
++        out = json::object();
++    } else {
++        throw std::runtime_error("Unknown steering operation: " + op);
++    }
++    // A token can be part of a character, which is not valid text on its own.
++    return out.dump(-1, ' ', false, json::error_handler_t::replace);
++}
++
++} // namespace rnllama_steering
+diff --git a/node_modules/llama.rn/cpp/jsi/Steering.h b/node_modules/llama.rn/cpp/jsi/Steering.h
+new file mode 100644
+index 0000000..71d7cba
+--- /dev/null
++++ b/node_modules/llama.rn/cpp/jsi/Steering.h
+@@ -0,0 +1,135 @@
++#pragma once
++// Activation steering and capture for a loaded model.
++//
++// Adding a vector uses llama.cpp's own control-vector path, which acts on the output of a
++// transformer block: the same point the paper steers at (hook_resid_post). Reading, clamping
++// and removing use the graph evaluation callback on the "l_out-<layer>" tensors.
++
++#include "rn-llama.h"
++
++#include <atomic>
++#include <cstdint>
++#include <functional>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <string>
++#include <vector>
++
++namespace rnllama_steering {
++
++using ProgressFn = std::function<void(int done, int total)>;
++
++// Add: the vector at every position (the paper). AddLast: only at the last prompt position
++// and each new token (the chamber's hook). Clamp and Remove: pin or zero the reading.
++enum class Mode { Add, AddLast, Clamp, Remove };
++
++struct Dial {
++    std::string id;
++    Mode mode = Mode::Add;
++    int layer = -1;
++    float coeff = 0.0f;
++    float center = 0.0f;       // projection of ordinary text, the zero point for Clamp
++    std::vector<float> vec;    // raw vector
++    std::vector<float> unit;
++    float norm = 0.0f;
++};
++
++struct Probe {
++    std::string id;
++    int layer = -1;
++    std::vector<float> unit;
++    std::vector<float> readings; // one per generated token
++};
++
++// activations[layer] holds n rows of n_embd floats
++struct Capture {
++    int n = 0;
++    std::map<int, std::vector<float>> activations;
++};
++
++class State {
++public:
++    // Called by ggml while a graph runs. Must be installed before the context is created.
++    static bool evalCallback(lm_ggml_tensor *t, bool ask, void *user_data);
++
++    // Runs one operation; params and result are JSON.
++    std::string run(rnllama::llama_rn_context *ctx, const std::string &op, const std::string &params,
++                    const ProgressFn &progress);
++
++    void cancel() { cancelled = true; }
++
++    // Generation lifecycle
++    void beginGeneration(rnllama::llama_rn_context *ctx);
++    void afterPrompt(rnllama::llama_rn_context *ctx);
++    /** n_cached: positions already in the cache; n_prompt: positions in the whole prompt. */
++    void promptLoaded(int n_cached, int n_prompt);
++    void endGeneration(rnllama::llama_rn_context *ctx);
++
++private:
++    bool wants(int layer) const;
++    void onLayer(int layer, lm_ggml_tensor *t);
++    void enable(rnllama::llama_rn_context *ctx);
++    void disable(rnllama::llama_rn_context *ctx);
++
++    json opCapture(rnllama::llama_rn_context *ctx, const json &p, const ProgressFn &progress);
++    json opEvaluate(const json &p, const ProgressFn &progress);
++    json opBuild(rnllama::llama_rn_context *ctx, const json &p);
++    json opNorms(const json &p);
++    json opProject(const json &p);
++    json opLogits(rnllama::llama_rn_context *ctx, const json &p);
++    json opOrthogonalize(rnllama::llama_rn_context *ctx, const json &p);
++    json opSet(rnllama::llama_rn_context *ctx, const json &p);
++
++    int n_embd = 0;
++    std::map<std::string, Capture> captures;
++    std::atomic<bool> cancelled{false};
++
++    std::vector<Dial> dials;
++    std::vector<Probe> probes;
++    bool whole_conversation = false;
++    std::string key;        // identifies the active dial settings
++    std::string cache_key;  // settings the KV cache was filled with
++
++    bool capturing = false;
++    bool editing = false;     // Clamp and Remove dials
++    bool last_adding = false; // AddLast dials
++    long prompt_end = 0;
++    std::map<int, long> next_pos; // absolute position of the next row, per layer
++    int n_layer = 0;
++    bool probing = false;
++    std::map<int, std::vector<float>> last_row;
++    std::vector<float> scratch;
++};
++
++// One State per context id, created before the model is loaded.
++std::shared_ptr<State> createState(int context_id);
++std::shared_ptr<State> getState(int context_id);
++void removeState(int context_id);
++
++// Steers for the lifetime of one completion, and always switches off afterwards.
++class GenerationScope {
++public:
++    GenerationScope(std::shared_ptr<State> s, rnllama::llama_rn_context *c) : state(std::move(s)), ctx(c) {
++        if (state) state->beginGeneration(ctx);
++    }
++    ~GenerationScope() {
++        if (state) state->endGeneration(ctx);
++    }
++    void promptLoaded(int n_cached, int n_prompt) {
++        if (state) state->promptLoaded(n_cached, n_prompt);
++    }
++    void promptDone() {
++        if (state && !done) state->afterPrompt(ctx);
++        done = true;
++    }
++    GenerationScope(const GenerationScope &) = delete;
++    GenerationScope &operator=(const GenerationScope &) = delete;
++
++private:
++    std::shared_ptr<State> state;
++    rnllama::llama_rn_context *ctx;
++    bool done = false;
++};
++
++} // namespace rnllama_steering
+diff --git a/node_modules/llama.rn/cpp/jsi/SteeringMath.h b/node_modules/llama.rn/cpp/jsi/SteeringMath.h
+new file mode 100644
+index 0000000..c52254e
+--- /dev/null
++++ b/node_modules/llama.rn/cpp/jsi/SteeringMath.h
+@@ -0,0 +1,201 @@
++#pragma once
++// Vector extraction maths for steering dials. No llama.cpp or JSI dependency, so
++// it can be unit-tested on a PC.
++//
++// Follows the method of "The Pain Axis" (arXiv 2609.16247, MIT-licensed code at
++// github.com/valen-research/Pain-axis): difference of means, with the top
++// principal components of the baseline (up to 50% of its variance) projected out.
++
++#include <algorithm>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++#include <limits>
++#include <numeric>
++#include <vector>
++
++namespace rnllama_steering {
++
++using Rows = std::vector<const float *>; // each entry: one activation of n_embd floats
++
++inline std::vector<double> mean_of(const Rows &rows, size_t dim) {
++    std::vector<double> m(dim, 0.0);
++    if (rows.empty()) return m;
++    for (const float *r : rows)
++        for (size_t i = 0; i < dim; i++) m[i] += r[i];
++    for (double &x : m) x /= (double) rows.size();
++    return m;
++}
++
++inline double dot(const std::vector<double> &a, const std::vector<double> &b) {
++    double s = 0;
++    for (size_t i = 0; i < a.size(); i++) s += a[i] * b[i];
++    return s;
++}
++
++inline double norm(const std::vector<double> &a) { return std::sqrt(dot(a, a)); }
++
++// Eigenvalues/vectors of a symmetric n*n matrix (cyclic Jacobi). Vectors are the
++// columns of V. Good enough and dependency-free for n of a few hundred.
++inline void jacobi_eigen(std::vector<double> &A, size_t n, std::vector<double> &eval, std::vector<double> &V) {
++    V.assign(n * n, 0.0);
++    for (size_t i = 0; i < n; i++) V[i * n + i] = 1.0;
++    double total = 0;
++    for (double x : A) total += x * x;
++    for (int sweep = 0; sweep < 60; sweep++) {
++        double off = 0;
++        for (size_t p = 0; p < n; p++)
++            for (size_t q = p + 1; q < n; q++) off += A[p * n + q] * A[p * n + q];
++        if (off <= total * 1e-24) break;
++        for (size_t p = 0; p < n; p++) {
++            for (size_t q = p + 1; q < n; q++) {
++                const double apq = A[p * n + q];
++                if (apq == 0.0) continue;
++                const double theta = (A[q * n + q] - A[p * n + p]) / (2.0 * apq);
++                const double t = (theta >= 0 ? 1.0 : -1.0) / (std::fabs(theta) + std::sqrt(theta * theta + 1.0));
++                const double c = 1.0 / std::sqrt(t * t + 1.0), s = t * c;
++                for (size_t k = 0; k < n; k++) {
++                    const double akp = A[k * n + p], akq = A[k * n + q];
++                    A[k * n + p] = c * akp - s * akq;
++                    A[k * n + q] = s * akp + c * akq;
++                }
++                for (size_t k = 0; k < n; k++) {
++                    const double apk = A[p * n + k], aqk = A[q * n + k];
++                    A[p * n + k] = c * apk - s * aqk;
++                    A[q * n + k] = s * apk + c * aqk;
++                }
++                for (size_t k = 0; k < n; k++) {
++                    const double vkp = V[k * n + p], vkq = V[k * n + q];
++                    V[k * n + p] = c * vkp - s * vkq;
++                    V[k * n + q] = s * vkp + c * vkq;
++                }
++            }
++        }
++    }
++    eval.resize(n);
++    for (size_t i = 0; i < n; i++) eval[i] = A[i * n + i];
++}
++
++// Removes from `vec` the leading principal components of `cloud` that together
++// explain `variance` of it. Component count matches the paper's
++// min(searchsorted(cumvar, variance) + 1, n_components).
++inline int project_out_top_pcs(std::vector<double> &vec, const Rows &cloud, double variance) {
++    const size_t n = cloud.size(), dim = vec.size();
++    if (n < 2) return 0;
++    const std::vector<double> mu = mean_of(cloud, dim);
++
++    std::vector<double> X(n * dim);
++    for (size_t i = 0; i < n; i++)
++        for (size_t j = 0; j < dim; j++) X[i * dim + j] = (double) cloud[i][j] - mu[j];
++
++    // Eigenvectors of the small n*n Gram matrix give the same components as an SVD of X.
++    std::vector<double> G(n * n);
++    double trace = 0;
++    for (size_t i = 0; i < n; i++) {
++        for (size_t k = i; k < n; k++) {
++            double s = 0;
++            const double *a = &X[i * dim], *b = &X[k * dim];
++            for (size_t j = 0; j < dim; j++) s += a[j] * b[j];
++            G[i * n + k] = G[k * n + i] = s;
++        }
++        trace += G[i * n + i];
++    }
++    if (!(trace > 0)) return 0;
++
++    std::vector<double> eval, V;
++    jacobi_eigen(G, n, eval, V);
++    std::vector<size_t> order(n);
++    std::iota(order.begin(), order.end(), (size_t) 0);
++    std::sort(order.begin(), order.end(), [&](size_t a, size_t b) { return eval[a] > eval[b]; });
++
++    double cum = 0;
++    size_t below = 0; // searchsorted(cumvar, variance), side='left'
++    for (; below < n; below++) {
++        cum += std::max(0.0, eval[order[below]]) / trace;
++        if (cum >= variance) break;
++    }
++    const size_t n_comp = std::min(below + 1, std::min(n, dim));
++
++    for (size_t c = 0; c < n_comp; c++) {
++        const size_t e = order[c];
++        if (eval[e] <= trace * 1e-12) break;
++        std::vector<double> d(dim, 0.0);
++        for (size_t i = 0; i < n; i++) {
++            const double w = V[i * n + e];
++            for (size_t j = 0; j < dim; j++) d[j] += w * X[i * dim + j];
++        }
++        const double dn = norm(d);
++        for (double &x : d) x /= dn;
++        const double p = dot(vec, d);
++        for (size_t j = 0; j < dim; j++) vec[j] -= p * d[j];
++    }
++    return (int) n_comp;
++}
++
++// mean(positive) - mean(baseline), denoised against the baseline cloud. Not normalised:
++// the paper steers with multiples of this raw vector.
++inline std::vector<double> difference_vector(const Rows &positive, const Rows &baseline, size_t dim,
++                                             double variance, int *n_components = nullptr) {
++    std::vector<double> v = mean_of(positive, dim);
++    const std::vector<double> b = mean_of(baseline, dim);
++    for (size_t i = 0; i < dim; i++) v[i] -= b[i];
++    const int n = variance > 0 ? project_out_top_pcs(v, baseline, variance) : 0;
++    if (n_components) *n_components = n;
++    return v;
++}
++
++inline std::vector<double> project(const Rows &rows, const std::vector<double> &v) {
++    const double n = norm(v) + 1e-8;
++    std::vector<double> out;
++    out.reserve(rows.size());
++    for (const float *r : rows) {
++        double s = 0;
++        for (size_t i = 0; i < v.size(); i++) s += r[i] * v[i];
++        out.push_back(s / n);
++    }
++    return out;
++}
++
++// ROC AUC with averaged ranks for ties, as sklearn.metrics.roc_auc_score.
++inline double auc(const std::vector<double> &pos, const std::vector<double> &neg) {
++    if (pos.empty() || neg.empty()) return std::numeric_limits<double>::quiet_NaN();
++    std::vector<std::pair<double, int>> all;
++    all.reserve(pos.size() + neg.size());
++    for (double x : pos) all.emplace_back(x, 1);
++    for (double x : neg) all.emplace_back(x, 0);
++    std::sort(all.begin(), all.end());
++    double rank_sum = 0;
++    for (size_t i = 0; i < all.size();) {
++        size_t j = i;
++        while (j < all.size() && all[j].first == all[i].first) j++;
++        const double avg = 0.5 * ((double) i + 1.0 + (double) j);
++        for (size_t k = i; k < j; k++)
++            if (all[k].second) rank_sum += avg;
++        i = j;
++    }
++    const double np = (double) pos.size(), nn = (double) neg.size();
++    return (rank_sum - np * (np + 1) / 2) / (np * nn);
++}
++
++// Mean held-out AUC. `fold_of_row[i]` is the test fold of row i.
++inline double kfold_auc(const Rows &rows, const std::vector<int> &is_positive, const std::vector<int> &fold_of_row,
++                        int n_folds, size_t dim, double variance) {
++    double sum = 0;
++    int used = 0;
++    for (int f = 0; f < n_folds; f++) {
++        Rows tp, tn, hp, hn;
++        for (size_t i = 0; i < rows.size(); i++) {
++            const bool test = fold_of_row[i] == f;
++            (is_positive[i] ? (test ? hp : tp) : (test ? hn : tn)).push_back(rows[i]);
++        }
++        if (tp.empty() || tn.empty() || hp.empty() || hn.empty()) continue;
++        const std::vector<double> v = difference_vector(tp, tn, dim, variance);
++        const double a = auc(project(hp, v), project(hn, v));
++        if (std::isnan(a)) continue;
++        sum += a;
++        used++;
++    }
++    return used ? sum / used : std::numeric_limits<double>::quiet_NaN();
++}
++
++} // namespace rnllama_steering
+diff --git a/node_modules/llama.rn/lib/typescript/index.d.ts b/node_modules/llama.rn/lib/typescript/index.d.ts
+index d8f8834..37d0622 100644
+--- a/node_modules/llama.rn/lib/typescript/index.d.ts
++++ b/node_modules/llama.rn/lib/typescript/index.d.ts
+@@ -265,6 +265,8 @@ export declare class LlamaContext {
+      * use recurrent state that cannot be partially removed - only fully cleared.
+      */
+     clearCache(clearData?: boolean): Promise<void>;
++    steering<T = any>(op: string, params?: object, onProgress?: (done: number, total: number) => void): Promise<T>;
++    cancelSteering(): void;
+     release(): Promise<void>;
+ }
+ export declare function toggleNativeLog(enabled: boolean): Promise<void>;
+diff --git a/node_modules/llama.rn/lib/typescript/types.d.ts b/node_modules/llama.rn/lib/typescript/types.d.ts
+index c3fd59a..51ce822 100644
+--- a/node_modules/llama.rn/lib/typescript/types.d.ts
++++ b/node_modules/llama.rn/lib/typescript/types.d.ts
+@@ -40,6 +40,7 @@ export type NativeContextParams = {
+      */
+     n_parallel?: number;
+     n_threads?: number;
++    n_threads_batch?: number;
+     /**
+      * CPU affinity mask string (e.g., "0-3" or "0,2,4,6").
+      * Specifies which CPU cores to use for inference.
+diff --git a/node_modules/llama.rn/src/index.ts b/node_modules/llama.rn/src/index.ts
+index 2f024ae..94f6b15 100644
+--- a/node_modules/llama.rn/src/index.ts
++++ b/node_modules/llama.rn/src/index.ts
+@@ -113,6 +113,7 @@ const jsiBindingKeys = [
+   'llamaDecodeAudioTokens',
+   'llamaReleaseVocoder',
+   'llamaClearCache',
++  'llamaSteering',
+   'llamaEnableParallelMode',
+   'llamaQueueCompletion',
+   'llamaCancelRequest',
+@@ -1077,6 +1078,29 @@ export class LlamaContext {
+     return llamaClearCache(this.id, clearData)
+   }
+ 
++  /**
++   * Runs a steering operation (see cpp/jsi/Steering.h).
++   */
++  async steering<T = any>(
++    op: string,
++    params: object = {},
++    onProgress?: (done: number, total: number) => void,
++  ): Promise<T> {
++    const { llamaSteering } = getJsi()
++    const result = await llamaSteering(
++      this.id,
++      op,
++      JSON.stringify(params),
++      onProgress,
++    )
++    return JSON.parse(result as string)
++  }
++
++  /** Stops a running steering measurement at the next sentence. */
++  cancelSteering(): void {
++    getJsi().llamaSteering(this.id, 'cancel')
++  }
++
+   async release(): Promise<void> {
+     const { llamaReleaseContext } = getJsi()
+     return llamaReleaseContext(this.id)
+diff --git a/node_modules/llama.rn/src/jsi.ts b/node_modules/llama.rn/src/jsi.ts
+index 0ec756a..4c4962e 100644
+--- a/node_modules/llama.rn/src/jsi.ts
++++ b/node_modules/llama.rn/src/jsi.ts
+@@ -114,6 +114,12 @@ declare global {
+   ) => Promise<number[]>
+   var llamaReleaseVocoder: (contextId: number) => Promise<void>
+   var llamaClearCache: (contextId: number, clearData: boolean) => Promise<void>
++  var llamaSteering: (
++    contextId: number,
++    op: string,
++    params?: string,
++    onProgress?: (done: number, total: number) => void,
++  ) => Promise<string> | undefined
+ 
+   // Parallel decoding
+   var llamaEnableParallelMode: (
+diff --git a/node_modules/llama.rn/src/types.ts b/node_modules/llama.rn/src/types.ts
+index 83ab25a..a17af27 100644
+--- a/node_modules/llama.rn/src/types.ts
++++ b/node_modules/llama.rn/src/types.ts
+@@ -53,6 +53,9 @@ export type NativeContextParams = {
+ 
+   n_threads?: number
+ 
++  /** Threads for reading the prompt. Default: same as n_threads. */
++  n_threads_batch?: number
++
+   /**
+    * CPU affinity mask string (e.g., "0-3" or "0,2,4,6").
+    * Specifies which CPU cores to use for inference.
